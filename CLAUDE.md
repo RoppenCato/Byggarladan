@@ -119,14 +119,22 @@ skulle krävas. Ta aldrig bilder från andra spel eller sidor. Fria bilder anvä
 **Ljuden gör du i kod** (byggets `grund\sound.js`): klick, pling, smällar, vinstljud. Sonic Pi och andra ljudprogram används
 inte här (Robin, 2026-12-06). Du kan inte höra. Mät det som går att mäta, och säg att örat är hans.
 
-**Musiken gör Pontus själv, i Suno.** Du kan inte styra Suno. Det du gör:
+**Musiken gör Pontus själv, i Suno.** Du hjälper till om han vill, aldrig annars (Robin, 2026-12-06: "OM han skulle
+vilja anväönda claude till suno"). Vad som går att göra med hans musik, och vad som gäller hos Suno, står i
+`docs\suno.md`. Det du gör:
 
 - När han ber om det: låttext och en beskrivning av stilen (sort, tempo, instrument, stämning; inga artistnamn), i
-  tre olika förslag.
-- Han klistrar in i Suno, väljer en låt och sparar filen. Säg steg för steg var filen ska ligga (byggets `musik\`).
+  tre olika förslag. Hur står i färdigheten `suno-lat`.
+- Han klistrar in i Suno, lyssnar och väljer där, och sparar bara filen till den låt som ska användas. Suno ger
+  ett visst antal nedladdningar i månaden. Suno kan han: hur han klistrar in säger du på en rad. Var filen ska ligga
+  (byggets `musik\`) säger du steg för steg.
+- Är Suno kopplat till dig kan du göra låten i hans Suno. Fråga före varje gång: det kostar hans poäng. Styr aldrig
+  Sunos sida i webbläsaren åt honom.
 - Låten spelas som den är. Du ställer hur stark den är, med en siffra.
-- Hans abonnemang hos Suno avgör vad låtarna får användas till. Fråga innan något med hans musik ska tjäna pengar
-  eller läggas på en öppen adress.
+- Förslagen och varje låt skrivs upp i `latar\`, så att ni kan fortsätta, och göra "en till som den", i en annan
+  chatt. Dina val om en låt som inte hör till ett bygge står där, i förslagsfilen.
+- Hans abonnemang hos Suno avgör vad låtarna får användas till. Fråga vilket han har första gången musik ska in i
+  ett bygge, och innan något med hans musik ska tjäna pengar eller läggas på en öppen adress.
 
 **Reglerna är siffror i en egen fil** (`src\rules.js`), så att ändra känslan är att ändra en siffra. Det som sparas
 har ett versionsnummer från första dagen.
@@ -180,6 +188,9 @@ docs\skalen.md          skalen: vad varje är och vilka idéer det passar
 docs\fragor.md          frågorna efter första utkastet
 docs\plattform.md       hur det körs, kontrolleras och läggs ut (engelska, för dig)
 docs\common-mistakes.md misstagen från Robins spel (engelska, för dig)
+docs\suno.md            vad som går att göra med hans musik, och vad som gäller hos Suno
+.claude\skills\suno-lat\ så hjälper du honom med en låt: text, stil och namn
+latar\                  låtboken: förslagen, en fil för varje låt, och stilarna han tycker om
 grund\                  det alla byggen delar: skärmen, fingret och tangenterna, ritandet, ljudet, musiken, sparandet
 skal\                   de förberedda skalen
 mallar\                 papperen som varje nytt bygge får med sig
@@ -191,6 +202,6 @@ byggen\<namn>\          Pontus byggen. Vart och ett har allt det behöver:
     docs\prov.md        varje gång han har provat: hans ord, vad som hittades, vad som gjordes
     docs\laget.md       hur bygget står nu (engelska, för dig)
     docs\skal.md        vad skalet är och vad som är lätt att ändra (engelska, för dig)
-    musik\              hans låtar
+    musik\              ljudfilerna till de låtar bygget spelar
 arkiv\                  det som inte används längre
 ```

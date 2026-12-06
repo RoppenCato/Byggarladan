@@ -28,6 +28,12 @@ mobilen. Verktygen sköter det mesta: `nytt-bygge.mjs` ger bygget ett eget namn 
 Resten står i byggets `docs\skal.md` och i `docs\plattform.md`. Vill Pontus bara ha ett snabbt bilspel sett uppifrån är
 det lilla skalet `bil` rätt.
 
+## Med hans musik
+
+Pontus gör musik i Suno, och den går att bygga in i nästan allt här: en låt i ett spel, en egen sida med hans låtar,
+en låtbok, och hjälp med text och stil till nya låtar. Hela listan, och vad som gäller hos Suno, står i `docs\suno.md`.
+Nämn en idé därifrån när den passar det han håller på med. Musiken är hans: föreslå, tvinga inte.
+
 ## Prova alla på en gång
 
 `node verktyg/visa-skalen.mjs` gör en sida med en knapp för varje skal (`_prov\skalen\`, öppnas på provsidan). Bra när

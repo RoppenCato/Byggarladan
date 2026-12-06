@@ -32,6 +32,27 @@ Vad lådan är och varför den ser ut som den gör: `om-ladan.md`. Vad Claude f�
 - **Frågor om lov.** Appen frågar innan Claude kör saker. Visa honom en gång vad rutan betyder. Vill du att han slipper
   de vanligaste frågorna kan du säga till Claude: "lägg till tillstånd för node och git i den här mappen".
 
+## Om Pontus vill använda Claude till Suno
+
+Det behövs inte: han kan göra låtarna i Suno som vanligt och ge Claude en färdig fil. Men Claude kan hjälpa till på
+två sätt. Båda står i `docs\suno.md`.
+
+- **Utan något extra.** Claude skriver text, stil och namn i tre förslag. Han klistrar in i Suno. Claude skriver upp
+  låtarna i `latar\`, så att "en till som den förra" fungerar i en ny chatt.
+- **Med Sunos koppling till Claude.** Då gör Claude låten direkt i hans Suno, och han lyssnar i Suno-appen. Kopplingen
+  är Sunos egen, finns för alla abonnemang och drar av hans vanliga poäng. Så kopplar du den, enligt Sunos hjälpsida
+  (jag har inte provat det, det kräver hans konto):
+  1. I Claude-appen: Customize, sedan Connectors, sedan plustecknet, sedan "Add custom connector".
+  2. Namn: Suno. Adress: `https://api.suno.com/mcp`
+  3. Tryck Connect. Logga in med Pontus Suno-konto och godkänn.
+  4. Öppna en ny chatt i lådan och fråga: "Är Suno kopplat?" Claude ska svara ja.
+
+  Sunos sida om det: https://help.suno.com/en/articles/14551425
+
+**Bra att veta om Suno** (läst på deras sidor 2026-12-06): nedladdningarna är ransonerade. Gratis: högst 7 totalt.
+Pro: 20 låtar i månaden. Premier: 60. Varje låt som ska ligga som fil i ett bygge kostar en nedladdning, och bara
+låtar som är nedladdade medan han betalar får tjäna pengar. Claude frågar honom vilket abonnemang han har.
+
 ## Så provar du själv, utan Pontus
 
 ```
@@ -51,7 +72,8 @@ det har en egen provsida, som Claude startar, och visas under "Mina byggen" när
 ```
 CLAUDE.md        vad Pontus Claude får veta: vem han är, hur man pratar med honom, vem som bestämmer vad
 om-ladan.md      dina beslut med datum, Claudes val, vad som är provat och vad som är öppet
-docs\            skalen, frågorna, hur det körs (för Claude), misstagen från dina spel
+docs\            skalen, frågorna, Suno, hur det körs (för Claude), misstagen från dina spel
+latar\           låtboken: Claude skriver upp hans låtar här
 grund\           det alla byggen delar
 skal\            de förberedda skalen
 verktyg\         nytt bygge, kontrollerna, provsidan

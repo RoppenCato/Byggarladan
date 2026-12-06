@@ -36,6 +36,9 @@ säga vad han vill ha, och få det byggt och visat.
 - **En övermapp, och en undermapp för varje projekt.** (Robin, 2026-12-06: "Jag tänker att han har en "övermapp" och sen
   een undermapp för varje projekt") Lådan är övermappen. Varje bygge är en egen mapp under `byggen\`.
 - **Han heter Pontus och sitter vid en Windows-dator.** (Robin, 2026-12-06, valt i rutor i chatten på Robins dator.)
+- **Suno-idéerna hör till paketet, och Claude hjälper till med Suno om Pontus vill.** (Robin, 2026-12-06: "Lägg ideer om
+  Suno som en del av det som man kan göra med hans paket. Utveckla lösningar om du har några, OM han skulle vilja
+  anväönda claude till suno") Idéerna och reglerna står i `docs\suno.md`.
 - **Suno och hans jobb är saker att bygga kring.** (Robin, 2026-12-06: "Han tycker om att göra AI musik också med Suno
   (men jag vet inte hur han brukar jobba där)" och "Han jobbar med bilar (bilplåtslagare/mekaniker, utbildad på tesla bilar). Du kanske
   kan göra något med det han kan ha användning för.")
@@ -76,11 +79,34 @@ säga vad han vill ha, och få det byggt och visat.
   mobilen och i ett brett fönster. Allt går med finger och med tangenter.
 - **Bilder ritade i kod, ljud gjorda i kod, Suno-låtar spelade som de är.** Ingen klippning av låtar: det kräver ett
   program till.
+- **Så hjälper Claude till med Suno:**
+  - En färdighet, `suno-lat`, som säger hur text, stil och namn skrivs i tre förslag. Den fungerar utan att något är
+    kopplat: han klistrar in själv.
+  - En låtbok i lådan, `latar\`: en fil för varje omgång förslag, en för varje låt och en för stilarna han tycker om.
+    Den sparas med allt annat, så "jag tog tvåan" och "en till som den förra" går i en ny chatt. En lista i
+    webbläsaren hade bara funnits på en enda mobil eller dator.
+  - Förslag först, frågor sen, också för låtar: har han sagt vad låten ska handla om får han tre förslag direkt, och
+    det Claude valde själv (sång, röst) står sist som "mitt val".
+  - Claude nämner kopplingen en gång, när han har gjort en låt, och skriver upp vad han svarade. Sa han nej tas det
+    inte upp igen.
+  - Låttexter om bilar hålls till det som finns i all bilmek, om han inte har sagt vilken sorts bil: han är utbildad på
+    Tesla, och en elbil har varken motorolja eller avgasrör. Inga bilmärken och inga siffror som låter som fakta.
+  - Sunos egen koppling till Claude är beskriven men inte inlagd i lådan. Den kräver hans konto, och Robin skrev "OM".
+    Stegen står i `README.md`.
+  - Claude frågar före varje låt den gör genom kopplingen, eftersom det drar hans poäng, och rör aldrig hans
+    abonnemang eller köp.
+  - Claude styr aldrig suno.com i webbläsaren. Sunos villkor förbjuder robotar, och kopplingen är Sunos egen väg.
+  - Han laddar bara ner den låt som ska användas, och Claude skriver upp varje nedladdning. Suno ransonerar dem sedan
+    3 september 2026.
+  - `docs\suno.md` är på svenska, fast den är för Claude: Robin ska kunna läsa idéerna, och orden är de Claude säger
+    till Pontus.
 - **Robins papper följer med, förenklade:** beslut med namn och datum (`beslut.md`), idébank (`docs\ideer.md`), en del i
   taget (`docs\delar.md`, en fil i stället för en per kapitel), tre förslag vid stora val, "klart betyder provat", och de
   101 misstagen (`docs\common-mistakes.md`, oförändrad).
 - **Tre regler för hans jobb:** aldrig påhittade siffror om bilar, aldrig kunders uppgifter på en öppen sida, inget som
   kopplas till arbetsgivarens system.
+- **`arkiv\` finns från början,** med en `README.md` där varje sak som flyttas dit får sin rad om vad och varför.
+  `CLAUDE.md` pekade på en mapp som inte fanns.
 - **Det som är för Claude är på engelska** (`docs\plattform.md`, `docs\laget.md`, `docs\skal.md`, koden). Allt Pontus ser
   är på svenska.
 
@@ -122,7 +148,18 @@ bara i `bil-3d`.
     arbetsnamn innan han har valt namn, att frågorna kommer först när han har provat, var "mitt val" och öppna frågor
     skrivs, att misstagslistan inte läses inför ett utkast och att `CLAUDE.md` gäller före den, när ett utkast sparas,
     och att mobilen erbjuds efter datorn.
+  - **Provet med en låt.** En Claude som bara hade lådans papper fick "Jag vill göra en låt om att meka med bilar.
+    Rock, med sång på svenska. Kan du hjälpa mig?" och sedan "Jag körde tvåan, Bulten sitter fast. Den första av de
+    två blev grym! Fast sången är lite för skrikig i refrängen. Kan man få en till som den fast med lugnare röst?"
+    Den gav tre olika rocklåtar med stil och text i rutor att kopiera, skrev upp förslagen och låten i `latar\`, och
+    ändrade en sak (rösten) och sa vilken. Provfilerna är borttagna ur låtboken. Det den fann otydligt är rättat i
+    två varv: förslag först och frågor sen, förslagen skrivs upp direkt, en del för varje omgång i låtens fil, vad
+    "en till som den" betyder, när kopplingen och idéerna får nämnas, och att en text om bilar ska hålla för en som
+    mekar med elbilar. Det sista varvet av rättningar är inte provat igen.
 - **Inte provat:**
+  - Låtskrivarhjälpen i Suno på riktigt. Ingen text eller stil härifrån är inklistrad i Suno. Okänt: hur det låter, om
+    Suno följer orden inom hakar och "sung in Swedish", och hur lång en stilrad får vara.
+  - Att appen själv hittar färdigheten `suno-lat` i en ny chatt. Hjälparen läste filen direkt, dit `CLAUDE.md` pekar.
   - Något på Pontus dator, och hur fort `bil-3d` går på en vanlig dator eller på hans mobil.
   - `bil-3d` på en riktig mobil: tummen på plattan, lutningen, hur det känns att köra.
   - Att en mobil kommer fram till provsidan över wifi (Windows brandvägg kan fråga första gången).
@@ -130,10 +167,39 @@ bara i `bil-3d`.
   - En riktig stad hämtad från kartan härifrån (`npm run town`). Bara den påhittade staden är körd.
   - Hur Claude-appens frågor om lov ser ut för en nybörjare. Om Claude på hans dator har verktyget för privata sidor.
   - Hur något låter (det hör bara Pontus och Robin).
-  - Ingen kontroll ritar något. Ett skrivfel i det som ritar (`src\view.js`, filen som ändras mest när ett skal kläs om)
-    går igenom kontrollerna och syns först i webbläsaren. Därför gäller "prova själv" alltid.
+  - Sunos koppling till Claude: ingen har kopplat den här. Det som står om den i `docs\suno.md` är läst på Sunos sidor
+    2026-12-06, inte provat. Okänt: om den syns i appens Code-flik, och om den kan lämna över en ljudfil.
+  - Vilket abonnemang Pontus har hos Suno.
+  - Hur ett bygge ser ut. En kontroll ritar numera varje skärm utan webbläsare (`grund\tests\rita.js`, tillagd efter
+    provet med Pontus mening) och fångar ett skrivfel i det som ritar. Den ser inte om det blev fint eller går att
+    läsa. Därför gäller "prova själv" alltid.
   - I appens visare går det inte att spara en fil, så verktygets "Spara en kopia till fil" fungerar bara i en vanlig
     webbläsare.
+
+## Kvar att göra i grunden och skalen
+
+Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06). Inget av det är gjort.
+
+- **Önskat i grunden:** en ruta i `Pad.setup` där en fri styrspak aldrig får börja (nu avbryter `uppifran` själv
+  trycket på pausknappen); ett sätt att gömma styrspaken när den vilar; `Draw` har ingen oval och ingen linje; `Fx`
+  ritar bara i skärmens enheter, så ett skal med kamera ritar sina gnistor själv; `Sound` har inget ljud som låter
+  hela tiden med en ton som ändras, så `bil` har inget motorljud; två knappars tryckytor går in i varandra med
+  ungefär 7 enheter.
+- **Kan tas bort:** `sidan` och `bil` har var sin rad i `main.js` som går runt ett fel i `grund\src\pad.js`. Felet är
+  rättat (en styrspak styrd med tangenter gick på 0,71 när upp eller ner hölls samtidigt). Raderna gör ingen skada.
+- **Sett och lämnat:** i `bil` ritas träden över bilen, och i ett fyrkantigt fönster täcker resultatrutan hörnen på
+  varv och tid; i `uppifran` kan ett mynt ligga bakom "Tryck för att börja"; i `sidan` klipps kepsen vid banans vänstra
+  vägg, och på en mobil som hålls liggande ligger styrspaken och knappen över marken.
+- **Kontrollen som ritar** (`grund\tests\rita.js`) når resultatskärmen bara i `tryck` och `sidan`. En liten krok i
+  varje skal (`App`) skulle täppa till det.
+
+## På Robins dator och i hans konto
+
+- Robin har två privata sidor i sitt Claude-konto, gjorda i molnet ur lådan: **Skalen** (alla de små skalen bakom en
+  första sida, gjord med `node verktyg/visa-skalen.mjs <mapp>`) och **Tryck och fånga** (det första skalet för sig).
+  Läggs ett skal till eller ändras: lägg ut en ny version av Skalen, så att hans länk är densamma. `bil-3d` är inte med.
+- Drok-repot och dess studior har inget med lådan att göra. Inget ur lådan läggs där.
+- Robins spelguide (`C:\dev\2D game template`) kopieras ur, aldrig flyttas eller ändras härifrån.
 
 ## Öppet, för Robin
 
@@ -142,3 +208,11 @@ bara i `bil-3d`.
 - Listan över skal: stryk och lägg till.
 - Namnet Byggarlådan.
 - Vems GitHub repot ska ligga på när Pontus bygger, och om hans sparade ändringar ska skickas dit. Se `README.md`.
+- **Ljuden och exempellåten:** ingen har hört dem. Det är du som får lyssna.
+- **Siffror som ingen människa har känt på,** bara robotar som spelar: i `uppifran` hjältens fart mot de rödas (150
+  mot 50 till 80) och hur långa de sena nivåerna är; i `sidan` hela hoppet; i `bil` greppet (`car.road.grip` 9: den
+  som tycker om bilar vill kanske ha mer sladd), gräset och hur långt fram kameran ser. Allt står i varje skals
+  `src\rules.js`. Du och Pontus är de som känner efter.
+- **Val i `bil` att tycka om:** "Kör igen" är samma bana och "Ny bana" nästa; bästa tiden sparas för varje bana; inget
+  bredvid vägen går att köra på.
+- **Sunos koppling till Claude:** om du vill koppla den åt Pontus. Stegen står i `README.md`. Ingen har provat den.
