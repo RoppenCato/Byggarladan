@@ -88,6 +88,14 @@ start it, play it, lose, start again. Look at a picture of each. `Log.count()` m
 A test prints labelled values; a line starting `!!` is a fault. Every new rule gets a line. A bot that plays like a person
 (needs time to see, presses a few times a second) must be able to keep up: that is what says a game can be played.
 
+**The drawing check** (`tests/rita.js` in a build, from `grund/tests/`, run with the build's tests) draws every screen without
+a browser, at both sizes. A slip in `src/view.js` that parses but throws when a screen is drawn becomes a `!!` line with the
+file and the line. It reaches the result screen only where one held key loses the game (`tryck`, `sidan`); for the others it
+says so. It counts what is painted, not whether it looks right: looking is still yours.
+
+**A check that sends real touches** in the preview: a touch move reaches the page one frame late, so with `?drive=1` wait two
+frames before `Loop.step`. A touch end must name the finger that lifts. Put the finger down first, then drag.
+
 ## The test page on the computer
 
 `.claude/launch.json` starts `node verktyg/server.js 8791` (the entry `provsidan`). `http://localhost:8791/` lists the
@@ -101,7 +109,8 @@ In this order. Which of them works on Pontus computer is noted in `om-ladan.md` 
 1. **A private page in his Claude app** (if this session has a tool that publishes pages, an "artifact"): publish the build's
    `index.html`, `grund/` and `src/` (and `musik/` if used), nothing else. Only he can open it, on any of his devices.
    Inside that viewer: the address flags do not work; the browser's storage may be missing (`Save.storage` then keeps things
-   in memory and the best score is forgotten when the page closes: say so); sound starts at the first press; no downloads.
+   in memory and the best score is forgotten when the page closes: say so); sound starts at the first press (for a finger
+   that is the lift); no downloads; the page cannot open a browser question box (`confirm`, `prompt`).
    Lasting data across his devices needs the viewer's own storage capability: read the tool's guide before promising it.
 2. **The same Wi-Fi:** `node verktyg/server.js 8791 --lan` prints an address the phone can open while the computer is on.
    Windows asks once whether Node may be reached on the network: explain the box first (rule 10 in `CLAUDE.md`).
