@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{BYGGE}}</title>
+<!-- A tool: a list, a form, and what was written kept in the browser. One page for a phone and a computer, plain scripts in
+     order, nothing to build. What the tool keeps and every word it shows is in src/falt.js (plain data), the list's rules in
+     src/lista.js, the look in src/stil.css. Every file loads in Node too, for the tests; only src/main.js touches the page. -->
+<link rel="stylesheet" href="src/stil.css">
+</head>
+<body>
+<main id="verktyg"></main>
+<script src="grund/log.js"></script>
+<script src="grund/save.js"></script>
+<script src="src/falt.js"></script>
+<script src="src/lista.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
