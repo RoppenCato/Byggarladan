@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{BYGGE}}</title>
+<!-- A site: one page for a phone and a computer, plain scripts in order, nothing to build. Every word on the page is in
+     src/innehall.js (plain data), the look in src/stil.css, the page is made from the words by src/sida.js, the song player's
+     rules are src/spelare.js. Every file loads in Node too, for the tests; only src/main.js touches the page.
+     Add ?mute=1 for no sound (the AI always tests with it). -->
+<link rel="stylesheet" href="src/stil.css">
+</head>
+<body>
+<main id="sida"></main>
+<script src="grund/log.js"></script>
+<script src="src/innehall.js"></script>
+<script src="src/spelare.js"></script>
+<script src="src/sida.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
