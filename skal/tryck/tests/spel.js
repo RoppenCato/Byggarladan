@@ -1,6 +1,7 @@
 // The rules of press and catch, played by bots in Node. It prints labelled values; a line that starts with !! is a fault
 // (tests/run.js then fails the run). Read the values too: a number that looks odd is worth a look even when no line is marked.
-const RULES = require('../src/rules.js'), Game = require('../src/game.js'), Save = require('../grund/save.js'), Input = require('../grund/input.js');
+// The base (finger, keys, save, sound) has its own tests in tests/grund.js.
+const RULES = require('../src/rules.js'), Game = require('../src/game.js');
 const DT = 1 / 60, TALL = { w: 360, h: 800 - RULES.field.ground }, WIDE = { w: 420, h: 360 - RULES.field.ground };
 function say(label, value, ok, why) { console.log((ok ? '   ' : '!! ') + label + ': ' + value + (ok ? '' : '   <- ' + why)); }
 function play(seed, field, seconds, bot) {
@@ -67,26 +68,3 @@ console.log('-- points');
 console.log('-- the window changes size');
 { const s = Game.make(1, 360, 600); s.items.push({ id: 1, kind: 'good', x: 180, y: 300, vy: 100, r: 26, age: 0 }); Game.resize(s, 420, 300);
   say('a thing in the middle stays in the middle', s.items[0].x + ', ' + s.items[0].y, s.items[0].x === 210 && s.items[0].y === 150, 'things must keep their place in proportion'); }
-
-console.log('-- what is kept');
-{ const mem = Save.memory(); Save.setup({ storage: mem, key: 'test.save', version: 1, migrate: {} });
-  say('nothing kept at first', String(Save.read()), Save.read() === null, 'a new player has no save');
-  Save.write({ best: 41 }); const back = Save.read();
-  say('the best score comes back', back && back.best, !!back && back.best === 41, 'what was written must be read');
-  Save.setup({ storage: mem, key: 'test.save', version: 2, migrate: { 2: st => ({ best: st.best, rounds: 0 }) } }); const moved = Save.read();
-  say('an older save is moved to the new shape', JSON.stringify(moved), !!moved && moved.best === 41 && moved.rounds === 0, 'a migration must run once, in order');
-  const broken = { getItem() { throw new Error('no storage'); }, setItem() { throw new Error('no storage'); }, removeItem() {} };
-  Save.setup({ storage: broken, key: 'test.save', version: 1, migrate: {} });
-  say('a storage that refuses', 'read ' + Save.read() + ', write ' + Save.write({ best: 1 }), Save.read() === null && Save.write({ best: 1 }) === false, 'the game must go on without a save');
-  const none = Save.storage({ get localStorage() { throw new Error('denied'); } });
-  say('no storage in the browser', none.memory ? 'kept in memory' : 'real', none.memory === true, 'a page inside the Claude app has no storage: play on, in memory'); }
-
-console.log('-- the finger');
-{ Input.reset(); Input.point('down', 1, 50, 60);
-  say('a press is seen', Input.taps().length + ' press at ' + Input.taps()[0].x + ', ' + Input.taps()[0].y, Input.taps().length === 1, 'one press, one tap');
-  Input.endFrame(DT);
-  say('and only for one frame', Input.taps().length, Input.taps().length === 0 && Input.down === true, 'a held finger is not a new press every frame');
-  Input.point('move', 1, 120, 60); Input.point('up', 1, 120, 60); const sw = Input.swipes(24);
-  say('a finger drawn to the right', sw.length ? sw[0].dir : 'nothing', sw.length === 1 && sw[0].dir === 'right', 'a swipe should have a direction');
-  Input.endFrame(DT); Input.key('Space', true);
-  say('the space key', Input.pressed('a'), Input.pressed('a') === true, 'space is the action a'); Input.reset(); }
