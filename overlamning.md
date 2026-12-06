@@ -21,14 +21,9 @@ Pontus; until Robin has set it up there, you are finishing the kit with Robin. R
 
 ## Where the work stands
 
-Built, checked and pushed: `grund\`, `verktyg\`, `mallar\`, the papers, and the shells `tryck`, `rutnat`, `hemsida`,
-`verktyg`. Each shell passed its checks and was used in a real browser at phone size and at computer size.
-
-**In flight in the cloud, 2026-12-06:** the shells `uppifran` (walk around, seen from above), `sidan` (jump, seen from
-the side) and `bil` (drive a car, seen from above). The cloud session pushes each when it is checked, moves its row in
-`docs\skalen.md` from "Kommer" to "Finns", and then removes this paragraph. If this paragraph is still here, run
-`git pull` before you touch `skal\`. If it is still here the day after, the cloud session was closed first: the shells
-that are missing from `skal\` are yours to build, after the pattern of `skal\tryck` and the rules in `docs\plattform.md`.
+Built, checked and pushed: `grund\`, `verktyg\`, `mallar\`, the papers, and every shell in `docs\skalen.md`. Each plain
+shell passed its checks on a fresh build and was played in a real browser at phone size and at computer size. Nothing is in
+flight in the cloud any more: the cloud chat is closed, and everything here is yours.
 
 ## What is left
 
@@ -79,3 +74,30 @@ that are missing from `skal\` are yours to build, after the pattern of `skal\try
   work without all three. Sound starts only from a press, and for a finger that is the lift.
 - Never run `git add -A` here while another session is writing in `skal\`. Add what you made, by name.
 - The Drok repo and its studios (Victor, Leonard, Hugh) have nothing to do with this kit. Nothing of the kit goes there.
+
+## From the builders of `uppifran`, `sidan` and `bil`
+
+Three helpers built these shells and reported what they met. None of it is done. Put what is worth keeping where it
+belongs before this file goes.
+
+- **New check, not yet in the papers:** `grund\tests\rita.js` draws every screen without a browser, at both sizes, and a
+  slip in a `view.js` becomes a `!!` line with the file and the line. It reaches the result screen only where one held
+  key loses the game (`tryck`, `sidan`); for the others it says so. `docs\plattform.md` should say that it exists, under
+  "Checking". A way for every shell to show its result screen to the check (a small `App` hook) would close the gap.
+- **Fixed in the base:** a sideways stick driven by keys went at 0.71 when up or down was held too (`grund\src\pad.js`).
+  `sidan` and `bil` still carry their own one-line way round it in `main.js`; harmless, can go.
+- **Wished for in the base:** a `keepOut` box in `Pad.setup`, so a free stick never starts on the pause button
+  (`uppifran` cancels the press itself); a way to hide the resting stick; `Draw` has no oval and no line; `Fx` draws in
+  screen units only, so a shell with a camera draws its sparks inside its own transform; `Sound` has no sound that plays
+  on with pitch set each frame, so `bil` has no engine sound; two pad buttons' press zones overlap by about 7 units.
+- **For any check that sends real touches:** a touch move reaches the page one frame late, so with `?drive=1` wait two
+  frames before `Loop.step`; a touch end must name the finger that lifts; put the finger down, then drag.
+- **Seen and left:** in `bil`, trees are drawn over the car, and in a square window the result panel covers the corners
+  of the lap and time; in `uppifran`, a coin can lie behind "Tryck för att börja"; in `sidan`, the cap is clipped at the
+  level's left wall, and on a phone held sideways the stick and the button lie over the ground.
+- **Numbers nobody has felt,** only bots: in `uppifran` the hero's speed against the red ones' (150 against 50 to 80)
+  and how long the late levels run; in `sidan` the whole jump (`jump.speed`, `gravity`, `fall`, `run.speed`, `jump.cut`);
+  in `bil` the grip (`car.road.grip` 9: someone who loves cars may want more slide), the grass, and how far ahead the
+  camera sees. Each shell's `src\rules.js` has them in one place. Robin and Pontus are the ones to feel them.
+- **Choices in `bil` for Robin to judge:** "Kör igen" is the same track and "Ny bana" the next; the best time is kept
+  for each track; nothing beside the road can be hit.
