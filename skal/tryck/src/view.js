@@ -8,8 +8,8 @@ var View = (function () {
   var C = RULES.color, T = RULES.text;
   function buttons(f) {
     return {
-      pause: { x: f.x + f.w / 2 - 20, y: f.y + 8, w: 40, h: 40 },
-      again: { x: f.x + f.w / 2 - 105, y: f.y + f.h / 2 + 62, w: 210, h: 56 }
+      pause: { x: f.x + f.w / 2 - 30, y: f.y, w: 60, h: 60 },
+      again: { x: f.x + f.w / 2 - 105, y: f.y + f.h / 2 + 62, w: 210, h: 60 }
     };
   }
   function backdrop(ctx, view, f) {
@@ -40,7 +40,7 @@ var View = (function () {
     Draw.star(ctx, f.x + 26, f.y + 28, 13, C.good, 5, 0, C.goodEdge, 2);
     Draw.text(ctx, s ? s.score : 0, f.x + 46, f.y + 29, { size: 26, align: 'left', weight: 800, color: C.text, outline: 'rgba(0,0,0,0.35)' });
     for (var i = 0; i < RULES.lives; i++) Draw.heart(ctx, f.x + f.w - 24 - i * 28, f.y + 29, 13, s && i < s.lives ? C.heart : C.heartOff);
-    if (screen === 'play') { var b = buttons(f).pause, cx = b.x + b.w / 2, cy = b.y + b.h / 2; Draw.circle(ctx, cx, cy, 15, 'rgba(255,255,255,0.14)'); Draw.rect(ctx, cx - 6, cy - 7, 4, 14, 1.5, C.text); Draw.rect(ctx, cx + 2, cy - 7, 4, 14, 1.5, C.text); }
+    if (screen === 'play') { var b = buttons(f).pause, cx = b.x + b.w / 2, cy = b.y + b.h / 2; Draw.circle(ctx, cx, cy, 20, 'rgba(255,255,255,0.14)'); Draw.rect(ctx, cx - 6, cy - 7, 4, 14, 1.5, C.text); Draw.rect(ctx, cx + 2, cy - 7, 4, 14, 1.5, C.text); }
   }
   function draw(ctx, view, f, s, screen, info) {
     var cx = f.x + f.w / 2, cy = f.y + f.h / 2, i;
