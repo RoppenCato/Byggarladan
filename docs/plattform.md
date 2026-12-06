@@ -1,0 +1,89 @@
+# How it runs, is checked and is put out
+
+For Claude, in English. Pontus never needs to read this. Everything here is a page for the browser: plain JavaScript, a canvas
+or plain HTML, no build step, no framework, nothing to install but Node (Robin, 2026-12-06: "Vi vill göra det enkelt").
+
+## A build
+
+`node verktyg/nytt-bygge.mjs <skal> "<name>"` makes `byggen/<name>/`, a folder that holds everything it needs:
+
+```
+index.html     the page: plain <script src> lines in order
+grund/         the base, copied from the box's grund/src when the build was made
+src/           this build's own files: rules.js (numbers and words), game.js (rules), view.js (look), main.js (the page)
+tests/         run.js and the build's tests (Node)
+tools/         parsecheck.js, dupcheck.js
+beslut.md      Pontus decisions
+docs/          delar.md, ideer.md, prov.md, laget.md, skal.md
+musik/         his songs
+```
+
+A fix to `grund/` inside a build stays in that build. If it would serve every build, make it in the box's `grund/src` too
+(and say so in `om-ladan.md`).
+
+## The code
+
+- Every file is one global module in an IIFE, ending `if (typeof module !== 'undefined') module.exports = Name;`. It touches no
+  window at load time, so it loads in Node for the tests. Only `src/main.js` touches the page.
+- A module gets another with `need('Name', './file.js')` (require in Node, the global in the page). No `import`: the page
+  must also open straight from the file.
+- Comments at the end of a line or in `/* */`. Never code after `//` on the same line (dupcheck finds it).
+- Code and comments in English. Everything the player reads in Swedish, in `RULES.text`.
+- **Units.** `Loop` makes the window's shorter side `RULES.view.short` units (360). `Loop.w` and `Loop.h` are the view now.
+  Lay out from them every frame: a phone held upright is about 360 x 800, a wide window about 640 x 360.
+- **A thing to press** is at least 60 units across, with its reach.
+- **Input.** `Input.taps()`, `lifts()`, `swipes()`, `stick()` for the finger and the mouse alike; `Input.held('left')`,
+  `pressed('a')`, `axis()` for keys and on-screen buttons. Every game works with a finger alone and with keys alone.
+- **Rules are pure.** A state (plain data) and `step(state, dt, input)`. No `Math.random` (use `Rng` with a seed in the state),
+  no page, no drawing, no sound. Effects (`Fx`) may use `Math.random`.
+- **Numbers live in `src/rules.js`.** A change of feel is a change of a number there.
+- **What is saved** has a version. A change to its shape: raise `RULES.save.version`, add the step to `migrate`.
+- **Sound** is made in code (`Sound.def`, `Sound.play`). It can start only inside a press, a lift or a key; `Input.bind` runs
+  `Sound.unlock()` there. **Music** is a file played as it is (`RULES.music.src`).
+
+## The address flags
+
+- `?mute=1` no sound at all. Always test with it.
+- `?drive=1` the page makes no frames of its own; step them with `Loop.step(n)`. A hidden preview pane still moves, and a
+  check can be repeated exactly.
+- `?seed=7` the same game every time.
+- `App.screen()`, `App.state()`, `App.field()` tell a check what the game shows.
+
+## Checking
+
+```
+node verktyg/kontroll.mjs <bygge>     parse + names + the build's tests; exit 1 and lines marked !! on a fault
+node verktyg/kontroll.mjs --skal      every shell, each made into a fresh build under _prov/
+```
+
+Then try it yourself in the preview at two sizes, about 412 x 915 (a phone held upright) and about 1280 x 720, with `?mute=1`:
+start it, play it, lose, start again. Look at a picture of each. `Log.count()` must be 0. Say what you did not try.
+
+A test prints labelled values; a line starting `!!` is a fault. Every new rule gets a line. A bot that plays like a person
+(needs time to see, presses a few times a second) must be able to keep up: that is what says a game can be played.
+
+## The test page on the computer
+
+`.claude/launch.json` starts `node verktyg/server.js 8791`. `http://localhost:8791/` lists the builds ("Mina byggen");
+a build is at `http://localhost:8791/byggen/<name>/`. Nothing is cached. A build also opens straight from its `index.html`.
+
+## To the phone
+
+In this order. Which of them works on Pontus computer is noted in `om-ladan.md` once it has been tried there.
+
+1. **A private page in his Claude app** (if this session has a tool that publishes pages, an "artifact"): publish the build's
+   `index.html`, `grund/` and `src/` (and `musik/` if used), nothing else. Only he can open it, on any of his devices.
+   Inside that viewer: the address flags do not work; the browser's storage may be missing (`Save.storage` then keeps things
+   in memory and the best score is forgotten when the page closes: say so); sound starts at the first press; no downloads.
+   Lasting data across his devices needs the viewer's own storage capability: read the tool's guide before promising it.
+2. **The same Wi-Fi:** `node verktyg/server.js 8791 --lan` prints an address the phone can open while the computer is on.
+   Windows asks once whether Node may be reached on the network: explain the box first (rule 10 in `CLAUDE.md`).
+3. **An open address** (GitHub Pages or the like): only when Pontus asks for it in the chat, once for each time, and only
+   after the check under "Hans jobb" in `CLAUDE.md`. Setting it up the first time is a thing to ask Robin about.
+
+## Saving
+
+"Spara" is a git commit in the box's folder, one for each thing that is done, with a line in Swedish about what changed and
+why. Never rewrite history. "Ångra det senaste" is `git revert` of the last commit (a new commit that takes it back), never
+a reset. Whether saves are also sent to GitHub depends on how Robin set the box up: see `om-ladan.md`. Never store a password
+or a key in a file.

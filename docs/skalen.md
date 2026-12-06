@@ -1,0 +1,37 @@
+# Skalen
+
+Ett skal är ett litet färdigt bygge som går att prova direkt. När Pontus kommer med en idé tar du det skal som ligger
+närmast, klär om det till hans idé och visar honom (se "Utkast först, frågor sen" i `CLAUDE.md`).
+
+Alla skal delar samma grund (`grund\`), går med finger och med tangenter, och ser rätt ut både på en mobil som hålls
+upprätt och i ett brett fönster. Bilderna ritas i kod, ljuden görs i kod.
+
+Vilka skal som ska finnas är Claudes förslag ("mitt val", 2026-12-06). Robin kan stryka och lägga till.
+
+## Finns
+
+| Skal | Vad det är | Idéer det passar |
+| --- | --- | --- |
+| `tryck` | **Tryck och fånga.** Saker faller. Tryck på de rätta i tid, låt de fel vara. Tre liv, det går fortare och fortare. | Fånga muttrar, spräck ballonger, smäll flugor, sortera bra delar från dåliga. Allt som är "tryck på rätt sak i tid". |
+
+## Kommer
+
+| Skal | Vad det är | Idéer det passar |
+| --- | --- | --- |
+| `uppifran` | **Gå runt, sett uppifrån.** En figur som går åt alla håll, saker att plocka, sådant att akta sig för. | Äventyr, labyrint, samla saker, jaga och bli jagad. |
+| `sidan` | **Hoppa, sett från sidan.** En figur som springer och hoppar mellan plattor. | Hoppspel, springa i mål, samla mynt. |
+| `bil` | **Köra bil, sett uppifrån.** En bil som gasar, bromsar och svänger på en bana. | Racing på tid, parkera, köra bud. |
+| `rutnat` | **Rutnät.** Ett bräde med rutor man trycker på, ett drag i taget. | Memory, pussel, brädspel, kortspel. |
+| `hemsida` | **En hemsida.** En sida med rubrik, text, bilder och en spelare för hans låtar. | Hans musik, en sida om ett bygge, en inbjudan. |
+| `verktyg` | **Ett verktyg.** En lista, ett formulär och det som skrivits in sparat. | Anteckningar bil för bil, checklistor, räkna tid och delar. |
+
+## När inget skal passar
+
+Säg det rakt. Ta det närmaste och säg vad som skiljer, eller bygg på `grund\` utan skal: en tom sida med
+`grund\` kopplad är också en början. Ett bygge får blanda: ett spel kan ha en lista, ett verktyg kan ha ett litet spel.
+
+## Ett nytt skal
+
+Ett skal är en mapp under `skal\` med `index.html`, `src\`, `tests\` och `SKAL.md`. `{{BYGGE}}` (namnet), `{{NYCKEL}}`
+(mappnamnet) och `{{DATUM}}` fylls i när ett bygge görs. Kontrollera alla skal med `node verktyg/kontroll.mjs --skal`.
+Blir ett av Pontus byggen något han vill utgå från igen, gör ett skal av det och skriv upp det här.

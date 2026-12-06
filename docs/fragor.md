@@ -1,0 +1,24 @@
+# Frågorna efter första utkastet
+
+Robins spelguide har 25 startfrågor. Här är det få, och de kommer **efter** att Pontus har fått prova ett utkast: det
+är lättare att säga vad man vill när man har något framför sig.
+
+Ställ dem som rutor att trycka på, högst fyra åt gången, ditt förslag först, och "Vet inte, välj du" där det får plats.
+Hoppa över en fråga som utkastet eller han själv redan har svarat på. Skriv svaren i byggets `beslut.md`, med hans ord.
+
+1. **Känns det här som din idé?** Ja, bygg vidare / Nästan, men … / Nej, det var inte så jag menade. (Vid "nej": fråga
+   vad han såg framför sig, i vanliga ord i chatten, och gör ett nytt utkast.)
+2. **Vad ska det heta?** Hans namn, eller tre förslag.
+3. **Vem är det till?** Bara dig / kompisar som får en länk / vem som helst.
+4. **Hur ska det kännas?** Lugnt / lagom / stressigt. (Det styr siffrorna: hur fort, hur svårt.)
+5. **Var ska det mest användas?** På mobilen / på datorn / lika mycket på båda.
+6. **Vill du ha din egen musik i det?** Ja, jag gör en låt i Suno / Ja, hjälp mig med text och stil / Nej, inte nu.
+
+Det som bara gäller verktyg och hemsidor:
+
+7. **Ska det som skrivs in sparas?** Bara på den här mobilen eller datorn / Jag vet inte, förklara skillnaden.
+   (Förklara då i två meningar: det som sparas på en mobil finns bara på den mobilen.)
+8. **Finns det något i det som inte får synas för andra?** (Kunders namn, regnummer, arbetsgivarens material: se
+   "Hans jobb" i `CLAUDE.md`.)
+
+Allt annat väljer du själv och märker "mitt val".
