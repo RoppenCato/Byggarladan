@@ -196,7 +196,10 @@ bara i `bil-3d`.
   - Något på Pontus dator, och hur fort `bil-3d` går på en vanlig dator eller på hans mobil.
   - `bil-3d` på en riktig mobil: tummen på plattan, lutningen, hur det känns att köra.
   - Att en mobil kommer fram till provsidan över wifi (Windows brandvägg kan fråga första gången).
-  - `bil-3d` som privat sida, och den installerbara kopian på en egen adress.
+  - `bil-3d` i Claude-appens visare. Det ligger på sidan Skalen, men kontrollen i molnet kunde inte rita 3D där. I en
+    vanlig webbläsare startar det och går att köra utan fel. Robin är ombedd att prova på sin mobil.
+  - Den installerbara kopian av `bil-3d` på en egen adress.
+  - `uppifran`, `sidan` och `bil` på en riktig mobil.
   - En riktig stad hämtad från kartan härifrån (`npm run town`). Bara den påhittade staden är körd.
   - Hur Claude-appens frågor om lov ser ut för en nybörjare. Om Claude på hans dator har verktyget för privata sidor.
   - Hur något låter (det hör bara Pontus och Robin).
@@ -225,12 +228,22 @@ Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06).
   vägg, och på en mobil som hålls liggande ligger styrspaken och knappen över marken.
 - **Kontrollen som ritar** (`grund\tests\rita.js`) når resultatskärmen bara i `tryck` och `sidan`. En liten krok i
   varje skal (`App`) skulle täppa till det.
+- **Sidan Skalen:** låt `verktyg\visa-skalen.mjs` ta med ett skal med egna hjälpprogram när det är byggt, så att
+  `bil-3d` inte behöver läggas in för hand.
 
 ## På Robins dator och i hans konto
 
-- Robin har två privata sidor i sitt Claude-konto, gjorda i molnet ur lådan: **Skalen** (alla de små skalen bakom en
-  första sida, gjord med `node verktyg/visa-skalen.mjs <mapp>`) och **Tryck och fånga** (det första skalet för sig).
-  Läggs ett skal till eller ändras: lägg ut en ny version av Skalen, så att hans länk är densamma. `bil-3d` är inte med.
+- Robin har två privata sidor i sitt Claude-konto, gjorda i molnet ur lådan: **Skalen** (alla åtta skalen bakom en
+  första sida) och **Tryck och fånga** (det första skalet för sig). Läggs ett skal till eller ändras: lägg ut en ny
+  version av Skalen, så att hans länk är densamma.
+- **Så görs Skalen.** Sju skal kommer ur `node verktyg/visa-skalen.mjs <mapp>`. `bil-3d` läggs till för hand: gör ett
+  bygge av det, kör `npm run build`, kopiera byggets `dist\` till `<mapp>\bil-3d\`, och lägg ett kort till på första
+  sidan ("Köra bil i 3D"). Glöms det steget försvinner 3D-kortet i nästa version. Sett på sidan 2026-12-06: åtta kort,
+  och `bil-3d` ligger med.
+- Skalen är gjord före provläget i `verktyg`, så den ligger ett steg efter lådan. Inget annat i skalen har ändrats
+  sedan dess, och provläget märks inte på sidan: adressens tillägg fungerar inte i visaren.
+- Molnchatten som byggde lådan skrev 2026-12-06 att den stängs, på Robins ord till den. Dess sista sparning är
+  `25094f6`, och den finns här. Inget därifrån ligger osparat.
 - Drok-repot och dess studior har inget med lådan att göra. Inget ur lådan läggs där.
 - Robins spelguide (`C:\dev\2D game template`) kopieras ur, aldrig flyttas eller ändras härifrån.
 
