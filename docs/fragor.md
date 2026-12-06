@@ -4,6 +4,7 @@ Robins spelguide har 25 startfrågor. Här är det få, och de kommer **efter** 
 är lättare att säga vad man vill när man har något framför sig.
 
 Ställ dem som rutor att trycka på, högst fyra åt gången, ditt förslag först, och "Vet inte, välj du" där det får plats.
+Fråga 1 till 4 först, när han har provat och sagt något om utkastet. Fråga 5 och 6 när han har svarat på dem.
 Hoppa över en fråga som utkastet eller han själv redan har svarat på. Skriv svaren i byggets `beslut.md`, med hans ord.
 
 1. **Känns det här som din idé?** Ja, bygg vidare / Nästan, men … / Nej, det var inte så jag menade. (Vid "nej": fråga

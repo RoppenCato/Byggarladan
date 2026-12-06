@@ -18,6 +18,9 @@ Vad lådan är och varför den ser ut som den gör: `om-ladan.md`. Vad Claude f�
 5. **Öppna mappen i Claude-appen**, under Code, och välj mappen.
 6. **Prova att det går.** Skriv till exempel: "Jag vill göra ett spel där man fångar muttrar som faller." Claude ska göra
    ett bygge ur skalet `tryck`, visa det bredvid chatten och säga hur man provar. Det är provet på att allt sitter.
+7. **Prova körspelet.** Skriv till exempel: "Jag vill köra bil i en stad." Claude ska göra ett bygge ur skalet `bil-3d`.
+   Det är din körspelsmall, och det enda skalet som hämtar egna hjälpprogram från nätet: första gången för varje bygge,
+   ungefär en minut, och datorn måste vara uppkopplad då. Sedan går det utan nät.
 
 ## Saker du bestämmer vid uppsättningen
 
@@ -34,12 +37,14 @@ Vad lådan är och varför den ser ut som den gör: `om-ladan.md`. Vad Claude f�
 ```
 node verktyg/kontroll.mjs --skal                        kontrollerar alla skal
 node verktyg/nytt-bygge.mjs tryck "Fånga muttrarna"     gör ett bygge i byggen\fanga-muttrarna
+node verktyg/nytt-bygge.mjs bil-3d "Min stad"           körspelet: sedan npm install i byggen\min-stad, en gång
 node verktyg/server.js                                  provsidan: http://localhost:8791
 node verktyg/visa-skalen.mjs                            en sida med alla skalen: http://localhost:8791/_prov/skalen/
 node verktyg/server.js 8791 --lan                       samma, och mobilen på samma wifi kan öppna den
 ```
 
-Ett bygge går också att öppna direkt: dubbelklicka på `index.html` i byggets mapp.
+Ett bygge går också att öppna direkt: dubbelklicka på `index.html` i byggets mapp. Det gäller inte körspelet (`bil-3d`):
+det har en egen provsida, som Claude startar, och visas under "Mina byggen" när Claude har gjort en byggd kopia.
 
 ## Vad som finns
 

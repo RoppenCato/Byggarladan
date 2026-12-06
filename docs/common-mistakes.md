@@ -242,3 +242,61 @@ game adds its own at the bottom, with the game and the date. Read before the set
     publish went through" without knowing who had run it; and for weeks the rule was "Robin runs the deploy" when the
     truth was narrower. Rule: a publish goes through when Robin asks for it in his own words and is refused when he
     has not; say who published only when you know; the setup and the rule are `GUIDE.md` section 11.
+83. MrDriver, 2026-11-20: "The walking is a bit shaky with the camera" (Robin, on his phone). The game stepped 60
+    times a second and the phone drew 90 or 120 pictures: a walker drawn where the last step left him stood still
+    one picture and jumped the next, while the camera glided. The pane draws 60, so it never showed there. Rule: a
+    game with fixed steps draws everything between its last two steps (a share of the way from the one to the
+    other) from its first day, and a test draws at 50, 60, 90, 120 and 144 pictures a second.
+84. MrDriver, 2026-11-20: a follow camera that a wall pulled in picked the nearest of eight places on its line and
+    jumped in and out along every house. Rule: a camera's wanted place changes evenly with what it avoids, comes in
+    fast and goes out slowly, and the camera is slid to it, never placed.
+85. MrDriver, 2026-11-20: Robin, "the system needs to be separated from the maps so that any maps can be used": two
+    towns had crept into the code (a street, an address, the start, "the other town"). Rule: what is special to a
+    level or a map is in its own file, the game reads every one through one checked door that says in plain words
+    what is wrong and fills in what is left out, a made-up map proves it, and a test reads the code for map names.
+86. MrDriver, 2026-11-20: forty figures of twenty parts would have been 800 draws. Rule: many of the same thing are
+    one instanced mesh for each kind of part across all of them; the hero, the crowd and the monsters share a body.
+87. MrDriver, 2026-11-10: "When i stop at a spot, i cant click anything" (Robin). The stick's styles were written
+    `.stick .row`, and the game puts the class `stick` on `<body>`: the rule caught every panel's rows and laid them
+    over the buttons. Rule: a class put on `<body>` never starts a selector by itself, a shared name ("row") stays
+    inside its own part of the screen, and after a change to the controls every sheet is opened once in the pane.
+88. MrDriver, 2026-11-20: a test of smoothness ("no car moves more than a step, none turns more than a little")
+    found kinks, hairpins and cars spinning on the spot that nobody had asked about. Rule: when a thing must be
+    smooth, measure every step of a long run, not the case in mind.
+89. MrDriver, 2026-11-21: a bicycle added as a second "car" broke the car rules' tests, which counted on the list's
+    order. Rule: a test names what it needs from a new game; it does not count on a list's order or length.
+90. MrDriver, 2026-11-21: a whole wave of sound was written with the sound off and called built. Rule: sound made
+    with `?mute=1` is a guess: say so in the plan and to Robin, and ask the Sound Director before calling it done.
+91. MrDriver, 2026-11-21 and 2026-12-01: Robin picked the toy figures on one branch and the other still had box
+    people; the fix for a shaky picture (83) lived on one branch for ten days while the other juddered on his PC.
+    Rule: a look he picks and a fix a lesson names go to every branch and every place that draws the same thing,
+    or he is told where they are not yet.
+92. MrDriver, 2026-11-30: a builder was handed the whole 3D library as a value (`build({ THREE })`); the bundler
+    could no longer tell what was used and the script grew by 230 kB. Rule: every file imports what it uses by
+    name; a library is never passed about as a value; the build's size is read after every new file.
+93. MrDriver, 2026-11-30: a hull's last section was `cos(k π / 2)` with k a hair over 1, a negative number raised
+    to 0.8: not a number, and a boat with holes. Rule: clamp what is fed to a root or a power.
+94. MrDriver, 2026-11-30: nine flamingos stood on one spot and of 110 alligators none was a crocodile. The hash
+    multiplied once a character, so keys that differed in their last character, or shared a tail, gave numbers
+    that leaned the same way. Rule: a number from a key goes through a finishing mix (`mixed(key)`), and the old
+    plain hash stays only where things already placed must not move.
+95. MrDriver, 2026-11-30: ponds were painted into the ground's ten-metre cells and also drawn as their own shape;
+    the paint reached ten metres past the bank. Rule: a thing is painted or drawn exactly, one of the two.
+96. MrDriver, 2026-11-30: wet sand was laid over the beach as an unlit dark brown and showed exactly as bright as
+    the sunlit sand: drawn, and invisible (painting it red found it). Rule: an overlay on lit ground is lit the
+    same way; when a thing is drawn and not seen, paint it red before looking for why it is hidden.
+97. MrDriver, 2026-11-30: a test held the pedal to the floor and saw 42 km/h on sand where the game, driven by its
+    speed strip, holds 31: the cap is eased into. Rule: test a number the way the game asks for it.
+98. MrDriver, 2026-11-30: a commit was chained after a test run piped through a filter (`vitest | grep && git
+    commit`): the filter's exit was 0 and the commit went in with a failing test. Rule: run the tests, read their
+    last line, then commit as its own command.
+99. MrDriver, 2026-11-30: the script crept to its budget three kilobytes at a time and went one over on a small
+    feature; the budget was raised. Rule: within a twentieth of a budget, the split (the rarely used screens
+    loaded when asked for) is the next item on the plan, before the feature that would break it.
+100. MrDriver, 2026-11-30: the first open after a publish ran the old script with the new data files, and showed
+    plain words where the new build has its own. Rule: check a publish on its second load, and data files a new
+    build reads must be readable by the build before it.
+101. MrDriver, 2026-12-01: the browser pane was hidden, so the game's own loop never ran there and a change to it
+    could not be seen working. Rule: when the loop itself must be seen running, start a headless Chrome with a
+    debugging port, hold the keys through it, and read the frame log and the errors (the driving starter's
+    `tools\dev\headless.mjs`).

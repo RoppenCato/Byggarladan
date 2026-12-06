@@ -32,7 +32,10 @@ säga vad han vill ha, och få det byggt och visat.
   jag kan clona till hans dator sen?")
 - **Robins körspelsmall ska följa med.** (Robin, 2026-12-06: "Theres a new game template added for a driving game. Make
   sure that will be part of his package") Mallen är `starters\driving-3d` i Robins spelguide, gjord samma dag ur MrDriver.
-  Den blir skalet `bil-3d`.
+  Den är skalet `bil-3d`.
+- **En övermapp, och en undermapp för varje projekt.** (Robin, 2026-12-06: "Jag tänker att han har en "övermapp" och sen
+  een undermapp för varje projekt") Lådan är övermappen. Varje bygge är en egen mapp under `byggen\`.
+- **Han heter Pontus och sitter vid en Windows-dator.** (Robin, 2026-12-06, valt i rutor i chatten på Robins dator.)
 - **Suno och hans jobb är saker att bygga kring.** (Robin, 2026-12-06: "Han tycker om att göra AI musik också med Suno
   (men jag vet inte hur han brukar jobba där)" och "Han jobbar med bilar (bilplåtslagare/mekaniker, utbildad på tesla bilar). Du kanske
   kan göra något med det han kan ha användning för.")
@@ -51,6 +54,22 @@ säga vad han vill ha, och få det byggt och visat.
   Pontus Claude tar det lilla för ett snabbt utkast och det stora när han vill köra i en stad.
 - **`bil-3d` är undantaget från "inget byggsteg".** Det är skrivet med Vite och Three.js och har egna hjälpprogram, så
   verktygen kopierar det som det är och kontrollerar det med dess egna tester. Hur står i `docs\plattform.md`.
+- **Så är `bil-3d` anpassat till lådan** (mallens kod är annars orörd):
+  - Alla ord på skärmen är på svenska, också gatorna och skyltarna i den påhittade staden Gridby. Pengarna står i kr.
+    Det som en trasig kartfil säger är kvar på engelska: det läser Claude, inte Pontus.
+  - Varje bygge sparar under sitt eget namn, så två körspel på samma provsida aldrig läser varandras sparade spel.
+  - Den byggda kopian (`npm run build`) är vanliga filer som går från vilken mapp som helst och inte lägger kvar gamla
+    filer i webbläsaren. Kopian som går att installera på mobilen görs för sig (`npm run build:app`) och är bara till
+    för en egen adress. Mallen gjorde alltid den installerbara; på provsidan hade den visat gamla filer efter en ändring.
+  - Bygget får en egen rad i `.claude\launch.json` när det görs, med en egen port från 8801, så Pontus Claude startar
+    dess provsida med namnet, som den vanliga provsidan.
+  - Provsidan syns bara på den egna datorn tills någon ber om annat, så Windows inte frågar om nätverket. Mallen visade
+    den på hela wifi-nätet från början.
+  - Mallens två sidor om 3D på mobilen och om vad MrDriver lärde följer med i skalet (`docs\platform-3d.md`,
+    `docs\lessons-mrdriver.md`). `docs\skal.md` säger hur de läses här: där det står Robin är det Pontus som bestämmer,
+    och där det står Art Director eller Sound Director är det Claude.
+  - MrDrivers egen kod följer inte med. Där skalets `EXPAND.md` säger "MrDriver har det" får Pontus Claude bygga från
+    beskrivningen, eller säga att det är något att be Robin om.
 - **Varje bygge är en egen mapp med allt det behöver** (`byggen\<namn>\`), gjord av ett verktyg ur `grund\` och ett skal.
   Då går ett bygge att lägga ut som det är, och ett trasigt bygge förstör inget annat.
 - **En sida för dator och mobil.** Skärmen mäts i enheter där den korta sidan alltid är 360, så samma spel går upprätt på
@@ -59,7 +78,7 @@ säga vad han vill ha, och få det byggt och visat.
   program till.
 - **Robins papper följer med, förenklade:** beslut med namn och datum (`beslut.md`), idébank (`docs\ideer.md`), en del i
   taget (`docs\delar.md`, en fil i stället för en per kapitel), tre förslag vid stora val, "klart betyder provat", och de
-  82 misstagen (`docs\common-mistakes.md`, oförändrad).
+  101 misstagen (`docs\common-mistakes.md`, oförändrad).
 - **Tre regler för hans jobb:** aldrig påhittade siffror om bilar, aldrig kunders uppgifter på en öppen sida, inget som
   kopplas till arbetsgivarens system.
 - **Det som är för Claude är på engelska** (`docs\plattform.md`, `docs\laget.md`, `docs\skal.md`, koden). Allt Pontus ser
@@ -69,8 +88,14 @@ säga vad han vill ha, och få det byggt och visat.
 
 Från `starters\browser-2.5d`: felloggen och bildruteloggen (`grund\src\log.js`), sparandet med version och flytt
 (`save.js`), de två kontrollerna (`grund\tools\`), testkörningen (`grund\tests\run.js`), och sättet att skriva varje fil
-så att den går i Node. `docs\common-mistakes.md` är mallens `lessons\common-mistakes.md`. Utelämnat: Blender-kedjan,
-Sonic Pi, Mixamo, de tre chattarna, Phaser och Vite, Cloudflare, servern för flera spelare.
+så att den går i Node. `docs\common-mistakes.md` är mallens `lessons\common-mistakes.md`, hela, till och med misstag 101.
+
+Från `starters\driving-3d` (mallen som den stod 2026-12-06, `a9330f6`): hela skalet `bil-3d`. Med det följer
+`platforms\phone-3d.md` och `lessons\mrdriver-3d-real-towns.md`, som `docs\platform-3d.md` och `docs\lessons-mrdriver.md`
+i skalet. Ändras mallen får skalet hämtas om för hand: det som är ändrat här står under "Claudes val".
+
+Utelämnat: Blender-kedjan, Sonic Pi, Mixamo, de tre chattarna, Phaser, Cloudflare, servern för flera spelare. Vite finns
+bara i `bil-3d`.
 
 ## Provat och inte provat
 
@@ -78,15 +103,42 @@ Sonic Pi, Mixamo, de tre chattarna, Phaser och Vite, Cloudflare, servern för fl
   och ett är använt i en riktig webbläsare i mobilstorlek och datorstorlek, med finger och med mus eller tangenter, utan
   fel i loggen; ljudet startar vid första trycket; ett bygge öppnas direkt från filen; sidan med alla skalen
   (`verktyg\visa-skalen.mjs`) fungerar som en privat sida i Claude-appens visare.
-- **Inte här än, 2026-12-06:** skalet `bil-3d`. Mallen låg bara på Robins dator när lådans verktyg gjordes redo för den.
-  Verktygen är provade med ett låtsasskal, inte med mallen själv.
-- **Inte provat:** något på Pontus dator. Hur Claude-appens frågor om lov ser ut för en nybörjare. Om Claude på hans dator
-  har verktyget som lägger ut en privat sida till mobilen. Hur något låter (det hör bara Pontus och Robin). I appens
-  visare går det inte att spara en fil, så verktygets "Spara en kopia till fil" fungerar bara i en vanlig webbläsare.
+- **Provat på Robins Windows-dator, 2026-12-06** (Windows 11, Node 24, i Claude-appen):
+  - `node verktyg/kontroll.mjs --skal` går igenom för de sju skal som fanns då (`tryck`, `rutnat`, `hemsida`, `verktyg`,
+    `uppifran`, `sidan` och `bil-3d` med sina 158 tester).
+  - Provsidan startar ur `.claude\launch.json` och visas bredvid chatten. "Mina byggen" listar byggena.
+  - Ett bygge ur `tryck` öppnas direkt från filen (`index.html`) i Chrome.
+  - `bil-3d` hela vägen: nytt bygge, hjälpprogrammen hämtade (fem sekunder här, med snabbt nät), testerna, den egna
+    provsidan ur `.claude\launch.json`, den byggda kopian under "Mina byggen", och den installerbara kopian byggd.
+    Kört i mobilstorlek (412 x 915) och i ett brett fönster (1280 x 720) utan ljud: startskärmen, "Så kör du",
+    körning längs den blå linjen, pausmenyn, inställningarna, kartan. Inga fel i loggen. Med tangenter i en webbläsare
+    som ingen ser (`npm run headless`): 60 bilder i sekunden på den här datorn, som har ett starkt grafikkort.
+  - Provsidan för samma wifi (`--lan`) skriver ut en adress och svarar på den från datorn själv.
+  - Claude här har verktyget som lägger ut en privat sida. Inget är utlagt härifrån.
+  - **Provet med Pontus mening.** En Claude som bara hade `CLAUDE.md` fick meningen "Jag vill göra ett spel där man fångar
+    muttrar som faller." Den tog skalet `tryck`, klädde om det till muttrar i en verkstad, körde kontrollerna och skrev
+    ett svar på vanlig svenska utan ett enda kommando. Provbygget gick att spela och är borttaget. Provet gjordes av en
+    hjälpare utan webbläsare och utan att spara, så de delarna är inte provade. Det den fann otydligt är rättat: ett
+    arbetsnamn innan han har valt namn, att frågorna kommer först när han har provat, var "mitt val" och öppna frågor
+    skrivs, att misstagslistan inte läses inför ett utkast och att `CLAUDE.md` gäller före den, när ett utkast sparas,
+    och att mobilen erbjuds efter datorn.
+- **Inte provat:**
+  - Något på Pontus dator, och hur fort `bil-3d` går på en vanlig dator eller på hans mobil.
+  - `bil-3d` på en riktig mobil: tummen på plattan, lutningen, hur det känns att köra.
+  - Att en mobil kommer fram till provsidan över wifi (Windows brandvägg kan fråga första gången).
+  - `bil-3d` som privat sida, och den installerbara kopian på en egen adress.
+  - En riktig stad hämtad från kartan härifrån (`npm run town`). Bara den påhittade staden är körd.
+  - Hur Claude-appens frågor om lov ser ut för en nybörjare. Om Claude på hans dator har verktyget för privata sidor.
+  - Hur något låter (det hör bara Pontus och Robin).
+  - Ingen kontroll ritar något. Ett skrivfel i det som ritar (`src\view.js`, filen som ändras mest när ett skal kläs om)
+    går igenom kontrollerna och syns först i webbläsaren. Därför gäller "prova själv" alltid.
+  - I appens visare går det inte att spara en fil, så verktygets "Spara en kopia till fil" fungerar bara i en vanlig
+    webbläsare.
 
 ## Öppet, för Robin
 
-- Texten i `CLAUDE.md`: Robin har sett ett första utkast som bild men inte sagt något om orden.
+- Texten i `CLAUDE.md`: Robin har sett ett första utkast som bild men inte sagt något om orden. Efter provet med Pontus
+  mening är nio ställen förtydligade (2026-12-06, "mitt val"); inget av det Robin har bestämt är ändrat.
 - Listan över skal: stryk och lägg till.
 - Namnet Byggarlådan.
 - Vems GitHub repot ska ligga på när Pontus bygger, och om hans sparade ändringar ska skickas dit. Se `README.md`.

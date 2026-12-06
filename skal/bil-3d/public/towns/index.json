@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "towns": [
+    {
+      "id": "gridby",
+      "name": "Gridby",
+      "country": "",
+      "start": true,
+      "kind": "made-up",
+      "file": "towns/gridby.json",
+      "center": null,
+      "radius": 460,
+      "stats": {
+        "roads": 17,
+        "drivable": 17,
+        "oneway": 0,
+        "rails": 2,
+        "buildings": 173,
+        "addresses": 173,
+        "areas": 44,
+        "barriers": 0,
+        "spots": 13,
+        "landmarks": 10,
+        "places": 10
+      },
+      "kb": 74,
+      "fetched": null
+    }
+  ]
+}

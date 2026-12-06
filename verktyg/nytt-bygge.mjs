@@ -4,7 +4,9 @@
 //   node verktyg/nytt-bygge.mjs --lista                             the shells there are
 //   ... --till <folder>                                             make it somewhere else than byggen/ (the checks use this)
 // A shell with its own package.json brings its own tools (the 3D driving shell): it is copied as it is, without the base
-// and the base's checks, and its build is installed, run and tested with npm (docs/plattform.md says how).
+// and the base's checks, and its build is installed, run and tested with npm (docs/plattform.md says how). Its package
+// gets the build's name, and a build under byggen/ gets a line of its own in .claude/launch.json (its own test page, on
+// a port of its own from 8801 up), so the app can show it beside the chat.
 // The name is the player's (Swedish, any letters). The folder's name is made from it: small letters, no å ä ö, no spaces.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,13 +33,35 @@ function copyDir(from, to, fill, skip) {
     else fs.copyFileSync(a, b);
   }
 }
+const launchFile = path.join(root, '.claude', 'launch.json');
+const readJson = (file, or) => fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : or;
+const writeJson = (file, j) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(j, null, 2) + '\n'); };
+function freePort(key) {                                                         // the first port from 8801 that no other line of launch.json holds
+  const used = new Set((readJson(launchFile, {}).configurations || []).filter(c => c.name !== key).map(c => c.port));
+  let p = 8801; while (used.has(p)) p++; return p;
+}
+function ownSetup(dest, key, port) {                                             // a build with its own tools: its name, and its own test page
+  for (const f of ['package.json', 'package-lock.json']) {
+    const file = path.join(dest, f), j = readJson(file, null); if (!j) continue;
+    j.name = key; if (j.packages && j.packages['']) j.packages[''].name = key;
+    writeJson(file, j);
+  }
+  if (!port) return;
+  const j = readJson(launchFile, { version: '0.0.1', configurations: [] }), rel = 'byggen/' + key;
+  j.configurations = (j.configurations || []).filter(c => c.name !== key);       // Vite run by Node itself, as the box's own test page is: the same on every computer
+  j.configurations.push({ name: key, runtimeExecutable: 'node', runtimeArgs: [rel + '/node_modules/vite/bin/vite.js', rel, '--port', String(port), '--strictPort'], port });
+  writeJson(launchFile, j);
+}
 export function make(shell, name, destRoot) {
   if (!shells().includes(shell)) throw new Error('no shell named "' + shell + '". There is: ' + shells().join(', '));
   const key = slug(name), dest = path.join(destRoot || path.join(root, 'byggen'), key);
   if (fs.existsSync(dest)) throw new Error('there is already a build in ' + dest);
   const today = new Date().toISOString().slice(0, 10);
-  const fill = t => t.replaceAll('{{BYGGE}}', name).replaceAll('{{GAME}}', name).replaceAll('{{NYCKEL}}', key).replaceAll('{{DATUM}}', today).replaceAll('{{SKAL}}', shell);   // {{GAME}} is the name in Robin's starters
-  const from = path.join(shellsDir, shell), own = ownTools(from);
+  const from = path.join(shellsDir, shell), own = ownTools(from), port = own && !destRoot ? freePort(key) : null;
+  const runs = !own ? '`http://localhost:8791/byggen/' + key + '/` (the test page)'                       // where the build is looked at, for docs/laget.md
+    : (port ? 'its own test page, the entry `' + key + '` in `.claude\\launch.json` (`http://localhost:' + port + '/`)' : '`npm run dev` in its folder (`http://localhost:5173/`)') +
+      ', after `npm install` in its folder once; the built copy (`npm run build`) also at `http://localhost:8791/byggen/' + key + '/dist/`';
+  const fill = t => t.replaceAll('{{BYGGE}}', name).replaceAll('{{GAME}}', name).replaceAll('{{NYCKEL}}', key).replaceAll('{{DATUM}}', today).replaceAll('{{SKAL}}', shell).replaceAll('{{PROVSIDA}}', runs);   // {{GAME}} is the name in Robin's starters
   copyDir(path.join(root, 'mallar', 'bygge'), dest, fill);                                   // the papers: beslut.md, docs/
   if (!own) {
     copyDir(path.join(root, 'grund', 'src'), path.join(dest, 'grund'), fill);                // the base every build shares
@@ -50,8 +74,8 @@ export function make(shell, name, destRoot) {
   if (!own) {
     fs.mkdirSync(path.join(dest, 'musik'), { recursive: true });
     if (!fs.existsSync(path.join(dest, 'musik', 'README.md'))) fs.writeFileSync(path.join(dest, 'musik', 'README.md'), 'Här läggs låtarna (MP3 från Suno). Vilken som spelas står i `src/rules.js`, under `music`.\n');
-  }
-  return { dest, key, own };
+  } else ownSetup(dest, key, port);
+  return { dest, key, own, port };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -63,8 +87,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const r = make(rest[0], rest.slice(1).join(' '), destRoot);
     const rel = path.relative(root, r.dest).replaceAll('\\', '/'), inside = !rel.startsWith('..') && !path.isAbsolute(rel);
     console.log('made ' + (inside ? rel : r.dest) + ' from the shell ' + rest[0]);
-    if (r.own) console.log('it brings its own tools: run "npm install" in that folder once (needs the internet), then "npm run dev" shows it (docs/plattform.md)');
-    else if (!destRoot) console.log('try it: http://localhost:8791/byggen/' + r.key + '/   (the test page must be running: node verktyg/server.js)');
+    if (r.own) console.log('it brings its own tools: run "npm install" in that folder once (needs the internet); then ' + (r.port ? 'its test page is the entry "' + r.key + '" in .claude/launch.json: http://localhost:' + r.port + '/' : '"npm run dev" there shows it') + ' (docs/plattform.md)');
+    else if (!destRoot) console.log('try it: http://localhost:8791/byggen/' + r.key + '/   (the test page must be running: the entry "provsidan" in .claude/launch.json)');
     console.log('check it: node verktyg/kontroll.mjs ' + (destRoot ? '--mapp "' + r.dest + '"' : r.key));
   } catch (e) { console.log(e.message); process.exit(1); }
 }

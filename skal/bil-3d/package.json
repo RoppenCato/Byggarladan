@@ -1,0 +1,32 @@
+{
+  "name": "bil-3d",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A driving game in towns made from map data, low-poly 3D in Three.js, for a phone's browser and a computer.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:app": "vite build --mode app",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "town": "node tools/fetch-town.mjs",
+    "towns": "node tools/fetch-town.mjs --all",
+    "icons": "node tools/make-icons.mjs",
+    "weigh": "node tools/dev/weigh.mjs",
+    "headless": "node tools/dev/headless.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "pngjs": "^7.0.0",
+    "vite": "^8.3.5",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.0"
+  }
+}
