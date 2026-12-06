@@ -111,6 +111,8 @@ In this order. Which of them works on Pontus computer is noted in `om-ladan.md` 
 ## Saving
 
 "Spara" is a git commit in the box's folder, one for each thing that is done, with a line in Swedish about what changed and
-why. Never rewrite history. "Ångra det senaste" is `git revert` of the last commit (a new commit that takes it back), never
+why. Add what belongs to that thing, by its path (the build's folder; `.claude/launch.json` when a build got a line there),
+never everything at once: other things may lie unsaved in the folder. A new draft is one save: the build as the tool made
+it and its first dressing together. Never rewrite history. "Ångra det senaste" is `git revert` of the last commit (a new commit that takes it back), never
 a reset. Whether saves are also sent to GitHub depends on how Robin set the box up: see `om-ladan.md`. Never store a password
 or a key in a file.

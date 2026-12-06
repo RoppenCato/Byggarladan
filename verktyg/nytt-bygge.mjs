@@ -88,7 +88,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const rel = path.relative(root, r.dest).replaceAll('\\', '/'), inside = !rel.startsWith('..') && !path.isAbsolute(rel);
     console.log('made ' + (inside ? rel : r.dest) + ' from the shell ' + rest[0]);
     if (r.own) console.log('it brings its own tools: run "npm install" in that folder once (needs the internet); then ' + (r.port ? 'its test page is the entry "' + r.key + '" in .claude/launch.json: http://localhost:' + r.port + '/' : '"npm run dev" there shows it') + ' (docs/plattform.md)');
-    else if (!destRoot) console.log('try it: http://localhost:8791/byggen/' + r.key + '/   (the test page must be running: node verktyg/server.js)');
+    else if (!destRoot) console.log('try it: http://localhost:8791/byggen/' + r.key + '/   (the test page must be running: the entry "provsidan" in .claude/launch.json)');
     console.log('check it: node verktyg/kontroll.mjs ' + (destRoot ? '--mapp "' + r.dest + '"' : r.key));
   } catch (e) { console.log(e.message); process.exit(1); }
 }

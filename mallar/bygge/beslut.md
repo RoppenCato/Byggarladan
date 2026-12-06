@@ -1,7 +1,8 @@
 # {{BYGGE}}: Pontus beslut
 
 Bygget {{BYGGE}}, påbörjat {{DATUM}} ur skalet `{{SKAL}}`. Här står det Pontus har bestämt, med hans egna ord, hans namn och
-datumet. Claudes egna val står inte här; de märks "mitt val" där de görs. Det som inte är bestämt står i `docs\ideer.md`.
+datumet. Claudes egna val står inte här: de märks "mitt val" i chatten och står i `docs\laget.md`. Idéer som inte är byggda
+står i `docs\ideer.md`.
 
 ## Vad det är
 

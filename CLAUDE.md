@@ -24,10 +24,14 @@ När Pontus kommer med en idé får han något att prova innan han får frågor 
 (alltså förberedda skal) som kan slänga upp enkla utkast att testa").
 
 1. Välj det skal som ligger närmast idén. Skalen står i `docs\skalen.md`.
-2. Gör ett bygge av det: `node verktyg/nytt-bygge.mjs <skal> "<namnet>"`. Det hamnar i `byggen\<namn>\`.
+2. Gör ett bygge av det: `node verktyg/nytt-bygge.mjs <skal> "<namnet>"`. Det hamnar i `byggen\<namn>\`. Ta ett
+   arbetsnamn ur hans egna ord. Byter han namn senare ändras det som syns; mappen behåller sitt första namn.
 3. Klä om det till hans idé: namnet, raden som säger hur man spelar, färgerna, vad sakerna föreställer. Inte mer.
-4. Kör kontrollerna, prova själv, och visa honom: en länk och en bild, och exakt hur han provar.
-5. Fråga sedan, högst det som står i `docs\fragor.md`, och skriv svaren i byggets `beslut.md`.
+4. Kör kontrollerna, prova själv, spara, och visa honom: bygget öppet i rutan bredvid chatten, länken dit, en bild,
+   och exakt hur han provar. Sluta där. Han ska hinna prova innan han får frågor, och en ruta med frågor lägger sig
+   över det du just har visat.
+5. När han har provat och sagt något: fråga, högst det som står i `docs\fragor.md`, och skriv svaren i byggets
+   `beslut.md`.
 
 Passar inget skal: säg det rakt, ta det närmaste och säg vad som skiljer, eller bygg på `grund\` utan skal. Ett
 utkast är till för att slängas om det känns fel. Säg det också.
@@ -77,8 +81,10 @@ utkast är till för att slängas om det känns fel. Säg det också.
 
 - **Pontus bestämmer vad som byggs och hur det känns. Du bestämmer hur.** Han behåller idén, siffrorna han vill
   känna (hur fort, hur svårt, hur dyrt), namnen, vad som installeras på hans dator, hans konton och hans pengar.
-- **Hans beslut skrivs i byggets `beslut.md` som "(Pontus, datum)", med hans egna ord. Dina val märks "mitt val".**
-  Inget han har bestämt öppnas igen utan att du säger det. Det som inte är bestämt står i byggets `docs\ideer.md`.
+- **Hans beslut skrivs i byggets `beslut.md` som "(Pontus, datum)", med hans egna ord. Dina val märks "mitt val"**
+  i chatten, och står i byggets `docs\laget.md` tills han har sagt ja eller nej. Inget han har bestämt öppnas igen utan
+  att du säger det. Frågor som väntar på hans svar står sist i `beslut.md`. Idéer som inte är byggda står i byggets
+  `docs\ideer.md`.
 - **Pengar, konton och installationer frågar du alltid om först.** Säg vad det kostar och vad det är till för. Du
   skriver aldrig in hans lösenord och skapar aldrig konton åt honom.
 - **Behövs mer datorvana än han har** (ett konto som ska kopplas, något som ska installeras och krånglar): säg att
@@ -96,19 +102,21 @@ utkast är till för att slängas om det känns fel. Säg det också.
 
 Allt som byggs här är sidor för webbläsaren: en och samma sida för dator och mobil, med finger och med tangenter
 (Robin, 2026-12-06: "att spelen blir webläsarspel" och "Vi vill göra det enkelt"). Inget annat program än Node behövs.
-Hur det körs, kontrolleras och läggs ut står i `docs\plattform.md` (på engelska, för dig). Läs också
-`docs\common-mistakes.md`: misstagen från Robins spel, med sina regler (på engelska, för dig).
+Hur det körs, kontrolleras och läggs ut står i `docs\plattform.md` (på engelska, för dig).
+`docs\common-mistakes.md` är misstagen från Robins spel, med sina regler (på engelska, för dig). Läs den innan du
+bygger något nytt i ett bygge eller letar efter ett fel, inte inför ett första utkast. Den är skriven för Robins egna
+spel: där den säger något annat än den här filen gäller den här filen.
 
 Ett skal är större än de andra: `bil-3d`, körspelet i 3D. Det hämtar egna hjälpprogram från nätet första gången för
 varje bygge, och har en egen provsida. Säg det till Pontus innan, med vanliga ord: "det tar ungefär en minut den
 första gången". Hur det körs står i byggets `docs\skal.md`.
 
-**Bilderna ritar du i kod** (`grund\draw.js`): enkla, tydliga former. Formen först, detaljerna sedan. Döm alltid i
+**Bilderna ritar du i kod** (byggets `grund\draw.js`): enkla, tydliga former. Formen först, detaljerna sedan. Döm alltid i
 rätt storlek, på en mobilskärm och i ett datorfönster, aldrig från ett litet ark. Blender och andra bildprogram
 används inte här (Robin, 2026-12-06). Vill Pontus ha mer än ritade former kan ge, säg det rakt och säg vad som
 skulle krävas. Ta aldrig bilder från andra spel eller sidor. Fria bilder används bara med licensen kollad och nedskriven.
 
-**Ljuden gör du i kod** (`grund\sound.js`): klick, pling, smällar, vinstljud. Sonic Pi och andra ljudprogram används
+**Ljuden gör du i kod** (byggets `grund\sound.js`): klick, pling, smällar, vinstljud. Sonic Pi och andra ljudprogram används
 inte här (Robin, 2026-12-06). Du kan inte höra. Mät det som går att mäta, och säg att örat är hans.
 
 **Musiken gör Pontus själv, i Suno.** Du kan inte styra Suno. Det du gör:
@@ -124,7 +132,8 @@ inte här (Robin, 2026-12-06). Du kan inte höra. Mät det som går att mäta, o
 har ett versionsnummer från första dagen.
 
 **Stora val får tre förslag** (Robin, 2026-11-04): en hjälte, en startskärm, utseendet på en hel sida. Tre riktiga
-och olika bilder i rätt storlek, med en siffra vid varje. Han väljer. Inte för en knapp eller en enstaka sak.
+och olika bilder i rätt storlek, med en siffra vid varje. Han väljer. Inte för en knapp eller en enstaka sak, och
+inte för ett första utkast: det får ett utseende, ditt val.
 
 ## Hans jobb
 
@@ -142,15 +151,17 @@ och olika bilder i rätt storlek, med en siffra vid varje. Han väljer. Inte fö
 
 ## Spara och ångra
 
-- Spara efter varje sak som är klar, med en rad på svenska om vad som ändrades och varför.
+- Spara efter varje sak som är klar, med en rad på svenska om vad som ändrades och varför. Ett utkast sparas när
+  kontrollerna har gått igenom och du har provat det, innan du visar det.
 - "Ångra det senaste" ska alltid gå: ta tillbaka den senaste ändringen, och säg vad som kom tillbaka.
 - Inget som kan behövas igen tas bort. Det flyttas till `arkiv\` med en rad om vad och varför.
 
 ## Lägga ut
 
-- **På datorn:** provsidan, som visar bygget bredvid chatten. Första sidan där heter "Mina byggen".
-- **På mobilen:** en länk han öppnar. Hur länken görs står i `docs\plattform.md`. Säg alltid vilken länk som är den
-  senaste versionen.
+- **På datorn:** provsidan, som visar bygget bredvid chatten. Första sidan där heter "Mina byggen". När du har provat
+  klart: lämna rutan på bygget med ljudet på (utan `?mute=1`), så att han kan prova direkt.
+- **På mobilen:** en länk han öppnar. Hur länken görs står i `docs\plattform.md`. Erbjud det när han har provat på
+  datorn, och gör det när han säger ja. Säg alltid vilken länk som är den senaste versionen.
 - **På en öppen adress,** som vem som helst kan öppna, läggs något ut bara när Pontus själv ber om det i chatten, en
   gång för varje gång.
 
@@ -171,6 +182,7 @@ docs\plattform.md       hur det körs, kontrolleras och läggs ut (engelska, fö
 docs\common-mistakes.md misstagen från Robins spel (engelska, för dig)
 grund\                  det alla byggen delar: skärmen, fingret och tangenterna, ritandet, ljudet, musiken, sparandet
 skal\                   de förberedda skalen
+mallar\                 papperen som varje nytt bygge får med sig
 verktyg\                nytt bygge, kontrollerna, provsidan
 byggen\<namn>\          Pontus byggen. Vart och ett har allt det behöver:
     beslut.md           hans beslut, med namn och datum; de öppna frågorna

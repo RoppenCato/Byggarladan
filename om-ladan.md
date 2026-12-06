@@ -104,7 +104,8 @@ bara i `bil-3d`.
   fel i loggen; ljudet startar vid första trycket; ett bygge öppnas direkt från filen; sidan med alla skalen
   (`verktyg\visa-skalen.mjs`) fungerar som en privat sida i Claude-appens visare.
 - **Provat på Robins Windows-dator, 2026-12-06** (Windows 11, Node 24, i Claude-appen):
-  - `node verktyg/kontroll.mjs --skal` går igenom för de fem skal som finns, `bil-3d` med sina 158 tester.
+  - `node verktyg/kontroll.mjs --skal` går igenom för de sju skal som fanns då (`tryck`, `rutnat`, `hemsida`, `verktyg`,
+    `uppifran`, `sidan` och `bil-3d` med sina 158 tester).
   - Provsidan startar ur `.claude\launch.json` och visas bredvid chatten. "Mina byggen" listar byggena.
   - Ett bygge ur `tryck` öppnas direkt från filen (`index.html`) i Chrome.
   - `bil-3d` hela vägen: nytt bygge, hjälpprogrammen hämtade (fem sekunder här, med snabbt nät), testerna, den egna
@@ -114,6 +115,13 @@ bara i `bil-3d`.
     som ingen ser (`npm run headless`): 60 bilder i sekunden på den här datorn, som har ett starkt grafikkort.
   - Provsidan för samma wifi (`--lan`) skriver ut en adress och svarar på den från datorn själv.
   - Claude här har verktyget som lägger ut en privat sida. Inget är utlagt härifrån.
+  - **Provet med Pontus mening.** En Claude som bara hade `CLAUDE.md` fick meningen "Jag vill göra ett spel där man fångar
+    muttrar som faller." Den tog skalet `tryck`, klädde om det till muttrar i en verkstad, körde kontrollerna och skrev
+    ett svar på vanlig svenska utan ett enda kommando. Provbygget gick att spela och är borttaget. Provet gjordes av en
+    hjälpare utan webbläsare och utan att spara, så de delarna är inte provade. Det den fann otydligt är rättat: ett
+    arbetsnamn innan han har valt namn, att frågorna kommer först när han har provat, var "mitt val" och öppna frågor
+    skrivs, att misstagslistan inte läses inför ett utkast och att `CLAUDE.md` gäller före den, när ett utkast sparas,
+    och att mobilen erbjuds efter datorn.
 - **Inte provat:**
   - Något på Pontus dator, och hur fort `bil-3d` går på en vanlig dator eller på hans mobil.
   - `bil-3d` på en riktig mobil: tummen på plattan, lutningen, hur det känns att köra.
@@ -122,12 +130,15 @@ bara i `bil-3d`.
   - En riktig stad hämtad från kartan härifrån (`npm run town`). Bara den påhittade staden är körd.
   - Hur Claude-appens frågor om lov ser ut för en nybörjare. Om Claude på hans dator har verktyget för privata sidor.
   - Hur något låter (det hör bara Pontus och Robin).
+  - Ingen kontroll ritar något. Ett skrivfel i det som ritar (`src\view.js`, filen som ändras mest när ett skal kläs om)
+    går igenom kontrollerna och syns först i webbläsaren. Därför gäller "prova själv" alltid.
   - I appens visare går det inte att spara en fil, så verktygets "Spara en kopia till fil" fungerar bara i en vanlig
     webbläsare.
 
 ## Öppet, för Robin
 
-- Texten i `CLAUDE.md`: Robin har sett ett första utkast som bild men inte sagt något om orden.
+- Texten i `CLAUDE.md`: Robin har sett ett första utkast som bild men inte sagt något om orden. Efter provet med Pontus
+  mening är nio ställen förtydligade (2026-12-06, "mitt val"); inget av det Robin har bestämt är ändrat.
 - Listan över skal: stryk och lägg till.
 - Namnet Byggarlådan.
 - Vems GitHub repot ska ligga på när Pontus bygger, och om hans sparade ändringar ska skickas dit. Se `README.md`.

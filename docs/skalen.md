@@ -22,8 +22,8 @@ Vilka skal som ska finnas är Claudes förslag ("mitt val", 2026-12-06). Robin k
 **`bil-3d` är det stora skalet.** Det har egna hjälpprogram som hämtas från nätet första gången för varje bygge (ungefär en
 minut; säg det till Pontus innan), en egen provsida och en byggd kopia som är den som visas under "Mina byggen" och går till
 mobilen. Verktygen sköter det mesta: `nytt-bygge.mjs` ger bygget ett eget namn och en egen rad i `.claude\launch.json`.
-Resten står i byggets `docs\skal.md` och i `docs\plattform.md`. Vill Pontus bara ha ett snabbt bilspel sett uppifrån,
-ta det lilla (`bil`) i stället.
+Resten står i byggets `docs\skal.md` och i `docs\plattform.md`. Vill Pontus bara ha ett snabbt bilspel sett uppifrån är
+det lilla skalet `bil` rätt, när det står under "Finns".
 
 ## Kommer
 
