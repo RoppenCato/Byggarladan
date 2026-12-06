@@ -34,6 +34,13 @@ Pontus gör musik i Suno, och den går att bygga in i nästan allt här: en låt
 en låtbok, och hjälp med text och stil till nya låtar. Hela listan, och vad som gäller hos Suno, står i `docs\suno.md`.
 Nämn en idé därifrån när den passar det han håller på med. Musiken är hans: föreslå, tvinga inte.
 
+## Med hans jobb
+
+Pontus är bilplåtslagare och mekaniker. Mycket här går att klä om till det: anteckningar jobb för jobb, en egen
+momentbok, delar som väntar, och spel med bucklor, bärgare och elbilar. Hela listan, färdiga fält till skalet
+`verktyg`, och vad som gäller om siffror, kunder och högvolt står i `docs\bilar.md`. Nämn en idé därifrån när den
+passar. Bilar kan han mer om än du.
+
 ## Prova alla på en gång
 
 `node verktyg/visa-skalen.mjs` gör en sida med en knapp för varje skal (`_prov\skalen\`, öppnas på provsidan). Bra när

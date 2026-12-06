@@ -38,5 +38,8 @@ decision for him and Robin (an account, maybe a cost).
 - Taking away is undone with Ångra, not asked about first (a page inside the Claude app cannot show a question box).
 - The line under the list says where things are kept. Inside the Claude app's page viewer the browser may have no storage:
   the tool then says so (`notKept`) and keeps things until the page closes. Do not hide that.
+- **Trying it yourself:** always with `?prov=1` in the address (and `?mute=1`). The tool then keeps its things under a key of
+  its own (`<key>.prov`) and the line under the list says "Provläge". Never add, change or take away a thing in his real list,
+  and leave the pane on the address without `?prov=1` when you are done.
 - **His job:** never a customer's name, registration number or phone number in a build that is put on an open address, and
   never a number about a car that he did not write in himself (see "Hans jobb" in the box's `CLAUDE.md`).

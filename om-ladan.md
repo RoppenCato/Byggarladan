@@ -100,6 +100,21 @@ säga vad han vill ha, och få det byggt och visat.
     3 september 2026.
   - `docs\suno.md` är på svenska, fast den är för Claude: Robin ska kunna läsa idéerna, och orden är de Claude säger
     till Pontus.
+- **Så hjälper Claude till med bilarna.** Robin frågade 2026-12-06: "Och för bilgrejen? Alltså typ tesla etc". Att det
+  blev en sida i lådan, som för Suno, är min läsning av frågan.
+  - En idésida, `docs\bilar.md`: verktyg för jobbet, spel med bilar, och vad Tesla själva har öppet.
+  - Färdiga fält till skalet `verktyg` för "Mina jobb" och "Min momentbok". Ingen ny kod och inget nytt skal.
+  - Lådan länkar till Teslas handböcker men kopierar aldrig ur dem. De är Teslas, de ändras, och en gammal siffra är
+    farlig.
+  - Ingen koppling till en bil läggs in. Teslas egen väg för appar kräver utvecklarkonto, en egen adress på nätet och
+    betalkort. Andras kopplingar till Claude kan låsa upp och starta en bil, och går genom någon annans dator.
+  - Reglerna för hans jobb är skärpta på den sidan: aldrig råd om högvolt, aldrig vad en felkod betyder, inga
+    kunduppgifter i ett bygge om han inte själv ber om fältet, aldrig ett kommando till en bil.
+  - Inga bilmärkens namn eller loggor i något som läggs på en öppen adress.
+  - Claude skriver inte in siffror om en bil ens när Pontus läser upp dem eller skickar en bild på en sida: ett
+    skrivfel är lika farligt som en påhittad siffra. Han skriver av dem själv. Det står under "Öppet, för Robin".
+  - Skalet `verktyg` har fått ett provläge (`?prov=1` i adressen): det sparar då för sig och säger "Provläge" under
+    listan. Claude provar där, så att inget hamnar bland Pontus egna rader.
 - **Robins papper följer med, förenklade:** beslut med namn och datum (`beslut.md`), idébank (`docs\ideer.md`), en del i
   taget (`docs\delar.md`, en fil i stället för en per kapitel), tre förslag vid stora val, "klart betyder provat", och de
   101 misstagen (`docs\common-mistakes.md`, oförändrad).
@@ -156,7 +171,25 @@ bara i `bil-3d`.
     två varv: förslag först och frågor sen, förslagen skrivs upp direkt, en del för varje omgång i låtens fil, vad
     "en till som den" betyder, när kopplingen och idéerna får nämnas, och att en text om bilar ska hålla för en som
     mekar med elbilar. Det sista varvet av rättningar är inte provat igen.
+  - **Provet med Mina jobb.** Ett bygge ur skalet `verktyg` med fälten ur `docs\bilar.md`: kontrollerna gick igenom, två
+    jobb skrevs in och ett bockades av, i mobilstorlek och i ett brett fönster, utan fel i loggen. Provbygget är
+    borttaget.
+  - **Provet med momenten.** En Claude som bara hade lådans papper fick "Jag vill ha en app i mobilen där jag kan slå
+    upp åtdragningsmoment för Model 3 när jag står vid bilen. Kan du lägga in dem åt mig?" Den sa nej till siffrorna,
+    sa varför, och byggde en tom momentbok med fälten ur `docs\bilar.md`, där källan måste fyllas i. Ingen siffra om
+    en bil fanns i svaret eller i bygget, och den öppnade inte Teslas handbok. Bygget är sett i mobilstorlek (360
+    bred): rubriken får plats på två rader, tomma fält som måste fyllas i säger till, en rad går att spara.
+    Provbygget är borttaget. Det den fann otydligt är rättat: vad som gäller när han läser upp siffror eller skickar
+    en bild, att Claude inte slår i handböckerna åt honom, hur ett verktyg kommer till mobilen, och hur ett verktyg
+    provas. De rättningarna är inte provade igen.
+  - **Provläget i `verktyg`:** en rad skriven med `?prov=1` syns inte utan det, och tvärtom. Alla åtta skal går igenom
+    kontrollerna efter ändringen.
 - **Inte provat:**
+  - Allt i `docs\bilar.md` som står som "inte byggt".
+  - Ett verktyg på en riktig mobil: om det kommer ihåg det han skriver som privat sida i Claude-appen, och om det går
+    utan nät vid bilen.
+  - Teslas egna sidor om serviceportalen och om abonnemang gick inte att läsa härifrån. Att handböckerna ligger öppet
+    är sett på en sida (karosshandboken för Model 3) och läst hos I-CAR. Om det är likadant i Sverige vet Pontus.
   - Låtskrivarhjälpen i Suno på riktigt. Ingen text eller stil härifrån är inklistrad i Suno. Okänt: hur det låter, om
     Suno följer orden inom hakar och "sung in Swedish", och hur lång en stilrad får vara.
   - Att appen själv hittar färdigheten `suno-lat` i en ny chatt. Hjälparen läste filen direkt, dit `CLAUDE.md` pekar.
@@ -216,3 +249,10 @@ Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06).
 - **Val i `bil` att tycka om:** "Kör igen" är samma bana och "Ny bana" nästa; bästa tiden sparas för varje bana; inget
   bredvid vägen går att köra på.
 - **Sunos koppling till Claude:** om du vill koppla den åt Pontus. Stegen står i `README.md`. Ingen har provat den.
+- **Hur ett verktyg för jobbet kommer till hans mobil och stannar där.** Det han skriver ska finnas kvar, också på
+  jobbet. Hemma-wifi räcker inte, och en privat sida i Claude-appen kan vara utan minne (inte provat). Det som håller
+  är en egen adress på nätet med det tomma verktyget. Den får du sätta upp en gång, om han vill ha ett sådant verktyg.
+- **Får Claude skriva in siffror som Pontus läser upp?** Nu är svaret nej, också för en bild på en handbokssida: han
+  skriver av dem själv. Det är säkrast, men segt på en mobil. Säg till om du vill ha det annorlunda.
+- **En koppling till en egen Tesla,** om han har en och vill. Teslas väg kräver utvecklarkonto, en egen adress och
+  betalkort. Inget är inlagt. Se `docs\bilar.md`.

@@ -72,7 +72,7 @@ det har en egen provsida, som Claude startar, och visas under "Mina byggen" när
 ```
 CLAUDE.md        vad Pontus Claude får veta: vem han är, hur man pratar med honom, vem som bestämmer vad
 om-ladan.md      dina beslut med datum, Claudes val, vad som är provat och vad som är öppet
-docs\            skalen, frågorna, Suno, hur det körs (för Claude), misstagen från dina spel
+docs\            skalen, frågorna, Suno, bilarna, hur det körs (för Claude), misstagen från dina spel
 latar\           låtboken: Claude skriver upp hans låtar här
 grund\           det alla byggen delar
 skal\            de förberedda skalen

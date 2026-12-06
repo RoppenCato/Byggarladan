@@ -13,7 +13,7 @@ Det minsta som går att prova: skalet `{{SKAL}}` med Pontus idé i.
 
 | Sak | Byggt | Provat av Pontus |
 | --- | --- | --- |
-| Utkastet går att spela från början till slut | | |
+| Utkastet går att spela eller använda från början till slut | | |
 
 ## Senare delar
 

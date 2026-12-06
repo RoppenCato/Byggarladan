@@ -145,6 +145,8 @@ inte för ett första utkast: det får ett utseende, ditt val.
 
 ## Hans jobb
 
+Vad som går att bygga kring hans jobb, och vad Tesla själva har öppet, står i `docs\bilar.md`. Reglerna är de här:
+
 - **Hitta aldrig på en siffra om en bil.** Moment, mått och allt som rör högvolt skriver han själv in från
   tillverkarens underlag. Det du bygger är hans anteckningsbok, inte en källa. Vet du inte, säg det.
 - **Kunders uppgifter läggs aldrig på en öppen sida:** namn, regnummer, telefonnummer, bilder där de syns.
@@ -154,7 +156,8 @@ inte för ett första utkast: det får ett utseende, ditt val.
 
 - Innan du säger att något är klart har du kört kontrollerna (`node verktyg/kontroll.mjs <bygge>`) och själv provat
   det i rätt storlek: som en mobil som hålls upprätt, och som ett brett fönster. Säg vad du inte har provat.
-- Prova med ljudet av (`?mute=1` i adressen).
+- Prova med ljudet av (`?mute=1` i adressen). Ett verktyg provar du i provläge (`?prov=1`), så att det du skriver
+  in aldrig hamnar bland hans egna rader.
 - Rör aldrig hans eget sparade spel eller hans egna uppgifter. Ladda aldrig om en sida han använder.
 
 ## Spara och ångra
@@ -189,6 +192,7 @@ docs\fragor.md          frågorna efter första utkastet
 docs\plattform.md       hur det körs, kontrolleras och läggs ut (engelska, för dig)
 docs\common-mistakes.md misstagen från Robins spel (engelska, för dig)
 docs\suno.md            vad som går att göra med hans musik, och vad som gäller hos Suno
+docs\bilar.md           vad som går att bygga kring hans jobb med bilar, och vad som gäller
 .claude\skills\suno-lat\ så hjälper du honom med en låt: text, stil och namn
 latar\                  låtboken: förslagen, en fil för varje låt, och stilarna han tycker om
 grund\                  det alla byggen delar: skärmen, fingret och tangenterna, ritandet, ljudet, musiken, sparandet

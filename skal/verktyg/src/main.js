@@ -1,11 +1,13 @@
 /* Main: the only file that touches the page. It builds the page from TOOL (the fields and the words), shows the list by the
    rules in Items, and keeps the state with Save (versioned). Text the user wrote is always put in with textContent, never as
    HTML. There is no "are you sure?" box: a thing taken away can be brought back with Ångra.
-   App is there for the AI's checks: App.state(), App.shown(), App.open(id or 'new'), App.lasting(). */
+   App is there for the AI's checks: App.state(), App.shown(), App.open(id or 'new'), App.lasting(), App.trial().
+   With ?prov=1 in the address the tool keeps its things under a key of its own: try it there, never in his real list. */
 var App = (function () {
   var W = TOOL.words, F = TOOL.fields, root = document.getElementById('verktyg'), store = Save.storage(window);
+  var trial = /[?&]prov=1(&|$)/.test(String((window.location && window.location.search) || ''));   /* ?prov=1: a store of its own, so a check never writes among what he has written */
   Log.install(window, store.memory ? null : store, { keep: 400 });
-  Save.setup({ storage: store, key: TOOL.save.key, version: TOOL.save.version, migrate: {} });   /* a change to the fields' keys: raise the version, add the step here */
+  Save.setup({ storage: store, key: TOOL.save.key + (trial ? '.prov' : ''), version: TOOL.save.version, migrate: {} });   /* a change to the fields' keys: raise the version, add the step here */
   var st = Items.take(Save.read()) || Items.make(), search = '', editing = null, gone = null, toastTimer = null, inputs = {};
   var headKey = (F.filter(function (f) { return f.type === 'text'; })[0] || F[0]).key, doneKey = Items.doneKey(F);
 
@@ -16,7 +18,7 @@ var App = (function () {
   var top = el('header', 'top'), h1 = el('h1', null, TOOL.title), lead = el('p', 'lead', TOOL.lead), count = el('span', 'count');
   var find = el('input', 'find'); find.type = 'search'; find.placeholder = W.search; find.setAttribute('aria-label', W.search);
   var list = el('ul', 'list'), empty = el('p', 'empty'), addBtn = el('button', 'add', '+ ' + W.add); addBtn.type = 'button';
-  var notice = el('p', 'notice', Save.lasting() ? W.onlyHere : W.notKept), more = el('div', 'more');
+  var notice = el('p', 'notice', (trial && W.trial ? W.trial + ' ' : '') + (Save.lasting() ? W.onlyHere : W.notKept)), more = el('div', 'more');
   var toast = el('div', 'toast'), sheet = el('div', 'sheet'), form = el('form', 'form'), pick = el('input'); pick.type = 'file'; pick.accept = '.json,application/json'; pick.hidden = true;
   h1.appendChild(count); top.appendChild(h1); top.appendChild(lead); top.appendChild(find);
   [['toFile', function () { Save.toFile(document, st, (TOOL.save.key || 'kopia') + '.json'); }], ['fromFile', function () { pick.click(); }], ['copy', copyAll]].forEach(function (b) { var n = el('button', 'plain', W[b[0]]); n.type = 'button'; n.addEventListener('click', b[1]); more.appendChild(n); });
@@ -102,5 +104,5 @@ var App = (function () {
     Save.fromFile(file, function (data) { var next = Items.take(data); pick.value = ''; if (!next) { say(W.badFile); return; } var before = st; st = next; keep(); show(); say(W.readIn, W.undo, function () { st = before; keep(); show(); }); });
   });
   show();
-  return { state: function () { return st; }, shown: function () { return Items.shown(st, F, search); }, open: open, close: close, lasting: function () { return Save.lasting(); } };
+  return { state: function () { return st; }, shown: function () { return Items.shown(st, F, search); }, open: open, close: close, lasting: function () { return Save.lasting(); }, trial: function () { return trial; } };
 })();

@@ -18,6 +18,7 @@ var TOOL = {
     search: 'Sök', none: 'Här är det tomt. Tryck på Ny för att börja.', noHit: 'Inget hittades.', count: 'st', needed: 'Behöver fyllas i.', notNumber: 'Skriv en siffra.',
     onlyHere: 'Det du skriver sparas bara på den här mobilen eller datorn.',
     notKept: 'Här går det inte att spara. Det du skriver finns kvar tills sidan stängs.',
+    trial: 'Provläge: det här är inte din riktiga lista.',
     more: 'Kopia', toFile: 'Spara en kopia till fil', fromFile: 'Läs in en kopia', copy: 'Kopiera allt som text', copied: 'Kopierat.', readIn: 'Inläst.', badFile: 'Den filen gick inte att läsa.', yes: 'Ja', no: 'Nej'
   }
 };

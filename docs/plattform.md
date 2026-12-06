@@ -72,6 +72,8 @@ libraries, its own test page and a build step. The box treats it as a whole:
 - `?drive=1` the page makes no frames of its own; step them with `Loop.step(n)`. A hidden preview pane still moves, and a
   check can be repeated exactly.
 - `?seed=7` the same game every time.
+- `?prov=1` (the shell `verktyg` only) the tool keeps its things under a key of its own, and says "Provläge" under the list.
+  Try a tool there, so that nothing you write lands among what he has written.
 - `App.screen()`, `App.state()`, `App.field()` tell a check what the game shows.
 
 ## Checking
@@ -84,6 +86,8 @@ node verktyg/kontroll.mjs --mapp <f>  one build that lies somewhere else (made w
 
 Then try it yourself in the preview at two sizes, about 412 x 915 (a phone held upright) and about 1280 x 720, with `?mute=1`:
 start it, play it, lose, start again. Look at a picture of each. `Log.count()` must be 0. Say what you did not try.
+A tool or a page has nothing to lose: for a tool (with `?prov=1` too) add a thing, leave a needed field empty and see the
+message, search for it, change it, tick it, take it away and bring it back with Ångra. For a page, press every link.
 
 A test prints labelled values; a line starting `!!` is a fault. Every new rule gets a line. A bot that plays like a person
 (needs time to see, presses a few times a second) must be able to keep up: that is what says a game can be played.
