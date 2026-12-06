@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "provsidan", "runtimeExecutable": "node", "runtimeArgs": ["verktyg/server.js", "8791"], "port": 8791 }
+  ]
+}

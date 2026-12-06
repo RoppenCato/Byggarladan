@@ -1,0 +1,11 @@
+{
+  "name": "byggarladan",
+  "private": true,
+  "description": "Pontus box for building browser games, sites and tools with Claude. Nothing to install but Node.",
+  "scripts": {
+    "prov": "node verktyg/server.js",
+    "nytt": "node verktyg/nytt-bygge.mjs",
+    "kontroll": "node verktyg/kontroll.mjs",
+    "kontroll:skal": "node verktyg/kontroll.mjs --skal"
+  }
+}
