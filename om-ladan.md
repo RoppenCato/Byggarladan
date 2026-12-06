@@ -67,11 +67,13 @@ Sonic Pi, Mixamo, de tre chattarna, Phaser och Vite, Cloudflare, servern för fl
 
 ## Provat och inte provat
 
-- **Provat i molnet, 2026-12-06:** kontrollerna går igenom; skalet `tryck` spelat i en riktig webbläsare i mobilstorlek och
-  datorstorlek, med finger och med mus; ljudet startar vid första trycket; bygget öppnas direkt från filen; bygget fungerar
-  som en privat sida i Claude-appens visare.
+- **Provat i molnet, 2026-12-06:** kontrollerna går igenom för varje skal som står under "Finns" i `docs\skalen.md`; vart
+  och ett är använt i en riktig webbläsare i mobilstorlek och datorstorlek, med finger och med mus eller tangenter, utan
+  fel i loggen; ljudet startar vid första trycket; ett bygge öppnas direkt från filen; sidan med alla skalen
+  (`verktyg\visa-skalen.mjs`) fungerar som en privat sida i Claude-appens visare.
 - **Inte provat:** något på Pontus dator. Hur Claude-appens frågor om lov ser ut för en nybörjare. Om Claude på hans dator
-  har verktyget som lägger ut en privat sida till mobilen. Hur något låter (det hör bara Pontus och Robin).
+  har verktyget som lägger ut en privat sida till mobilen. Hur något låter (det hör bara Pontus och Robin). I appens
+  visare går det inte att spara en fil, så verktygets "Spara en kopia till fil" fungerar bara i en vanlig webbläsare.
 
 ## Öppet, för Robin
 

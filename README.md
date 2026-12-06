@@ -35,6 +35,7 @@ Vad lådan är och varför den ser ut som den gör: `om-ladan.md`. Vad Claude f�
 node verktyg/kontroll.mjs --skal                        kontrollerar alla skal
 node verktyg/nytt-bygge.mjs tryck "Fånga muttrarna"     gör ett bygge i byggen\fanga-muttrarna
 node verktyg/server.js                                  provsidan: http://localhost:8791
+node verktyg/visa-skalen.mjs                            en sida med alla skalen: http://localhost:8791/_prov/skalen/
 node verktyg/server.js 8791 --lan                       samma, och mobilen på samma wifi kan öppna den
 ```
 
