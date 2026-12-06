@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>{{BYGGE}}</title>
+<!-- The game's page: one canvas that fills the window, plain scripts in order, nothing to build. grund/ is the base every build
+     shares (copied in when the build was made); src/ is this game. Every file loads in Node too, for the tests; only src/main.js
+     touches the page. Add ?mute=1 for no sound (the AI always tests with it), ?drive=1 to step the frames by hand (Loop.step),
+     ?seed=7 for the same game every time. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #63bfe6; overflow: hidden; overscroll-behavior: none; }
+  canvas { position: fixed; left: 0; top: 0; display: block; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; outline: none; }
+</style>
+</head>
+<body>
+<canvas id="game" width="360" height="640" tabindex="0"></canvas>
+<script src="src/rules.js"></script>
+<script src="grund/log.js"></script>
+<script src="grund/rng.js"></script>
+<script src="grund/input.js"></script>
+<script src="grund/pad.js"></script>
+<script src="grund/loop.js"></script>
+<script src="grund/draw.js"></script>
+<script src="grund/fx.js"></script>
+<script src="grund/sound.js"></script>
+<script src="grund/music.js"></script>
+<script src="grund/save.js"></script>
+<script src="src/game.js"></script>
+<script src="src/view.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

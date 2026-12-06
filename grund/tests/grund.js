@@ -36,6 +36,10 @@ console.log('-- the pad on the screen');
   say('the left key', m.x + ', moving ' + m.moving, m.x === -1 && m.moving, 'keys steer the same way');
   Input.reset(); Pad.setup({ stick: 'sideways', buttons: [{ action: 'a' }] }); Input.point('down', 1, 100, 600); Input.point('move', 1, 100, 560); m = Pad.update(view);
   say('a sideways stick dragged straight up', m.x.toFixed(2) + ', ' + m.y + ', moving ' + m.moving, m.y === 0 && !m.moving, 'a sideways stick only goes left and right');
+  Input.reset(); Input.press('right', true); Input.press('up', true); m = Pad.update(view);
+  say('a sideways stick with the keys right and up held', m.x + ', ' + m.y + ', moving ' + m.moving, m.x === 1 && m.y === 0 && m.moving, 'up held as well must not slow the walk to the side');
+  Input.reset(); Input.press('up', true); m = Pad.update(view);
+  say('a sideways stick with only up held', m.x + ', ' + m.y + ', moving ' + m.moving, m.x === 0 && m.y === 0 && !m.moving, 'up alone is no move on a sideways stick');
   Input.reset(); }
 
 console.log('-- chance that can be repeated');

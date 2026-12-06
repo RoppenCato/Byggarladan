@@ -25,7 +25,7 @@ var Pad = (function () {
     last = bs;
     var ax = Input.axis();
     stickNow = cfg.stick === 'none' ? { active: false, x: 0, y: 0, moving: false } : Input.stick(cfg.reach, function (x0, y0) { return !onButton(bs, x0, y0); });
-    if (ax.moving) mv = { x: ax.x, y: ax.y, moving: true };
+    if (ax.moving) mv = cfg.stick === 'sideways' ? { x: ax.x > 0 ? 1 : ax.x < 0 ? -1 : 0, y: 0, moving: ax.x !== 0 } : { x: ax.x, y: ax.y, moving: true };   /* sideways: up or down held as well must not slow it */
     else if (stickNow.active && stickNow.moving) mv = { x: stickNow.x, y: cfg.stick === 'sideways' ? 0 : stickNow.y, moving: cfg.stick === 'sideways' ? Math.abs(stickNow.x) > 0.15 : true };
     else mv = { x: 0, y: 0, moving: false };
     if (cfg.stick === 'sideways') mv.y = 0;
