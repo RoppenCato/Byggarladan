@@ -99,6 +99,10 @@ Allt som byggs här är sidor för webbläsaren: en och samma sida för dator oc
 Hur det körs, kontrolleras och läggs ut står i `docs\plattform.md` (på engelska, för dig). Läs också
 `docs\common-mistakes.md`: misstagen från Robins spel, med sina regler (på engelska, för dig).
 
+Ett skal är större än de andra: `bil-3d`, körspelet i 3D. Det hämtar egna hjälpprogram från nätet första gången för
+varje bygge, och har en egen provsida. Säg det till Pontus innan, med vanliga ord: "det tar ungefär en minut den
+första gången". Hur det körs står i byggets `docs\skal.md`.
+
 **Bilderna ritar du i kod** (`grund\draw.js`): enkla, tydliga former. Formen först, detaljerna sedan. Döm alltid i
 rätt storlek, på en mobilskärm och i ett datorfönster, aldrig från ett litet ark. Blender och andra bildprogram
 används inte här (Robin, 2026-12-06). Vill Pontus ha mer än ritade former kan ge, säg det rakt och säg vad som

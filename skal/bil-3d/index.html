@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <!-- A phone's screen edge to edge, no pinch zoom. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1b1f2a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="icon" href="/pwa-192x192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/pwa-192x192.png" />
+    <title>{{GAME}}</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #1b1f2a;
+        overflow: hidden;
+        overscroll-behavior: none;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: #fff;
+      }
+      /* The whole screen is the game: the 3D view under four touch zones (steer left, steer right, brake, gas). */
+      #game {
+        position: fixed;
+        inset: 0;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #view {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #touch {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr minmax(110px, 28%);
+        pointer-events: none;
+      }
+      .zone {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        text-align: center;
+        padding-bottom: 14px;
+        box-sizing: border-box;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: rgba(255, 255, 255, 0.35);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+        transition: background 0.08s;
+      }
+      .zone.left,
+      .zone.right {
+        align-items: center;
+        font-size: 44px;
+        padding-bottom: 0;
+      }
+      .zone.on {
+        background: rgba(255, 255, 255, 0.12);
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .zone.brake {
+        background: rgba(200, 60, 60, 0.1);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .zone.gas {
+        background: rgba(60, 180, 90, 0.1);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .zone.brake.on {
+        background: rgba(200, 60, 60, 0.3);
+      }
+      .zone.gas.on {
+        background: rgba(60, 180, 90, 0.3);
+      }
+      /* The stick (a setting): one thumb in the bottom band, its height the speed in rows, sideways the steering. */
+      .zone.stick {
+        display: none;
+      }
+      #touch.stickMode .zone {
+        display: none;
+      }
+      #touch.stickMode .zone.stick {
+        display: block;
+        position: absolute;
+        left: var(--padL, 10px);
+        width: var(--padW, 48%);
+        bottom: 0;
+        height: max(110px, 28%);
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-bottom: 0;
+        border-radius: 18px 18px 0 0;
+        opacity: 0.55; /* faint until a thumb is on it */
+        transition: opacity 0.15s;
+      }
+      #touch.stickMode .zone.stick.on {
+        opacity: 1;
+      }
+      /* The speed beside the pad, in the free side of the band. */
+      body.stick.pad-right #speed,
+      body.stick.pad-middle #speed {
+        right: calc(100% - var(--padL));
+      }
+      body.stick.pad-left #speed {
+        left: calc(var(--padL) + var(--padW));
+      }
+      body.stick.pad-middle #speed b {
+        font-size: 32px;
+      }
+      body.stick.pad-middle #speed span {
+        display: block;
+        margin: 0;
+      }
+      .zone.stick .rows {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .zone.stick .row {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 0 12px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.5);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(60, 180, 90, 0.08);
+      }
+      .zone.stick .row.stop {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .zone.stick .row.back {
+        background: rgba(200, 60, 60, 0.16);
+      }
+      .zone.stick .row.lit {
+        background: rgba(255, 255, 255, 0.26);
+        color: #fff;
+      }
+      .zone.stick .row.nudge {
+        animation: nudge 0.5s ease-in-out 3;
+      }
+      .zone.stick .mid {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 44.9%;
+        width: 10.2%;
+        border-left: 1px dashed rgba(255, 255, 255, 0.22);
+        border-right: 1px dashed rgba(255, 255, 255, 0.22);
+      }
+      .zone.stick .knob {
+        position: absolute;
+        left: -32px;
+        top: -32px;
+        width: 64px;
+        height: 64px;
+        box-sizing: border-box;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        pointer-events: none;
+      }
+      .zone.stick .knob[hidden] {
+        display: none;
+      }
+      /* The pedal to tap now: it flashes three times (BROMS after a head-on hit). */
+      .zone.nudge {
+        animation: nudge 0.5s ease-in-out 3;
+      }
+      @keyframes nudge {
+        50% {
+          background: rgba(255, 255, 255, 0.32);
+          color: #fff;
+        }
+      }
+      /* The HUD: the menu button, the town, the street, the speed. */
+      #hud {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+      }
+      #hud[hidden] {
+        display: none;
+      }
+      #menuBtn {
+        position: absolute;
+        top: max(10px, env(safe-area-inset-top));
+        left: max(10px, env(safe-area-inset-left));
+        width: 48px;
+        height: 48px;
+        border: 0;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.35);
+        color: #fff;
+        font-size: 26px;
+        pointer-events: auto;
+      }
+      #townName {
+        position: absolute;
+        top: max(14px, env(safe-area-inset-top));
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-weight: 700;
+        font-size: 18px;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        display: none; /* a tidy screen: the town is on the start screen, the street is enough here */
+      }
+      #street {
+        position: absolute;
+        top: calc(max(14px, env(safe-area-inset-top)) + 2px);
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.85;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+      }
+      /* The speed sits in the middle of the pedal band, between BRAKE and GAS, never on the car. */
+      /* The landmark the car is passing (the station, a shop), under the street. */
+      #place {
+        position: absolute;
+        top: calc(max(14px, env(safe-area-inset-top)) + 22px);
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: #ffe9a8;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+      }
+      #speed {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(max(110px, 28%) / 2 - 30px);
+        text-align: center;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      #speed b {
+        font-size: 44px;
+        font-weight: 800;
+      }
+      #speed span {
+        font-size: 14px;
+        margin-left: 6px;
+        opacity: 0.8;
+      }
+      /* The notch set by the pedals: one pip per step, the first one red when backing up. */
+      /* With the stick the speed is its rows, not notches. */
+      body.stick #notch,
+      body.keys #notch {
+        display: none;
+      }
+      /* On a keyboard the gear is under the speed (Shift up, Q down). */
+      #gear {
+        display: none;
+        font-size: 14px;
+        font-weight: 700;
+        margin-top: 2px;
+        color: #ffe9a8;
+      }
+      body.keys #gear {
+        display: block;
+      }
+      #notch {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        margin-top: 4px;
+      }
+      #notch i {
+        display: block;
+        width: 22px;
+        height: 7px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.22);
+      }
+      #notch i.on {
+        background: #ffe9a8;
+      }
+      #notch i.rev {
+        background: #ff6a5c;
+      }
+      .zone small {
+        display: block;
+        font-size: 10px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        opacity: 0.7;
+        margin-top: 2px;
+      }
+      /* A line of help that fades: the first drive's hint. */
+      #hint {
+        align-self: stretch;
+        text-align: center;
+        font-size: 15px;
+        line-height: 1.35;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        transition: opacity 0.5s;
+        pointer-events: none;
+      }
+      #hint.on {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #hint:not(.on) {
+        display: none;
+      }
+      /* A tap puts a thing of the stack away (Robin, 2026-11-21: "Maybe you should be able to tap the notifications
+         to minimize them? It becomes a lot on the screen now"): a piece of news or the hint is gone, the GPS card
+         and the job's card shrink to their sign, and a tap on the small one opens it again. */
+      #topStack .toast,
+      #nav {
+        pointer-events: auto;
+      }
+      #nav.mini {
+        padding: 5px 10px 5px 7px;
+        gap: 6px;
+      }
+      #nav.mini .street,
+      #jobCard.mini .jt,
+      #jobCard.mini .jx {
+        display: none;
+      }
+      #jobCard.mini {
+        align-self: flex-start;
+        padding: 6px 9px;
+      }
+      #topStack.navMini #navLeft {
+        display: none;
+      }
+      #fps {
+        position: absolute;
+        right: 10px;
+        top: max(14px, env(safe-area-inset-top));
+        font-size: 12px;
+        opacity: 0.7;
+        font-family: monospace;
+      }
+      #fps[hidden] {
+        display: none;
+      }
+      /* The status: money and level (top right), fuel and condition (top left), toasts (top middle). */
+      #wallet {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #wallet .wallet {
+        position: absolute;
+        top: max(10px, env(safe-area-inset-top));
+        right: max(10px, env(safe-area-inset-right));
+        text-align: right;
+      }
+      #wallet .money {
+        display: inline-block;
+        font-size: 18px;
+        font-weight: 800;
+        padding: 6px 10px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.35);
+      }
+      #wallet .lvl {
+        display: none;
+        margin-top: 5px;
+        font-size: 12px;
+        font-weight: 700;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      }
+      #wallet .lvl i,
+      #topStack .g i {
+        display: block;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.25);
+        overflow: hidden;
+        margin-top: 3px;
+      }
+      #wallet .lvl i {
+        width: 92px;
+        margin-left: auto;
+      }
+      #wallet .lvl em,
+      #topStack .g em {
+        display: block;
+        height: 100%;
+        background: #ffd34d;
+        border-radius: 3px;
+        transition: width 0.4s;
+      }
+      #wallet .lvl.show {
+        display: block;
+      }
+      /* Everything that speaks at the top (the GPS, the metres left, the gauges, the job, the news, the hint) is one
+         stack beside the minimap: each thing pushes the next down, so none lies over another or over the map
+         (Robin, 2026-11-21: "gps messages etc overlaps/clips with each other and the minimap. Fix that"). */
+      #topStack {
+        position: absolute;
+        top: calc(max(14px, env(safe-area-inset-top)) + 46px);
+        left: calc(max(10px, env(safe-area-inset-left)) + 120px);
+        right: max(10px, env(safe-area-inset-right));
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        pointer-events: none;
+      }
+      @media (orientation: landscape) {
+        #topStack {
+          left: calc(max(10px, env(safe-area-inset-left)) + 190px);
+          max-width: 360px;
+        }
+        /* On its side the screen is low: the jobs', the radio's and the view's buttons stand in a column beside
+           the minimap, clear of the horn under it. */
+        #hud #jobBtn {
+          top: calc(max(10px, env(safe-area-inset-top)) + 58px);
+          left: calc(max(10px, env(safe-area-inset-left)) + 128px);
+        }
+        #hud #radioBtn {
+          top: calc(max(10px, env(safe-area-inset-top)) + 114px);
+          left: calc(max(10px, env(safe-area-inset-left)) + 133px);
+        }
+        #hud #camBtn {
+          top: calc(max(10px, env(safe-area-inset-top)) + 160px);
+          left: calc(max(10px, env(safe-area-inset-left)) + 133px);
+        }
+      }
+      #topRow {
+        display: flex;
+        width: 100%;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      #topStack .gauges {
+        flex: none;
+        width: 64px;
+        margin-left: auto;
+      }
+      /* Clear of the clock under the money: the first gauge that shows stands a line down. */
+      #topStack .gauges .g.need:first-child,
+      #topStack .gauges .g:not(.need) + .g.need {
+        margin-top: 14px;
+      }
+      #topStack .g {
+        display: none;
+      }
+      #topStack .g.need {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 6px;
+        font-size: 13px;
+      }
+      #topStack .g i {
+        flex: 1;
+        margin: 0;
+      }
+      #topStack .g.fuel em {
+        background: #4ade80;
+      }
+      #topStack .g.cond em {
+        background: #60a5fa;
+      }
+      #topStack .g.low em {
+        background: #f87171;
+      }
+      #wallet .pop {
+        position: absolute;
+        right: 4px;
+        top: 4px;
+        font-weight: 800;
+        font-size: 17px;
+        color: #86efac;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+        animation: rise 1.6s ease-out forwards;
+      }
+      #wallet .pop.minus {
+        color: #fca5a5;
+      }
+      @keyframes rise {
+        from {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(46px);
+          opacity: 0;
+        }
+      }
+      #topStack .toasts {
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      #topStack .toast {
+        margin-bottom: 6px;
+        max-width: 340px;
+        padding: 9px 14px;
+        border-radius: 12px;
+        background: rgba(15, 20, 30, 0.78);
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+        transition: opacity 0.4s;
+      }
+      #topStack .toast.level {
+        background: rgba(180, 120, 10, 0.88);
+      }
+      #topStack .toast.warn {
+        background: rgba(170, 40, 40, 0.86);
+      }
+      #topStack .toast.out {
+        opacity: 0;
+      }
+      /* The map select screen. */
+      #menu {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        box-sizing: border-box;
+        background: linear-gradient(#2a6fb0, #1b1f2a 70%);
+        overflow-y: auto;
+      }
+      #menu[hidden] {
+        display: none;
+      }
+      #menu h1 {
+        margin: 0 0 4px;
+        font-size: 44px;
+        letter-spacing: 0.02em;
+      }
+      #menu .sub {
+        margin: 0 0 28px;
+        opacity: 0.8;
+      }
+      #towns {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: min(100%, 360px);
+      }
+      .town {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 16px 18px;
+        border: 0;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        text-align: left;
+        font: inherit;
+        cursor: pointer;
+      }
+      .town:active {
+        background: rgba(255, 255, 255, 0.22);
+        transform: scale(0.98);
+      }
+      .town .name {
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .town .meta {
+        font-size: 13px;
+        opacity: 0.75;
+      }
+      .linkbtn {
+        margin-top: 18px;
+        border: 0;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        font: inherit;
+        font-size: 14px;
+        padding: 10px 16px;
+        border-radius: 12px;
+      }
+      #logPanel {
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 14, 22, 0.75);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 20;
+      }
+      #logPanel[hidden] {
+        display: none;
+      }
+      #logPanel .sheet {
+        width: min(100%, 420px);
+        max-height: 90vh;
+        overflow: auto;
+        background: #1f2533;
+        border-radius: 16px;
+        padding: 16px;
+        box-sizing: border-box;
+      }
+      #logPanel h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+      #logPanel .body {
+        white-space: pre-wrap;
+        font-size: 12px;
+        line-height: 1.45;
+        margin: 0 0 12px;
+      }
+      #logPanel .row {
+        display: flex;
+        gap: 10px;
+      }
+      #logPanel button {
+        flex: 1;
+        border: 0;
+        border-radius: 12px;
+        padding: 12px;
+        font: inherit;
+        font-weight: 700;
+        background: #3b82f6;
+        color: #fff;
+      }
+      #logPanel button.close {
+        background: rgba(255, 255, 255, 0.14);
+      }
+      #menuStatus {
+        min-height: 1.4em;
+        margin: 20px 0 0;
+        opacity: 0.9;
+      }
+      .startBtns {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: min(100%, 360px);
+      }
+      .startBtns button {
+        border: 0;
+        border-radius: 16px;
+        padding: 14px;
+        font: inherit;
+        font-weight: 800;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.14);
+        cursor: pointer;
+      }
+      .startBtns .big {
+        padding: 20px;
+        font-size: 22px;
+        background: #22a35a;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      }
+      .row2 {
+        display: flex;
+        gap: 10px;
+      }
+      .row2 > * {
+        flex: 1;
+      }
+      #menu h3.pick {
+        margin: 26px 0 10px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        opacity: 0.7;
+      }
+      /* The pause menu and the settings (step 10). */
+      #pauseMenu .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      #pauseMenu .grid button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 18px 8px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.1);
+        font-weight: 700;
+        font-size: 15px;
+      }
+      #pauseMenu .grid button span {
+        font-size: 28px;
+      }
+      #pauseMenu .grid button[data-k='resume'] {
+        background: #22a35a;
+      }
+      #pauseMenu .grid button[data-k='rescue'] {
+        background: #ff8a1f;
+      }
+      #pauseMenu .grid button[data-k='start'] {
+        grid-column: span 2;
+        flex-direction: row;
+        justify-content: center;
+        padding: 12px 8px;
+      }
+      #pauseMenu .grid button[data-k='start'] span {
+        font-size: 20px;
+      }
+      #settings .seg {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      #settings .seg button {
+        flex: 1;
+        padding: 11px 8px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      #settings .seg button.on {
+        background: #2f8cff;
+      }
+      #settings .slider {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        align-items: center;
+        gap: 10px;
+        margin: 6px 0;
+        font-size: 14px;
+      }
+      #settings .slider input {
+        width: 100%;
+        accent-color: #2f8cff;
+      }
+      #settings .note {
+        margin: 6px 0 0;
+        font-size: 12px;
+        opacity: 0.6;
+      }
+      #settings .row2 button,
+      #settings .doImport {
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.12);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      #settings .doImport {
+        width: 100%;
+        margin-top: 8px;
+        background: #2f8cff;
+      }
+      #settings .code {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 8px;
+        border-radius: 10px;
+        padding: 8px;
+        font: 12px/1.3 ui-monospace, monospace;
+        background: #0b1118;
+        color: #cfe3ff;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      #settings .reset {
+        background: rgba(200, 60, 40, 0.5) !important;
+      }
+      #settings[hidden],
+      #pauseMenu[hidden] {
+        display: none;
+      }
+      .credit {
+        position: absolute;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 0;
+        right: 0;
+        margin: 0;
+        text-align: center;
+        font-size: 11px;
+        opacity: 0.55;
+      }
+      /* The GPS (step 5): the next turn under the street's name, the metres left under it. */
+      #nav {
+        flex: 0 1 auto;
+        min-width: 0;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        max-width: 190px;
+        padding: 6px 12px 6px 8px;
+        border-radius: 14px;
+        background: rgba(18, 52, 92, 0.82);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+      #nav[hidden],
+      #navLeft[hidden],
+      #minimap[hidden],
+      #mapScreen[hidden] {
+        display: none;
+      }
+      #nav .arrow {
+        width: 30px;
+        height: 30px;
+        flex: none;
+        fill: #fff;
+      }
+      #nav.arrive {
+        background: rgba(22, 120, 70, 0.88);
+      }
+      #nav .words {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      #nav .dist {
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      #nav .street {
+        font-size: 12px;
+        opacity: 0.9;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #navLeft {
+        margin: -2px 0 6px 6px;
+        font-size: 12px;
+        font-weight: 600;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+      }
+      /* The navigation switch, at the minimap's corner while a route is on: full, simple, off. */
+      #navBtn {
+        position: absolute;
+        top: calc(max(10px, env(safe-area-inset-top)) + 132px);
+        left: calc(max(10px, env(safe-area-inset-left)) + 84px);
+        width: 38px;
+        height: 38px;
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        border-radius: 50%;
+        background: rgba(18, 52, 92, 0.92);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1;
+        padding: 0;
+        pointer-events: auto;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+      #navBtn[hidden] {
+        display: none;
+      }
+      #navBtn.off {
+        background: rgba(0, 0, 0, 0.55);
+        color: rgba(255, 255, 255, 0.6);
+      }
+      #minimap {
+        position: absolute;
+        top: calc(max(10px, env(safe-area-inset-top)) + 58px);
+        left: max(10px, env(safe-area-inset-left));
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        pointer-events: auto;
+        background: #26323b;
+      }
+      #minimap canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #mapScreen {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        background: #1b242b;
+        pointer-events: auto;
+        touch-action: none;
+      }
+      #mapScreen canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      #mapScreen .bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+        background: linear-gradient(rgba(10, 16, 22, 0.85), rgba(10, 16, 22, 0));
+        font-size: 17px;
+      }
+      #mapScreen .bar span {
+        width: 90px;
+      }
+      #mapScreen button {
+        border: 0;
+        font: inherit;
+        color: #fff;
+        cursor: pointer;
+      }
+      #mapScreen .back {
+        width: 90px;
+        text-align: left;
+        background: none;
+        font-weight: 700;
+        font-size: 16px;
+        padding: 6px 0;
+      }
+      #mapScreen .chips {
+        position: absolute;
+        top: calc(max(10px, env(safe-area-inset-top)) + 44px);
+        left: 0;
+        right: 0;
+        display: flex;
+        gap: 6px;
+        padding: 0 10px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      #mapScreen .chips button {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px 6px 6px;
+        border-radius: 16px;
+        background: rgba(0, 0, 0, 0.55);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      #mapScreen .chips span {
+        display: inline-grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        font-size: 12px;
+      }
+      #mapScreen .zoom {
+        position: absolute;
+        right: 12px;
+        bottom: calc(max(16px, env(safe-area-inset-bottom)) + 96px);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      #mapScreen .zoom button {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.55);
+        font-size: 24px;
+        font-weight: 700;
+      }
+      #mapScreen .pick {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: max(16px, env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 12px 12px 16px;
+        border-radius: 16px;
+        background: rgba(12, 20, 28, 0.92);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      }
+      #mapScreen .pick[hidden] {
+        display: none;
+      }
+      #mapScreen .pick div {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      #mapScreen .pick b {
+        font-size: 16px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #mapScreen .pick small {
+        opacity: 0.7;
+      }
+      #mapScreen .pick small.what {
+        opacity: 0.9;
+        margin-top: 4px;
+        font-size: 13px;
+        line-height: 1.3;
+      }
+      .sheet[hidden] {
+        display: none;
+      }
+      /* The horn, bottom left over the pedals. With the stick at the left it moves to the right. */
+      #hornBtn {
+        position: absolute;
+        bottom: calc(max(110px, 28vh) + 14px);
+        left: max(12px, env(safe-area-inset-left));
+        width: 54px;
+        height: 54px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.45);
+        color: #fff;
+        font-size: 24px;
+        pointer-events: auto;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        touch-action: none;
+      }
+      body.stick.pad-left #hornBtn {
+        left: auto;
+        right: max(12px, env(safe-area-inset-right));
+      }
+      #hornBtn:active {
+        transform: scale(0.92);
+        background: rgba(255, 210, 80, 0.6);
+      }
+      /* "Så spelar du" (step 17). */
+      #howto {
+        z-index: 25;
+        max-height: 92vh;
+      }
+      #howto .hp {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin: 12px 0;
+      }
+      #howto .hp span {
+        font-size: 26px;
+        width: 36px;
+        text-align: center;
+        flex: none;
+      }
+      #howto .hp b {
+        font-size: 15px;
+      }
+      #howto .hp p {
+        margin: 2px 0 0;
+        font-size: 14px;
+        opacity: 0.85;
+        line-height: 1.35;
+      }
+      #howto .go {
+        width: 100%;
+        margin-top: 8px;
+        padding: 15px;
+        border-radius: 14px;
+        background: #22a35a;
+        font-weight: 800;
+        font-size: 17px;
+      }
+      #howto .sh .x {
+        background: #22a35a;
+      }
+      #rescue {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(max(110px, 28%) + 14px);
+        padding: 12px 20px;
+        border: 0;
+        border-radius: 24px;
+        background: #ff8a1f;
+        color: #fff;
+        font: inherit;
+        font-weight: 800;
+        font-size: 16px;
+        pointer-events: auto;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      }
+      #rescue[hidden] {
+        display: none;
+      }
+      .sheet {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 16;
+        max-height: 82vh;
+        overflow-y: auto;
+        padding: 14px 14px max(16px, env(safe-area-inset-bottom));
+        border-radius: 20px 20px 0 0;
+        background: rgba(14, 22, 30, 0.96);
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+        pointer-events: auto;
+        animation: sheetUp 0.22s ease-out;
+      }
+      .sheet button {
+        font: inherit;
+        color: #fff;
+        border: 0;
+        cursor: pointer;
+      }
+      .sheet .sh {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 20px;
+      }
+      .sheet .sh .x {
+        background: rgba(255, 255, 255, 0.12);
+        padding: 8px 14px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .sheet h4 {
+        margin: 16px 0 8px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        opacity: 0.6;
+      }
+      .sheet .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-height: 58px;
+        margin-bottom: 8px;
+        padding: 8px 14px 8px 10px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.09);
+        text-align: left;
+      }
+      .sheet .row:disabled {
+        opacity: 0.45;
+      }
+      .sheet .ri {
+        font-size: 24px;
+        width: 30px;
+        text-align: center;
+      }
+      .sheet .rt {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .sheet .rt b {
+        font-size: 14px;
+      }
+      .sheet .rt small {
+        opacity: 0.7;
+      }
+      .sheet .rp {
+        font-weight: 800;
+        color: #ffd34d;
+        white-space: nowrap;
+      }
+      .sheet .empty,
+      .sheet .locked {
+        opacity: 0.6;
+        font-size: 13px;
+      }
+      .sheet .daily {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 10px;
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+      .sheet .daily i {
+        grid-column: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.15);
+        overflow: hidden;
+      }
+      .sheet .daily em {
+        display: block;
+        height: 100%;
+        background: #ffd34d;
+      }
+      .sheet .daily small {
+        grid-row: 1 / span 2;
+        grid-column: 2;
+        align-self: center;
+        font-weight: 800;
+        color: #ffd34d;
+      }
+      #mapScreen .go {
+        flex: none;
+        padding: 12px 18px;
+        border-radius: 12px;
+        background: #2f8cff;
+        font-weight: 800;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game">
+      <canvas id="view"></canvas>
+      <div id="touch">
+        <div class="zone left">&#9664;</div>
+        <div class="zone right">&#9654;</div>
+        <div class="zone brake"><span>BROMS<small>tryck: saktare · håll: stanna</small></span></div>
+        <div class="zone gas"><span>GAS<small>tryck: fortare</small></span></div>
+        <div class="zone stick">
+          <div class="rows">
+            <div class="row go">90</div>
+            <div class="row go">70</div>
+            <div class="row go">50</div>
+            <div class="row go">30</div>
+            <div class="row go">15</div>
+            <div class="row stop">STOPP</div>
+            <div class="row back">BACKA</div>
+          </div>
+          <div class="mid"></div>
+          <div class="knob" hidden></div>
+        </div>
+      </div>
+    </div>
+    <div id="hud" hidden>
+      <button id="menuBtn" data-ui type="button" aria-label="Meny">&#9776;</button>
+      <div id="townName"></div>
+      <div id="street"></div>
+      <div id="place"></div>
+      <div id="speed"><b>0</b><span>km/h</span><div id="notch"></div></div>
+      <div id="topStack"><div id="topRow"></div><div id="hint"></div></div>
+      <button id="navBtn" data-ui type="button" aria-label="Vägvisning" hidden></button>
+      <div id="fps" hidden></div>
+    </div>
+    <div id="menu">
+      <h1>{{GAME}}</h1>
+      <p class="sub">Kör runt i staden.</p>
+      <div class="startBtns">
+        <button id="continueBtn" type="button" data-ui class="big">Kör</button>
+        <div class="row2"><button id="settingsBtn" type="button" data-ui>⚙️ Inställningar</button><button id="howtoBtn" type="button" data-ui>❓ Så kör du</button></div>
+      </div>
+      <h3 class="pick">Välj en stad</h3>
+      <div id="towns"></div>
+      <p id="menuStatus"></p>
+      <button id="logBtn" type="button" data-ui class="linkbtn">Logg och bildrutor</button>
+      <!-- The map's credit: OpenStreetMap asks for it on screen wherever its data is shown. Keep this line. -->
+      <p class="credit">Kartdata &copy; OpenStreetMap contributors (ODbL) &middot; Höjder: Terrain Tiles (AWS Open Data)</p>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

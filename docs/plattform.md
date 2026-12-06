@@ -27,17 +27,24 @@ A fix to `grund/` inside a build stays in that build. If it would serve every bu
 A shell with a `package.json` of its own (the 3D driving shell, `bil-3d`) is too big for plain script lines: it has its own
 libraries, its own test page and a build step. The box treats it as a whole:
 
-- `nytt-bygge.mjs` copies it as it is (no `grund/`, no `tools/`, never `node_modules/` or `dist/`), fills in the name, and
-  adds the papers (`beslut.md`, `docs/`).
+- `nytt-bygge.mjs` copies it as it is (no `grund/`, no `tools/`, never `node_modules/` or `dist/`), fills in the name
+  (the page's title, the package's name, the keys of the save), and adds the papers (`beslut.md`, `docs/`).
 - The first time, run `npm install` in the build's folder. It fetches the libraries and needs the internet. Tell Pontus it
-  takes a minute and happens once for each build.
-- `npm run dev` in the build's folder is its test page. Give it a line of its own in `.claude/launch.json` (a name, the
-  command, a port of its own), so it shows beside the chat like the others.
+  takes about a minute and happens once for each build. (`kontroll.mjs` does it by itself when it has not been done.)
+- Its test page is a line of its own in `.claude/launch.json`, added by `nytt-bygge.mjs`: the build's folder name, Vite run
+  by Node, a port of its own from 8801 up. Start it by that name, like `provsidan`; it shows beside the chat and a change
+  shows at once. The address is in the build's `docs/laget.md`. When a build is moved to `arkiv\`, take its line out.
 - `node verktyg/kontroll.mjs <bygge>` runs the build's own `npm test`.
 - "Mina byggen" on the box's test page cannot show its files as they are. It links to the built copy (`dist/`, made by
-  `npm run build`) when there is one. The built copy is also what goes to the phone.
-- The shell's own `README.md` says the rest. The rules of this page still hold: numbers in one place, rules that a test can
-  run without a screen, finger and keys, Swedish on everything Pontus sees.
+  `npm run build`) when there is one: plain files with relative addresses and nothing kept in the browser. Build it again
+  after a change Pontus should see there. The built copy is also what goes to the phone: the same Wi-Fi first
+  (`http://<address>:8791/byggen/<name>/dist/`). As a private page it has not been tried: the built script is one file of
+  about 760 kB with the drawing library in it, and a page in the viewer gets no address flags, no tilt steering and no
+  installing.
+- `npm run build:app` makes the installable copy (a manifest and a service worker). Only for an https address of its own,
+  which is an open address: only when Pontus asks. Never on the test page, where it would keep showing old files.
+- The build's `docs/skal.md` and its own `README.md` say the rest. The rules of this page still hold: numbers in one place,
+  rules that a test can run without a screen, finger and keys, Swedish on everything Pontus sees.
 
 ## The code
 
@@ -83,8 +90,9 @@ A test prints labelled values; a line starting `!!` is a fault. Every new rule g
 
 ## The test page on the computer
 
-`.claude/launch.json` starts `node verktyg/server.js 8791`. `http://localhost:8791/` lists the builds ("Mina byggen");
-a build is at `http://localhost:8791/byggen/<name>/`. Nothing is cached. A build also opens straight from its `index.html`.
+`.claude/launch.json` starts `node verktyg/server.js 8791` (the entry `provsidan`). `http://localhost:8791/` lists the
+builds ("Mina byggen"); a build is at `http://localhost:8791/byggen/<name>/`. Nothing is cached. A build also opens straight
+from its `index.html` (not one from a shell that brings its own tools: that one has its own entry, above).
 
 ## To the phone
 

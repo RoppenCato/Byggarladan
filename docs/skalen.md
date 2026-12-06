@@ -3,8 +3,9 @@
 Ett skal är ett litet färdigt bygge som går att prova direkt. När Pontus kommer med en idé tar du det skal som ligger
 närmast, klär om det till hans idé och visar honom (se "Utkast först, frågor sen" i `CLAUDE.md`).
 
-Alla skal delar samma grund (`grund\`), går med finger och med tangenter, och ser rätt ut både på en mobil som hålls
-upprätt och i ett brett fönster. Bilderna ritas i kod, ljuden görs i kod.
+Alla skal går med finger och med tangenter, och ser rätt ut både på en mobil som hålls upprätt och i ett brett
+fönster. Bilderna ritas i kod, ljuden görs i kod. Alla utom ett delar samma grund (`grund\`) och går direkt.
+Undantaget är `bil-3d`, det stora skalet, som har egna hjälpprogram (se under tabellen).
 
 Vilka skal som ska finnas är Claudes förslag ("mitt val", 2026-12-06). Robin kan stryka och lägga till.
 
@@ -16,6 +17,13 @@ Vilka skal som ska finnas är Claudes förslag ("mitt val", 2026-12-06). Robin k
 | `rutnat` | **Hitta paren.** Ett bräde med kort som vänds två i taget. Fyra brädor, från 12 till 24 kort. Minst antal drag sparas. | Memory, pussel, brädspel, kortspel. Allt som är "ett bräde, ett drag i taget". |
 | `hemsida` | **En hemsida.** En sida med rubrik, text, länkar och en spelare för hans låtar. Ingen spelyta: en vanlig sida som rullar. | Hans musik, en sida om ett bygge, en inbjudan. |
 | `verktyg` | **Ett verktyg.** En lista, ett formulär och det som skrivits in sparat på mobilen eller datorn. Sök, bocka av, ångra, kopia till fil. | Anteckningar bil för bil, checklistor, räkna tid och delar. |
+| `bil-3d` | **Köra bil i en stad, i 3D.** Robins körspelsmall ur MrDriver: en bil sedd bakifrån, en stad byggd från en karta, en blå linje som visar vägen, en rund karta, dag och natt, och ett jobb (köra ut en leverans som ger pengar). En påhittad stad följer med. Går att köra i en riktig stad från kartan. | Köra i sin egen stad, köra bud, taxi, bärgning, en verkstad att köra bilar till. |
+
+**`bil-3d` är det stora skalet.** Det har egna hjälpprogram som hämtas från nätet första gången för varje bygge (ungefär en
+minut; säg det till Pontus innan), en egen provsida och en byggd kopia som är den som visas under "Mina byggen" och går till
+mobilen. Verktygen sköter det mesta: `nytt-bygge.mjs` ger bygget ett eget namn och en egen rad i `.claude\launch.json`.
+Resten står i byggets `docs\skal.md` och i `docs\plattform.md`. Vill Pontus bara ha ett snabbt bilspel sett uppifrån,
+ta det lilla (`bil`) i stället.
 
 ## Kommer
 
@@ -24,12 +32,11 @@ Vilka skal som ska finnas är Claudes förslag ("mitt val", 2026-12-06). Robin k
 | `uppifran` | **Gå runt, sett uppifrån.** En figur som går åt alla håll, saker att plocka, sådant att akta sig för. | Äventyr, labyrint, samla saker, jaga och bli jagad. |
 | `sidan` | **Hoppa, sett från sidan.** En figur som springer och hoppar mellan plattor. | Hoppspel, springa i mål, samla mynt. |
 | `bil` | **Köra bil, sett uppifrån.** En bil som gasar, bromsar och svänger på en bana. | Racing på tid, parkera, köra bud. |
-| `bil-3d` | **Köra bil i en stad, i 3D.** Robins körspelsmall ur MrDriver: en bil, en stad byggd från en karta, kamera, en linje som visar vägen, och ett jobb (köra ut en leverans). Går att köra i en riktig stad från kartan. Det stora skalet: har egna hjälpprogram och hämtas första gången från nätet. | Köra i sin egen stad, köra bud, taxi, bärgning, en verkstad att köra till. |
-
 ## Prova alla på en gång
 
 `node verktyg/visa-skalen.mjs` gör en sida med en knapp för varje skal (`_prov\skalen\`, öppnas på provsidan). Bra när
-Pontus inte vet vad han vill bygga: visa sidan och låt honom trycka runt.
+Pontus inte vet vad han vill bygga: visa sidan och låt honom trycka runt. `bil-3d` är inte med på den sidan: det
+visas genom att göra ett bygge av det.
 
 ## När inget skal passar
 
@@ -40,4 +47,5 @@ Säg det rakt. Ta det närmaste och säg vad som skiljer, eller bygg på `grund\
 
 Ett skal är en mapp under `skal\` med `index.html`, `src\`, `tests\` och `SKAL.md`. `{{BYGGE}}` (namnet), `{{NYCKEL}}`
 (mappnamnet) och `{{DATUM}}` fylls i när ett bygge görs. Kontrollera alla skal med `node verktyg/kontroll.mjs --skal`.
+Ett skal med en egen `package.json` räknas som ett skal med egna hjälpprogram och kopieras som det är (`docs\plattform.md`).
 Blir ett av Pontus byggen något han vill utgå från igen, gör ett skal av det och skriv upp det här.
