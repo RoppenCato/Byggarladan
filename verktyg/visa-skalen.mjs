@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { make } from './nytt-bygge.mjs';
+import { make, ownTools } from './nytt-bygge.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dest = path.resolve(process.argv[2] || path.join(root, '_prov', 'skalen'));
@@ -21,7 +21,8 @@ const SHOW = {                                   // what each shell is called on
   verktyg: ['Min lista', 'Ett verktyg: en lista som sparar det du skriver.']
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const shells = fs.readdirSync(path.join(root, 'skal')).filter(d => fs.existsSync(path.join(root, 'skal', d, 'index.html')));
+const all = fs.readdirSync(path.join(root, 'skal')).filter(d => fs.existsSync(path.join(root, 'skal', d, 'index.html')));
+const shells = all.filter(d => !ownTools(path.join(root, 'skal', d))), left = all.filter(d => !shells.includes(d));   // a shell with its own tools is not plain files: it is shown by its own test page
 shells.sort((a, b) => (Object.keys(SHOW).indexOf(a) + 100) % 100 - (Object.keys(SHOW).indexOf(b) + 100) % 100 || a.localeCompare(b));
 
 fs.rmSync(dest, { recursive: true, force: true }); fs.mkdirSync(dest, { recursive: true });
@@ -91,4 +92,5 @@ fs.writeFileSync(path.join(dest, 'index.html'), `<!doctype html>
 `);
 const rel = path.relative(root, dest).replaceAll('\\', '/'), inside = !rel.startsWith('..') && !path.isAbsolute(rel);
 console.log('made ' + (inside ? rel : dest) + ' with ' + shells.length + ' shells: ' + shells.join(', '));
+if (left.length) console.log('left out, they bring their own tools: ' + left.join(', '));
 console.log(inside ? 'open http://localhost:8791/' + rel + '/   (the test page must be running)' : 'open ' + path.join(dest, 'index.html'));

@@ -12,15 +12,18 @@ function builds() {
   const dir = path.join(root, 'byggen'); if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter(d => fs.existsSync(path.join(dir, d, 'index.html'))).map(d => {
     const html = fs.readFileSync(path.join(dir, d, 'index.html'), 'utf8'), m = /<title>([^<]*)<\/title>/i.exec(html);
-    return { dir: d, title: m ? m[1] : d, changed: fs.statSync(path.join(dir, d)).mtimeMs };
+    const own = fs.existsSync(path.join(dir, d, 'package.json'));                /* it brings its own tools: only its built copy (dist/) is plain files */
+    return { dir: d, title: m ? m[1] : d, changed: fs.statSync(path.join(dir, d)).mtimeMs, own: own, built: own && fs.existsSync(path.join(dir, d, 'dist', 'index.html')) };
   }).sort((a, b) => b.changed - a.changed);
 }
 function front() {
-  const list = builds().map(b => '<a class="b" href="/byggen/' + encodeURIComponent(b.dir) + '/"><strong>' + esc(b.title) + '</strong><span>Öppna</span></a>').join('\n');
+  const list = builds().map(b => b.own && !b.built
+    ? '<div class="b"><strong>' + esc(b.title) + '</strong><em>Har en egen provsida. Be Claude starta den.</em></div>'
+    : '<a class="b" href="/byggen/' + encodeURIComponent(b.dir) + (b.own ? '/dist/' : '/') + '"><strong>' + esc(b.title) + '</strong><span>Öppna</span></a>').join('\n');
   return '<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mina byggen</title><style>' +
     'body{margin:0;background:#f6f1e7;color:#22201c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:28px 20px}h1{font-size:32px;margin:0 0 4px}p{color:#6b655a;margin:0 0 20px}' +
     '.b{display:flex;align-items:center;justify-content:space-between;background:#fffdf8;border:1px solid #ddd4c2;border-radius:14px;padding:16px;margin:0 0 10px;color:inherit;text-decoration:none;font-size:18px;max-width:560px}' +
-    '.b span{font-size:14px;font-weight:700;color:#1f5f5b;border:1px solid #ddd4c2;border-radius:999px;padding:5px 14px}</style></head><body><h1>Mina byggen</h1>' +
+    '.b span{font-size:14px;font-weight:700;color:#1f5f5b;border:1px solid #ddd4c2;border-radius:999px;padding:5px 14px}.b em{font-style:normal;font-size:14px;color:#6b655a}</style></head><body><h1>Mina byggen</h1>' +
     '<p>' + (list ? 'Det senast ändrade står överst.' : 'Här finns inget än. Be Claude om ett första utkast.') + '</p>' + list + '</body></html>';
 }
 const server = http.createServer((req, res) => {

@@ -2,6 +2,7 @@
 
 For Claude, in English. Pontus never needs to read this. Everything here is a page for the browser: plain JavaScript, a canvas
 or plain HTML, no build step, no framework, nothing to install but Node (Robin, 2026-12-06: "Vi vill göra det enkelt").
+The one exception is a shell that brings its own tools, last under "A build".
 
 ## A build
 
@@ -20,6 +21,23 @@ musik/         his songs
 
 A fix to `grund/` inside a build stays in that build. If it would serve every build, make it in the box's `grund/src` too
 (and say so in `om-ladan.md`).
+
+### A shell that brings its own tools
+
+A shell with a `package.json` of its own (the 3D driving shell, `bil-3d`) is too big for plain script lines: it has its own
+libraries, its own test page and a build step. The box treats it as a whole:
+
+- `nytt-bygge.mjs` copies it as it is (no `grund/`, no `tools/`, never `node_modules/` or `dist/`), fills in the name, and
+  adds the papers (`beslut.md`, `docs/`).
+- The first time, run `npm install` in the build's folder. It fetches the libraries and needs the internet. Tell Pontus it
+  takes a minute and happens once for each build.
+- `npm run dev` in the build's folder is its test page. Give it a line of its own in `.claude/launch.json` (a name, the
+  command, a port of its own), so it shows beside the chat like the others.
+- `node verktyg/kontroll.mjs <bygge>` runs the build's own `npm test`.
+- "Mina byggen" on the box's test page cannot show its files as they are. It links to the built copy (`dist/`, made by
+  `npm run build`) when there is one. The built copy is also what goes to the phone.
+- The shell's own `README.md` says the rest. The rules of this page still hold: numbers in one place, rules that a test can
+  run without a screen, finger and keys, Swedish on everything Pontus sees.
 
 ## The code
 
@@ -54,6 +72,7 @@ A fix to `grund/` inside a build stays in that build. If it would serve every bu
 ```
 node verktyg/kontroll.mjs <bygge>     parse + names + the build's tests; exit 1 and lines marked !! on a fault
 node verktyg/kontroll.mjs --skal      every shell, each made into a fresh build under _prov/
+node verktyg/kontroll.mjs --mapp <f>  one build that lies somewhere else (made with nytt-bygge --till <folder>)
 ```
 
 Then try it yourself in the preview at two sizes, about 412 x 915 (a phone held upright) and about 1280 x 720, with `?mute=1`:

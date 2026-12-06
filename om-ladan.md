@@ -30,6 +30,9 @@ säga vad han vill ha, och få det byggt och visat.
 - **Enkelt.** (Robin, 2026-12-06: "Vi vill göra det enkelt.")
 - **Ett eget repo som Robin klonar till Pontus dator.** (Robin, 2026-12-06: "Ja det bästa är väl att skapa ett repo som
   jag kan clona till hans dator sen?")
+- **Robins körspelsmall ska följa med.** (Robin, 2026-12-06: "Theres a new game template added for a driving game. Make
+  sure that will be part of his package") Mallen är `starters\driving-3d` i Robins spelguide, gjord samma dag ur MrDriver.
+  Den blir skalet `bil-3d`.
 - **Suno och hans jobb är saker att bygga kring.** (Robin, 2026-12-06: "Han tycker om att göra AI musik också med Suno
   (men jag vet inte hur han brukar jobba där)" och "Han jobbar med bilar (bilplåtslagare/mekaniker, utbildad på tesla bilar). Du kanske
   kan göra något med det han kan ha användning för.")
@@ -44,6 +47,10 @@ säga vad han vill ha, och få det byggt och visat.
   i `docs\fragor.md`.
 - **Vilka skal:** tryck och fånga, gå runt uppifrån, hoppa från sidan, köra bil uppifrån, rutnät, hemsida, verktyg.
   Vilka som är byggda står i `docs\skalen.md`.
+- **Två körskal.** `bil` är det lilla (uppifrån, en bana, går direkt som de andra). `bil-3d` är Robins mall, det stora.
+  Pontus Claude tar det lilla för ett snabbt utkast och det stora när han vill köra i en stad.
+- **`bil-3d` är undantaget från "inget byggsteg".** Det är skrivet med Vite och Three.js och har egna hjälpprogram, så
+  verktygen kopierar det som det är och kontrollerar det med dess egna tester. Hur står i `docs\plattform.md`.
 - **Varje bygge är en egen mapp med allt det behöver** (`byggen\<namn>\`), gjord av ett verktyg ur `grund\` och ett skal.
   Då går ett bygge att lägga ut som det är, och ett trasigt bygge förstör inget annat.
 - **En sida för dator och mobil.** Skärmen mäts i enheter där den korta sidan alltid är 360, så samma spel går upprätt på
@@ -71,6 +78,8 @@ Sonic Pi, Mixamo, de tre chattarna, Phaser och Vite, Cloudflare, servern för fl
   och ett är använt i en riktig webbläsare i mobilstorlek och datorstorlek, med finger och med mus eller tangenter, utan
   fel i loggen; ljudet startar vid första trycket; ett bygge öppnas direkt från filen; sidan med alla skalen
   (`verktyg\visa-skalen.mjs`) fungerar som en privat sida i Claude-appens visare.
+- **Inte här än, 2026-12-06:** skalet `bil-3d`. Mallen låg bara på Robins dator när lådans verktyg gjordes redo för den.
+  Verktygen är provade med ett låtsasskal, inte med mallen själv.
 - **Inte provat:** något på Pontus dator. Hur Claude-appens frågor om lov ser ut för en nybörjare. Om Claude på hans dator
   har verktyget som lägger ut en privat sida till mobilen. Hur något låter (det hör bara Pontus och Robin). I appens
   visare går det inte att spara en fil, så verktygets "Spara en kopia till fil" fungerar bara i en vanlig webbläsare.

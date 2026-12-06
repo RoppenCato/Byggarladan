@@ -24,6 +24,7 @@ Vilka skal som ska finnas är Claudes förslag ("mitt val", 2026-12-06). Robin k
 | `uppifran` | **Gå runt, sett uppifrån.** En figur som går åt alla håll, saker att plocka, sådant att akta sig för. | Äventyr, labyrint, samla saker, jaga och bli jagad. |
 | `sidan` | **Hoppa, sett från sidan.** En figur som springer och hoppar mellan plattor. | Hoppspel, springa i mål, samla mynt. |
 | `bil` | **Köra bil, sett uppifrån.** En bil som gasar, bromsar och svänger på en bana. | Racing på tid, parkera, köra bud. |
+| `bil-3d` | **Köra bil i en stad, i 3D.** Robins körspelsmall ur MrDriver: en bil, en stad byggd från en karta, kamera, en linje som visar vägen, och ett jobb (köra ut en leverans). Går att köra i en riktig stad från kartan. Det stora skalet: har egna hjälpprogram och hämtas första gången från nätet. | Köra i sin egen stad, köra bud, taxi, bärgning, en verkstad att köra till. |
 
 ## Prova alla på en gång
 
