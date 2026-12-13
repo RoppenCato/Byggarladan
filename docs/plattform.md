@@ -46,6 +46,34 @@ libraries, its own test page and a build step. The box treats it as a whole:
 - The build's `docs/skal.md` and its own `README.md` say the rest. The rules of this page still hold: numbers in one place,
   rules that a test can run without a screen, finger and keys, Swedish on everything Pontus sees.
 
+### Several drafts of one idea
+
+When the idea fits more than one shell (`CLAUDE.md`, "En bred idé får några varianter"), each variant is a build of its own:
+
+- `nytt-bygge.mjs` once for each, with a working name from his words and what tells it apart ("Bilspel på bana", "Bilspel i
+  stan"). The folder keeps that name. Use the same name beside the number in the chat: it is what he sees on "Mina byggen".
+- **The order.** The first one he gets is the one that is quickest to make ready: a small shell that already is his idea.
+  If a shell that brings its own tools is among them, start its `npm install` in the background before anything else.
+- **Dressing.** A shell that already is his idea gets its name and the line that says how to play, nothing more. A shell
+  that needs new drawings to be his idea is the slowest: make it last.
+- **Trying.** What changed is what is tried. A variant whose game files are untouched since the shell: start it and play a
+  little at both sizes, with no errors. A variant with new drawings or words: the whole round under "Checking".
+- **While he plays the first one,** never touch the tab he has in front. Open a tab of your own in the background
+  (`tabs_create`), give its `tabId` to every call, and step the game yourself there (`?drive=1`, `Loop.step(n)`). A shell with
+  its own tools is tried there as its built copy (`/byggen/<name>/dist/?mute=1`), not on its own test page, which opens a
+  tab of its own. Close your tab when you are done.
+- **Saving.** One save for each, when it has been checked and tried, so that one can be taken back alone.
+- **The papers.** In each: one line in `docs\laget.md` (one of the drafts of this idea, and which the others are). The rest
+  of the papers are written for the one he chooses.
+- **The link in the chat** is the build on the box's test page (`http://localhost:8791/byggen/<name>/`), and for a shell with
+  its own tools its built copy there (`.../<name>/dist/`, made with `npm run build`). Then all of them are also on "Mina
+  byggen", the first page of the test page.
+- **The picture in the chat** is the game while it is played, not its start screen, at the size of a phone held upright.
+  Send it with the app's tool for sending a file to the user, if this session has one. If it has none, say so: the pane
+  beside the chat is then the picture.
+- **The ones he does not choose:** move the folder to `arkiv\<name>\`, add the line to `arkiv\README.md`, take a line of
+  theirs out of `.claude/launch.json`, and save. `node_modules/` need not come along: `npm install` makes it again.
+
 ## The code
 
 - Every file is one global module in an IIFE, ending `if (typeof module !== 'undefined') module.exports = Name;`. It touches no
@@ -86,6 +114,7 @@ node verktyg/kontroll.mjs --mapp <f>  one build that lies somewhere else (made w
 
 Then try it yourself in the preview at two sizes, about 412 x 915 (a phone held upright) and about 1280 x 720, with `?mute=1`:
 start it, play it, lose, start again. Look at a picture of each. `Log.count()` must be 0. Say what you did not try.
+A game that cannot be lost (`bil`) is driven to its end instead; if you do not get there, say that the result screen is not tried.
 A tool or a page has nothing to lose: for a tool (with `?prov=1` too) add a thing, leave a needed field empty and see the
 message, search for it, change it, tick it, take it away and bring it back with Ångra. For a page, press every link.
 

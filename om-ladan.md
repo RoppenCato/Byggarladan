@@ -39,6 +39,11 @@ säga vad han vill ha, och få det byggt och visat.
 - **Suno-idéerna hör till paketet, och Claude hjälper till med Suno om Pontus vill.** (Robin, 2026-12-06: "Lägg ideer om
   Suno som en del av det som man kan göra med hans paket. Utveckla lösningar om du har några, OM han skulle vilja
   anväönda claude till suno") Idéerna och reglerna står i `docs\suno.md`.
+- **En bred idé får några varianter att välja bas bland.** (Robin, 2026-12-13: "jag vill att om han säger "jag vill
+  göra ett bilspel", så kan du t.ex visa honom några olika varianter hur spelet kan se ut och köras, så att han lättare
+  kan välja en bas.")
+- **Pontus ska inte titta på skalen.** (Robin, 2026-12-13: "Jag vill generellt inte att Pontus ska titta på en sån
+  "skalen" grej.") Sidan med alla skalen är för Robin och Claude.
 - **Suno och hans jobb är saker att bygga kring.** (Robin, 2026-12-06: "Han tycker om att göra AI musik också med Suno
   (men jag vet inte hur han brukar jobba där)" och "Han jobbar med bilar (bilplåtslagare/mekaniker, utbildad på tesla bilar). Du kanske
   kan göra något med det han kan ha användning för.")
@@ -54,7 +59,25 @@ säga vad han vill ha, och få det byggt och visat.
 - **Vilka skal:** tryck och fånga, gå runt uppifrån, hoppa från sidan, köra bil uppifrån, rutnät, hemsida, verktyg.
   Vilka som är byggda står i `docs\skalen.md`.
 - **Två körskal.** `bil` är det lilla (uppifrån, en bana, går direkt som de andra). `bil-3d` är Robins mall, det stora.
-  Pontus Claude tar det lilla för ett snabbt utkast och det stora när han vill köra i en stad.
+  Pontus Claude tar det lilla för ett snabbt utkast och det stora när han vill köra i en stad. Säger han bara "ett
+  bilspel" får han båda, som varianter.
+- **Så görs varianterna** (till Robins beslut 2026-12-13):
+  - Två eller tre, ett ur varje skal som passar på riktigt. Hellre två riktiga än tre där ett är krystat.
+  - Varje variant är ett riktigt bygge som går att spela, med hans idé i. Inga bilder av hur det skulle kunna bli.
+  - Var och en visas i chatten med siffra, namn, bild, en rad om hur den spelas och länk. Ingen ny sida att bläddra i:
+    "Mina byggen" på provsidan listar dem redan.
+  - Han får det första så fort det är klart och de andra efter hand, i stället för alla på en gång. Tre utkast tar
+    annars uppåt en kvart innan han ser något. Claude provar de senare i en egen flik i bakgrunden, så att sidan han
+    spelar på aldrig rörs.
+  - Ett skal som redan är hans idé (ett bilspel ur ett bilskal) får bara namn och raden om hur man spelar, och
+    provas kort. Det som är omritat provas helt.
+  - Hjälpprogrammen till `bil-3d` säger Claude till om, men frågar inte om: de ligger i byggets egen mapp.
+  - En länk skrivs som ord att trycka på, inte som en adress.
+  - Den han väljer är bygget. De andra flyttas till `arkiv\`, så att de finns kvar om han ändrar sig.
+  - Ett verktyg eller en hemsida får ett utkast, som förut: där är det innehållet som skiljer.
+  - Claude säger inte vad skalen heter till honom, bara vad varje utkast är.
+  - Vet han inte vad han vill bygga får han tre idéer i ord, ur det han tycker om. Förut stod det att han skulle få
+    trycka runt på sidan med skalen.
 - **`bil-3d` är undantaget från "inget byggsteg".** Det är skrivet med Vite och Three.js och har egna hjälpprogram, så
   verktygen kopierar det som det är och kontrollerar det med dess egna tester. Hur står i `docs\plattform.md`.
 - **Så är `bil-3d` anpassat till lådan** (mallens kod är annars orörd):
@@ -184,7 +207,20 @@ bara i `bil-3d`.
     provas. De rättningarna är inte provade igen.
   - **Provläget i `verktyg`:** en rad skriven med `?prov=1` syns inte utan det, och tvärtom. Alla åtta skal går igenom
     kontrollerna efter ändringen.
+  - **Provet med bilspelet** (2026-12-13). En Claude som bara hade lådans papper fick "Jag vill göra ett bilspel." Den
+    gjorde tre byggen: en bana sedd uppifrån (`bil`), en stad i 3D (`bil-3d`) och bucklade bilar att trycka på i
+    verkstan (`tryck`, omritat). Kontrollerna gick igenom för alla tre. Alla tre är sedda i mobilstorlek: de startar
+    och går att spela, utan fel i loggen. Hjälparen byggde dem på ungefär tio minuter, utan webbläsare och utan att
+    spara. Provbyggena ligger kvar i `_prov\bilspel-prov\` på Robins dator, utanför det som sparas, med en bild av
+    var och en. Det den fann otydligt är rättat: vilken som visas först, att han inte ska vänta
+    på alla, vad som gäller när skalet redan är hans idé, vilken länk 3D-spelet får, hur långt svaret får bli, och
+    om hjälpprogrammen ska frågas om. De rättningarna är inte provade igen.
+  - **En egen flik i bakgrunden:** Claude kan öppna en flik, köra ett bygge där och ta en bild, medan fliken som
+    ligger framme är orörd. Sett här på Robins dator.
 - **Inte provat:**
+  - Varianterna hela vägen: att visa den första medan de andra görs, hur lång tid det tar med proven i webbläsaren,
+    och att flytta de bortvalda till `arkiv\`. Bucklorna är inte sedda i ett brett fönster under spel.
+  - Var en länk i chatten öppnas på Pontus dator: i rutan bredvid chatten eller i hans vanliga webbläsare.
   - Allt i `docs\bilar.md` som står som "inte byggt".
   - Ett verktyg på en riktig mobil: om det kommer ihåg det han skriver som privat sida i Claude-appen, och om det går
     utan nät vid bilen.
@@ -230,12 +266,16 @@ Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06).
   varje skal (`App`) skulle täppa till det.
 - **Sidan Skalen:** låt `verktyg\visa-skalen.mjs` ta med ett skal med egna hjälpprogram när det är byggt, så att
   `bil-3d` inte behöver läggas in för hand.
+- **En bil i grunden:** bara `bil` har en ritad bil. Ett bilspel ur ett annat skal får sin bil ritad från början
+  varje gång. En bil sedd uppifrån i `grund\src\draw.js` skulle göra de varianterna snabbare och mer lika.
+- **I `tryck` kan en sak falla bakom pausknappen** högst upp. Sett i provet med bilspelet.
 
 ## På Robins dator och i hans konto
 
 - Robin har två privata sidor i sitt Claude-konto, gjorda i molnet ur lådan: **Skalen** (alla åtta skalen bakom en
   första sida) och **Tryck och fånga** (det första skalet för sig). Läggs ett skal till eller ändras: lägg ut en ny
-  version av Skalen, så att hans länk är densamma.
+  version av Skalen, så att hans länk är densamma. Sidan är Robins egen översikt. Pontus ska inte se den (Robin,
+  2026-12-13).
 - **Så görs Skalen.** Sju skal kommer ur `node verktyg/visa-skalen.mjs <mapp>`. `bil-3d` läggs till för hand: gör ett
   bygge av det, kör `npm run build`, kopiera byggets `dist\` till `<mapp>\bil-3d\`, och lägg ett kort till på första
   sidan ("Köra bil i 3D"). Glöms det steget försvinner 3D-kortet i nästa version. Sett på sidan 2026-12-06: åtta kort,
@@ -261,6 +301,9 @@ Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06).
   `src\rules.js`. Du och Pontus är de som känner efter.
 - **Val i `bil` att tycka om:** "Kör igen" är samma bana och "Ny bana" nästa; bästa tiden sparas för varje bana; inget
   bredvid vägen går att köra på.
+- **Varianterna av en bred idé:** hör trean hemma bland bilspelen? Den är bucklade bilar att trycka på i verkstan:
+  bilar, men ingen körning. De två som körs är banan uppifrån och staden i 3D. Och är det rätt att han får det
+  första utkastet direkt och de andra efter hand, i stället för alla på en gång?
 - **Sunos koppling till Claude:** om du vill koppla den åt Pontus. Stegen står i `README.md`. Ingen har provat den.
 - **Hur ett verktyg för jobbet kommer till hans mobil och stannar där.** Det han skriver ska finnas kvar, också på
   jobbet. Hemma-wifi räcker inte, och en privat sida i Claude-appen kan vara utan minne (inte provat). Det som håller

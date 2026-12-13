@@ -7,6 +7,9 @@ Ställ dem som rutor att trycka på, högst fyra åt gången, ditt förslag för
 Fråga 1 till 4 först, när han har provat och sagt något om utkastet. Fråga 5 och 6 när han har svarat på dem.
 Hoppa över en fråga som utkastet eller han själv redan har svarat på. Skriv svaren i byggets `beslut.md`, med hans ord.
 
+Fick han flera varianter att välja bland: frågorna kommer när han har valt en, och gäller den. Fråga 1 är då redan
+besvarad.
+
 1. **Känns det här som din idé?** Ja, bygg vidare / Nästan, men … / Nej, det var inte så jag menade. (Vid "nej": fråga
    vad han såg framför sig, i vanliga ord i chatten, och gör ett nytt utkast.)
 2. **Vad ska det heta?** Hans namn, eller tre förslag.

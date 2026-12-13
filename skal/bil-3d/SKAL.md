@@ -41,8 +41,9 @@ rules and MrDriver's lessons. Those pages were written for Robin's three studios
 ## The quickest changes
 
 - **A first draft of his idea:** the name is already filled in. Change the line under it on the start screen (`index.html`,
-  "Kör runt i staden."), the cars' names and paint (`src/data/cars.js`), what a delivery is called (`src/data/places.js`,
-  `drop`, and the words in `src/main.js`). Then show it.
+  "Kör runt i staden."; the same words are the app's description in `vite.config.js`). Only if his idea asks for it: the
+  cars' names and paint (`src/data/cars.js`), what a delivery is called (`src/data/places.js`, `drop`, and the words in
+  `src/main.js`). Then show it.
 - **His own town:** one line in `tools/towns.config.mjs` with the place's latitude, longitude and a radius in metres (signs
   and addresses are Swedish unless the line says another `lang`); then `npm run town <id>` and `npm test`. It asks OpenStreetMap's free map server once (the internet; busy at
   times: `MAPS.md` says what to do). Start small: a radius of 700 is a town centre. The map credit on the start screen must

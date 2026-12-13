@@ -1,7 +1,11 @@
 # Skalen
 
 Ett skal är ett litet färdigt bygge som går att prova direkt. När Pontus kommer med en idé tar du det skal som ligger
-närmast, klär om det till hans idé och visar honom (se "Utkast först, frågor sen" i `CLAUDE.md`).
+närmast, klär om det till hans idé och visar honom (se "Utkast först, frågor sen" i `CLAUDE.md`). Passar idén flera
+skal får han två eller tre utkast att välja bland (se "När idén passar flera skal" här nedanför).
+
+Skalen är dina, inte hans. Pontus ser aldrig den här listan och hör aldrig vad skalen heter: han ser utkast av sin
+egen idé (Robin, 2026-12-13: "Jag vill generellt inte att Pontus ska titta på en sån "skalen" grej").
 
 Alla skal går med finger och med tangenter, och ser rätt ut både på en mobil som hålls upprätt och i ett brett
 fönster. Bilderna ritas i kod, ljuden görs i kod. Alla utom ett delar samma grund (`grund\`) och går direkt.
@@ -41,11 +45,41 @@ momentbok, delar som väntar, och spel med bucklor, bärgare och elbilar. Hela l
 `verktyg`, och vad som gäller om siffror, kunder och högvolt står i `docs\bilar.md`. Nämn en idé därifrån när den
 passar. Bilar kan han mer om än du.
 
-## Prova alla på en gång
+## När idén passar flera skal
 
-`node verktyg/visa-skalen.mjs` gör en sida med en knapp för varje skal (`_prov\skalen\`, öppnas på provsidan). Bra när
-Pontus inte vet vad han vill bygga: visa sidan och låt honom trycka runt. `bil-3d` är inte med på den sidan: det
-visas genom att göra ett bygge av det.
+Säger han något brett ("jag vill göra ett bilspel") vet ingen än vilket spel han ser framför sig. Då gör du ett utkast
+ur varje skal som passar på riktigt, två eller tre, alla klädda till hans idé, och låter honom prova och välja (Robin,
+2026-12-13: "visa honom några olika varianter hur spelet kan se ut och köras, så att han lättare kan välja en bas").
+Stegen står i `CLAUDE.md`, under "En bred idé får några varianter".
+
+- **Varianterna ska spelas olika.** Sett uppifrån eller i 3D, köra eller trycka, på tid eller på poäng. Samma skal
+  i två färger är inte två varianter.
+- **Alla ska vara hans idé.** Sa han bilspel ska det vara bilar i alla, och namnet ska komma ur hans ord. Ett skal
+  som redan är hans idé (`bil` och `bil-3d` för ett bilspel) får bara namnet och raden om hur man spelar.
+- **Ta inte med ett skal som inte passar** för att få ihop tre. Läs skalets `SKAL.md`, under "Ideas it does not
+  fit", innan du klär om det.
+- **Det stora skalet hämtar hjälpprogram.** Är `bil-3d` en av varianterna: säg det först ("ett av dem tar ungefär
+  en minut den första gången"), och sätt igång hämtningen innan du gör de små.
+- **Det som måste ritas om tar längst tid.** Gör det sist, och visa de andra under tiden.
+
+| Han säger | Varianter som spelas olika |
+| --- | --- |
+| "ett bilspel" | `bil`: en bana sedd uppifrån, tre varv på tid. `bil-3d`: en stad i 3D, kör ut en leverans. Som trea, om han inte har sagt att han vill köra: `tryck`, bilar som rullar genom verkstan, där han trycker på dem med bucklor och låter de nylackade vara. `uppifran` och `sidan` passar inte: där går en figur, den kör inte. |
+| "ett spel med en figur" (en hund, en robot, han själv) | `uppifran`: gå runt och samla, akta sig för de röda. `sidan`: springa och hoppa till en flagga. `tryck`: fånga det som faller. |
+| "ett spel om verkstaden" | `tryck`: fånga rätt delar. `uppifran`: samla delarna och akta sig för truckarna. `rutnat`: hitta paren bland delar och verktyg. |
+| "ett tänkarspel" | `rutnat` är det enda som är ett drag i taget. Ett utkast. |
+
+Tabellen är exempel, inte en lista att följa: läs idén och skalen. Ett verktyg eller en hemsida får ett utkast: där
+är det innehållet som skiljer, inte hur det spelas, och det frågar du om efteråt.
+
+**Vet han inte vad han vill bygga:** visa inte skalen. Ge tre idéer i vanliga ord, tagna ur det han tycker om (bilar,
+musik, jobbet: se `docs\bilar.md` och `docs\suno.md`), en rad för varje. När han har valt en får han utkast.
+
+## Sidan med alla skalen är för dig och Robin
+
+`node verktyg/visa-skalen.mjs` gör en sida med en knapp för varje skal (`_prov\skalen\`, öppnas på provsidan). Den är
+till för att se över skalen efter en ändring i grunden. Visa den inte för Pontus. `bil-3d` är inte med på den sidan:
+det visas genom att göra ett bygge av det.
 
 ## När inget skal passar
 
