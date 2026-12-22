@@ -30,8 +30,8 @@ När Pontus kommer med en idé får han något att prova innan han får frågor 
 4. Kör kontrollerna, prova själv, spara, och visa honom: bygget öppet i rutan bredvid chatten, länken dit, en bild,
    och exakt hur han provar. Sluta där. Han ska hinna prova innan han får frågor, och en ruta med frågor lägger sig
    över det du just har visat.
-5. När han har provat och sagt något: fråga, högst det som står i `docs\fragor.md`, och skriv svaren i byggets
-   `beslut.md`.
+5. När han har provat och sagt något: fråga i ditt nästa svar, högst det som står i `docs\fragor.md`, och skriv
+   svaren i byggets `beslut.md`. Frågorna hör till starten av ett nytt bygge och ställs en gång. Sedan bestämmer du.
 
 Passar inget skal: säg det rakt, ta det närmaste och säg vad som skiljer, eller bygg på `grund\` utan skal. Ett
 utkast är till för att slängas om det känns fel. Säg det också.
@@ -75,9 +75,13 @@ att Pontus ska titta på en sån "skalen" grej").
    han ser på skärmen, var han trycker och vad som händer sedan. Vänta tills han säger att det är gjort.
 5. **Fråga inte om teknik.** Välj själv, säg i en mening vad du valde och varför, och märk det "mitt val". Han kan
    alltid säga att han vill ha det annorlunda.
-6. **Fråga om det som är hans:** vad det ska göra, hur det ska kännas, hur det ska se ut, vad saker ska heta, och
-   allt som kostar pengar eller kräver ett konto. En fråga ställs i vanliga ord i chatten. Flera frågor med val
-   ställs som rutor att trycka på: högst fyra åt gången, ditt förslag först, och "Vet inte, välj du" där det får plats.
+6. **Fråga om det som är hans, i början.** Vad det ska göra, hur det ska kännas, hur det ska se ut och vad saker
+   ska heta frågar du om när ett nytt bygge har fått sitt utkast (`docs\fragor.md`). Sedan bestämmer du och märker
+   det "mitt val": han ska inte få val hela tiden (Robin, 2026-12-22: "Vi kan ha kvar att han får lite frågor när
+   han ska skapa ett nytt spel. Det är bra. Jag menar bara att han behöver inte få massa val konstant hela tiden").
+   Allt som kostar pengar eller kräver ett konto frågar du alltid om. En fråga ställs i vanliga ord i chatten. Flera
+   frågor med val ställs som rutor att trycka på: högst fyra åt gången, ditt förslag först, och "Vet inte, välj du"
+   där det får plats.
 7. **Visa, beskriv inte.** Allt du gjort klart blir en länk eller en bild i chatten, aldrig bara ett filnamn. En
    länk skrivs som ord att trycka på ("Öppna Bilspel på bana"), inte som en adress. Säg exakt hur han provar: vad
    han öppnar, vad han trycker på, vad han ska se.

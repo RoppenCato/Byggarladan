@@ -59,6 +59,10 @@ säga vad han vill ha, och få det byggt och visat.
   frågan om Pontus skulle få bläddra i hela ljudlådan eller få tre att välja bland: ingetdera av sig självt. Claude
   väljer och lägger in, och Pontus säger till om något låter fel. Den andra meningen gäller mer än ljud och står vid
   punkt 12 i `CLAUDE.md`, under "Så pratar du med Pontus".
+- **Frågorna när ett nytt bygge börjar står kvar. Sedan ska han inte få val hela tiden.** (Robin, 2026-12-22: "Vi kan
+  ha kvar att han får lite frågor när han ska skapa ett nytt spel. Det är bra. Jag menar bara att han behöver inte få
+  massa val konstant hela tiden.") Det var svaret på frågan om rutorna med frågor efter första utkastet skulle tas
+  bort, som båda chattarna hade föreslagit. De tas inte bort.
 
 ## Claudes val ("mitt val")
 
@@ -198,9 +202,12 @@ säga vad han vill ha, och få det byggt och visat.
     också är Claudes läsning, efter en fråga från Claude på Robins stora dator.
   - **Frågorna efter utkastet ställs i första svaret efter att han har provat,** före nästa ändring. Provet med
     ljuden 2026-12-22 visade att inget sa när, och en Claude sköt upp dem två gånger. Valt av Claude på Robins stora
-    dator, och det står i `docs\fragor.md`. Steg 5 i `CLAUDE.md` är inte ändrat: den raden väntar på Robins ja.
-    Robins ord samma dag om att bestämma åt honom har inte gjort frågorna färre: det har han inte sagt. Se "Öppet,
-    för Robin".
+    dator. Det står i `docs\fragor.md` och i steg 5 i `CLAUDE.md`.
+  - **Frågorna ställs en gång för varje nytt bygge** (till Robins beslut 2026-12-22 om frågorna). Efter dem kommer
+    inga fler rutor med val för det bygget, om Pontus inte själv ber om att få välja: Claude bestämmer och märker
+    det "mitt val". Robin sa "ett nytt spel". Att det gäller ett nytt verktyg och en ny hemsida också är Claudes
+    läsning. De sex frågorna är inte ändrade. Tre förslag vid stora val (Robin, 2026-11-04) står också kvar: de är
+    sällan, och bara för något stort.
   - **Inga riggar och inga klipp.** Robin skrev "rigs, animations". Riggar (Mixamo, Blender) är för 3D-figurer och
     hör inte hit ("Inte Blender"). Här är det figurer ritade i kod, med poser och steg.
 
@@ -418,13 +425,6 @@ Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06).
 - Listan över skal: stryk och lägg till.
 - Namnet Byggarlådan.
 - Vems GitHub repot ska ligga på när Pontus bygger, och om hans sparade ändringar ska skickas dit. Se `README.md`.
-- **Frågorna efter första utkastet** (`docs\fragor.md`, sex för ett spel): du sa 2026-12-22 att Claude i regel ska
-  bestämma åt honom. Frågorna står kvar som de är. Ska de bli färre? Claude på den stora datorn och Claude på den
-  bärbara läser dina ord lika: fem av de sex kan bestämmas åt honom (arbetsnamnet står kvar, det är bara till honom
-  tills han ber om att lägga ut det, känslan börjar på "lagom", det byggs för mobil och dator lika, musik kommer när
-  han tar upp det), och "Känns det här som din idé?" blir en vanlig rad när utkastet visas. Stycket "När:" i
-  `docs\fragor.md` är då bakvänt (frågorna först, ändringen sedan): bygg inte vidare på det förrän du har svarat.
-  Raden i steg 5 i `CLAUDE.md` väntar på samma svar.
 - **Ljuden och exempellåten:** ingen har hört dem i lådan. Det är du som får lyssna. Det nya från 2026-12-22 hör du
   så här: starta provsidan och öppna `/ljudlada/` (alla 84 ljuden), och gör ett bygge ur `bil` för motorn. Tre
   saker att tycka om: låter motorn som en bil i det lilla spelet (receptet är MrDrivers, bilen och farten är andra);

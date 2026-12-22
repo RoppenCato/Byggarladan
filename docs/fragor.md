@@ -3,6 +3,11 @@
 Robins spelguide har 25 startfrågor. Här är det få, och de kommer **efter** att Pontus har fått prova ett utkast: det
 är lättare att säga vad man vill när man har något framför sig.
 
+Frågorna hör till starten av ett nytt bygge, och ställs en gång (Robin, 2026-12-22: "Vi kan ha kvar att han får lite
+frågor när han ska skapa ett nytt spel. Det är bra. Jag menar bara att han behöver inte få massa val konstant hela
+tiden"). När de är ställda kommer inga fler rutor med val för det bygget, om han inte själv ber om att få välja.
+Sedan bestämmer du, märker det "mitt val", och han säger till om något är fel.
+
 Ställ dem som rutor att trycka på, högst fyra åt gången, ditt förslag först, och "Vet inte, välj du" där det får plats.
 Fråga 1 till 4 först, när han har provat och sagt något om utkastet. Fråga 5 och 6 när han har svarat på dem.
 Hoppa över en fråga som utkastet eller han själv redan har svarat på. Skriv svaren i byggets `beslut.md`, med hans ord.
