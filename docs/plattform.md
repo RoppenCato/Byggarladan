@@ -17,6 +17,7 @@ tools/         parsecheck.js, dupcheck.js
 beslut.md      Pontus decisions
 docs/          delar.md, ideer.md, prov.md, laget.md, skal.md
 musik/         his songs
+ljud/          the ready sounds it has taken from the box's sound box (only once it has taken one; see "Sound")
 ```
 
 A fix to `grund/` inside a build stays in that build. If it would serve every build, make it in the box's `grund/src` too
@@ -85,14 +86,75 @@ When the idea fits more than one shell (`CLAUDE.md`, "En bred idé får några v
 - **Units.** `Loop` makes the window's shorter side `RULES.view.short` units (360). `Loop.w` and `Loop.h` are the view now.
   Lay out from them every frame: a phone held upright is about 360 x 800, a wide window about 640 x 360.
 - **A thing to press** is at least 60 units across, with its reach.
+- **Drawing.** `Draw` (`grund/draw.js`): rect, circle, oval, line, poly, star, heart, text, para, button. The shape first, the
+  details after.
+- **Figures.** `Figure` (`grund/figure.js`) draws a whole figure at a place: `Figure.car` and `Figure.carSide` (a car, a van
+  or a pickup, from above and from the side), `Figure.person` (from above), `Figure.runner` (from the side: stand, run, jump,
+  fall, hurt, cheer) and `Figure.animal` (a dog, a cat or a horse: stand, walk, run, jump). It keeps nothing: the game owns
+  the place, the pose and how far through the pose it is (`phase`), and passes them in every frame. Colours and sizes are
+  options; the file's first lines list them all. See every figure on `http://localhost:8791/grund/figurer.html` before
+  drawing a car or a person from nothing. Every shell with a canvas loads it. The shells' own heroes are still drawn in
+  their `src/view.js`; they were the models, and a build may use either.
+- **Movement.** `Ease` (`grund/ease.js`): `Ease.out(t)`, `inOut`, `back` and `bounce` shape a move from 0 to 1;
+  `Ease.toward(value, target, rate, dt)` is a follow that is the same at any frame rate; `Ease.wave(time, period)` is a
+  bob or a glow.
 - **Input.** `Input.taps()`, `lifts()`, `swipes()`, `stick()` for the finger and the mouse alike; `Input.held('left')`,
   `pressed('a')`, `axis()` for keys and on-screen buttons. Every game works with a finger alone and with keys alone.
 - **Rules are pure.** A state (plain data) and `step(state, dt, input)`. No `Math.random` (use `Rng` with a seed in the state),
   no page, no drawing, no sound. Effects (`Fx`) may use `Math.random`.
 - **Numbers live in `src/rules.js`.** A change of feel is a change of a number there.
 - **What is saved** has a version. A change to its shape: raise `RULES.save.version`, add the step to `migrate`.
-- **Sound** is made in code (`Sound.def`, `Sound.play`). It can start only inside a press, a lift or a key; `Input.bind` runs
+- **Sound** has a part of its own below. It can start only inside a press, a lift or a key; `Input.bind` runs
   `Sound.unlock()` there. **Music** is a file played as it is (`RULES.music.src`).
+
+## Sound
+
+Three kinds, all through `Sound` (`grund/sound.js`). You cannot hear: measure what can be measured, and say that the ear is his.
+
+- **Made in code:** `Sound.def('name', [parts])` and `Sound.play('name', { vol, pitch })`. Every shell's own sounds are
+  these. They are what a draft has, and they stay unless he wants something else.
+- **Ready sounds** from the box's sound box (`ljudlada/`): 84 recorded sounds from Robin's own games, in nine groups (buttons
+  and menus, coins and things, big moments, hits and bangs, swings and speed, steps, weather and water, animals, wood and
+  cloth). They sound of wood, metal and the middle ages. There is no car, engine, machine or workshop among them.
+
+  ```
+  node verktyg/ljud.mjs                        every sound by group, with what it is (Swedish: the words to give Pontus)
+  node verktyg/ljud.mjs --sok mynt             the ones that hold a word
+  node verktyg/ljud.mjs <bygge>                the ready sounds the build has
+  node verktyg/ljud.mjs <bygge> mynt lock      put them in: Sound.play('mynt') plays the recording
+  node verktyg/ljud.mjs <bygge> tap=knapp      the box's "knapp" under the game's own name "tap": no code changes, the
+                                               recording takes the coded sound's place
+  node verktyg/ljud.mjs <bygge> tap=knapp --vol 0.6    quieter or louder than Robin set it (1 is his level)
+  node verktyg/ljud.mjs <bygge> --bort tap     take it out again: the coded sound is back
+  ```
+
+  The tool writes `<bygge>/ljud/ljud.js` (the sounds inside one script file, so the page still opens straight from the
+  file) and `<bygge>/ljud/KALLOR.md` (where each comes from), and adds one line to `index.html`. A sound with several
+  takes plays a different one each time. Until the page has decoded a sound, a moment after the first press, the coded
+  sound of the same name plays if there is one. Each sound adds its size to the page: most are 2 to 30 kB; `vag`,
+  `artag`, `vindby` and `aska` are 80 to 250 kB. Not for `bil-3d`, which has its own sound.
+- **He chooses by ear.** When he asks for a sound, pick three that could fit and show him the listening page with only
+  those: `http://localhost:8791/ljudlada/?visa=mynt,klocka,val` numbers them 1 to 3 with a button each, and he says a
+  number. He sees the number and what the sound is, not its name: the order is the order in the address. Put nothing
+  into the game before he has chosen. Give the page as words to press, and leave the pane beside the chat on his build.
+  `http://localhost:8791/ljudlada/` is the whole box with names and a search field, for when he wants to look around.
+  His choice goes in the build's `beslut.md`. A ready sound follows `pitch` like a coded one (it plays faster and
+  higher); the listening page plays it as it is.
+- **A sound that goes on** (an engine, a wind): `Sound.hum('name', parts, { cut: [low, high], q, vol })` defines it, and
+  `Sound.keep('name', { pitch, vol, open })` every frame keeps it sounding and steers it. `pitch` multiplies the tones,
+  `open` (0 to 1) opens the filter, `vol` is the loudness. Stop calling and it fades by itself within a quarter of a
+  second, so a pause, a result screen and a hidden page need no code. `Sound.hush()` silences at once. The base has
+  `motor` (a petrol engine) and `elmotor` (an electric car's whine); `engine()` in `skal/bil/src/main.js` shows how they
+  follow the speed and the gas. In a build from `bil` the change is one word, `RULES.engine.kind`. In Node `Sound.kept.<name>` holds what was last asked, for a test.
+- **How loud.** A ready sound comes at the level Robin set by ear in his own game, and that is usually quieter than the
+  coded sound it replaces. The tool says by how much when it puts one in. Tell him it may be quieter; "a little louder" is
+  `--vol 1.4` (3 dB) and "much louder" is `--vol 2` (6 dB). The listening page always plays Robin's level, so a `--vol` is
+  heard only in the game. Measured in a browser, as far under
+  full as each one peaks: a coded click 14 dB, the engine flat out 14 dB, a coded bang 8 dB, the ready button (`knapp`)
+  23 dB, the loudest ready sounds (`sista_slaget`, `traff_extra`) 1 to 3 dB. There is no limiter, on purpose
+  (`grund/sound.js` says why): keep the loud ones few at once.
+- **Put out:** `ljud/` goes with the build. On an open address `ljud/KALLOR.md` goes along too: everything is Robin's own
+  or free to use with nobody to name, but the people who recorded it asked for the list.
 
 ## The address flags
 
@@ -140,7 +202,7 @@ from its `index.html` (not one from a shell that brings its own tools: that one 
 In this order. Which of them works on Pontus computer is noted in `om-ladan.md` once it has been tried there.
 
 1. **A private page in his Claude app** (if this session has a tool that publishes pages, an "artifact"): publish the build's
-   `index.html`, `grund/` and `src/` (and `musik/` if used), nothing else. Only he can open it, on any of his devices.
+   `index.html`, `grund/` and `src/` (and `musik/` and `ljud/` if used), nothing else. Only he can open it, on any of his devices.
    Inside that viewer: the address flags do not work; the browser's storage may be missing (`Save.storage` then keeps things
    in memory and the best score is forgotten when the page closes: say so); sound starts at the first press (for a finger
    that is the lift); no downloads; the page cannot open a browser question box (`confirm`, `prompt`).

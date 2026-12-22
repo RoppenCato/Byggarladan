@@ -8,7 +8,7 @@ Skalen är dina, inte hans. Pontus ser aldrig den här listan och hör aldrig va
 egen idé (Robin, 2026-12-13: "Jag vill generellt inte att Pontus ska titta på en sån "skalen" grej").
 
 Alla skal går med finger och med tangenter, och ser rätt ut både på en mobil som hålls upprätt och i ett brett
-fönster. Bilderna ritas i kod, ljuden görs i kod. Alla utom ett delar samma grund (`grund\`) och går direkt.
+fönster. Bilderna ritas i kod, ljuden görs i kod (färdiga ljud att byta till finns i `ljudlada\`). Alla utom ett delar samma grund (`grund\`) och går direkt.
 Undantaget är `bil-3d`, det stora skalet, som har egna hjälpprogram (se under tabellen).
 
 Vilka skal som ska finnas är Claudes förslag ("mitt val", 2026-12-06). Robin kan stryka och lägga till.
@@ -23,7 +23,7 @@ Vilka skal som ska finnas är Claudes förslag ("mitt val", 2026-12-06). Robin k
 | `verktyg` | **Ett verktyg.** En lista, ett formulär och det som skrivits in sparat på mobilen eller datorn. Sök, bocka av, ångra, kopia till fil. | Anteckningar bil för bil, checklistor, räkna tid och delar. |
 | `uppifran` | **Gå runt, sett uppifrån.** En figur i ett rum med väggar. Plocka alla saker så öppnas dörren till nästa nivå. Röda som går fram och tillbaka, och röda som vaknar och jagar. Tre liv. | Äventyr, labyrint, samla saker, jaga och bli jagad. |
 | `sidan` | **Hoppa, sett från sidan.** En figur som springer och hoppar mellan plattor, över hål och taggar, till en flagga. Kort tryck ger lågt hopp, hållet tryck högt. Banorna görs av sig själva eller ritas för hand. Tre liv. | Hoppspel, springa i mål, samla mynt. |
-| `bil` | **Köra bil, sett uppifrån.** En bil som gasar, bromsar och svänger på en bana med gräs utanför. Tre varv på tid, bästa tiden sparas för varje bana. Det lilla körskalet: går direkt som de andra. | Racing på tid, parkera, köra bud. |
+| `bil` | **Köra bil, sett uppifrån.** En bil som gasar, bromsar och svänger på en bana med gräs utanför. Tre varv på tid, bästa tiden sparas för varje bana. Motorn hörs och växlar. Det lilla körskalet: går direkt som de andra. | Racing på tid, parkera, köra bud. |
 | `bil-3d` | **Köra bil i en stad, i 3D.** Robins körspelsmall ur MrDriver: en bil sedd bakifrån, en stad byggd från en karta, en blå linje som visar vägen, en rund karta, dag och natt, och ett jobb (köra ut en leverans som ger pengar). En påhittad stad följer med. Går att köra i en riktig stad från kartan. | Köra i sin egen stad, köra bud, taxi, bärgning, en verkstad att köra bilar till. |
 
 **`bil-3d` är det stora skalet.** Det har egna hjälpprogram som hämtas från nätet första gången för varje bygge (ungefär en

@@ -68,6 +68,13 @@ var RULES = {
   hud: { kmh: 0.6 },                         /* the speed shown: units a second times this */
   pad: { reach: 48 },                        /* how far a finger is dragged sideways for full steering */
   fx: { skid: 24, brakeMark: 150, dust: 30, marks: 320, puffEvery: 0.035, shake: 150 },   /* sideways speed that leaves marks and squeals; braking above this speed leaves marks; dust above this speed on the grass; marks kept; a shake when leaving the road faster than this */
+  engine: {                                  /* the engine's sound (the base's hums 'motor' and 'elmotor', grund/sound.js) */
+    kind: 'motor',                           /* 'motor': a petrol engine with gears. 'elmotor': an electric car: a whine with no gears, silent when it stands still */
+    vol: 1,                                  /* how loud; 0 is no engine sound at all */
+    gears: 3,                                /* the note climbs through each gear and drops at the change */
+    motor: [0.34, 1.5], elmotor: [1.8, 11],  /* the note of each kind: idling, flat out (1 is 100 Hz) */
+    creep: 30                                /* an electric car's whine comes in from nothing over the first this many units a second */
+  },
   over: { wait: 0.7 },                       /* seconds the result stays before a press starts a new round */
   music: { src: '', vol: 0.5 },              /* a song file, say 'musik/latt.mp3'; empty means no music */
   save: { key: '{{NYCKEL}}.save', version: 1 },

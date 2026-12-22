@@ -1,0 +1,1200 @@
+{
+ "om": "Ljudlådan: färdiga ljud att lägga i ett bygge med node verktyg/ljud.mjs. Skriven av ljudlada/fyll-pa.mjs: ändra inte för hand. vol är nivån Robin satte efter örat i sitt eget spel, räknad om till lådans grundnivå (0,6) så att ljudet blir lika starkt här som där. langd är sekunder. topp är hur starkt ljudet som mest blir då (dB under fullt).",
+ "gjord": "2026-12-22",
+ "grupper": [
+  "Knappar och menyer",
+  "Mynt och saker",
+  "Stora ögonblick",
+  "Träffar och smällar",
+  "Sving och fart",
+  "Steg",
+  "Väder och vatten",
+  "Djur",
+  "Trä, tyg och läder"
+ ],
+ "ljud": [
+  {
+   "namn": "knapp",
+   "grupp": "Knappar och menyer",
+   "ar": "En knapp. Ett mjukt, tyst klick i trä: gjort för att höras hela tiden.",
+   "vol": 0.517,
+   "langd": 0.05,
+   "topp": -23.3,
+   "filer": [
+    "knapp_1.mp3",
+    "knapp_2.mp3",
+    "knapp_3.mp3"
+   ],
+   "ur": "Zite, ui/ui-tap",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "knapp_nej",
+   "grupp": "Knappar och menyer",
+   "ar": "En knapp som inte går att trycka på. Två dova knackningar, ingen summer.",
+   "vol": 0.493,
+   "langd": 0.12,
+   "topp": -25,
+   "filer": [
+    "knapp_nej_1.mp3",
+    "knapp_nej_2.mp3",
+    "knapp_nej_3.mp3"
+   ],
+   "ur": "Zite, ui/ui-tap-denied",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "val",
+   "grupp": "Knappar och menyer",
+   "ar": "Ett val gjort. Två ljusa tick, det andra lite högre.",
+   "vol": 0.818,
+   "langd": 0.09,
+   "topp": -16.2,
+   "filer": [
+    "val_1.mp3",
+    "val_2.mp3",
+    "val_3.mp3"
+   ],
+   "ur": "Zite, ui/ui-choice",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "nasta",
+   "grupp": "Knappar och menyer",
+   "ar": "Nästa. Ett lätt klick.",
+   "vol": 0.068,
+   "langd": 0.1,
+   "topp": -28.6,
+   "filer": [
+    "nasta_1.mp3",
+    "nasta_2.mp3",
+    "nasta_3.mp3"
+   ],
+   "ur": "Survival game, ui/talk_next_e",
+   "kalla": "Kenney, RPG Audio (CC0, kenney.nl/assets/rpg-audio): Robins val, putsade i hans ljudateljé."
+  },
+  {
+   "namn": "ruta_fram",
+   "grupp": "Knappar och menyer",
+   "ar": "En pratruta kommer fram.",
+   "vol": 0.125,
+   "langd": 0.14,
+   "topp": -23.4,
+   "filer": [
+    "ruta_fram_1.mp3",
+    "ruta_fram_2.mp3",
+    "ruta_fram_3.mp3"
+   ],
+   "ur": "Survival game, ui/talk_open_f",
+   "kalla": "Kenney, RPG Audio (CC0, kenney.nl/assets/rpg-audio): Robins val, putsade i hans ljudateljé."
+  },
+  {
+   "namn": "oppna",
+   "grupp": "Knappar och menyer",
+   "ar": "En bok eller en ruta öppnas.",
+   "vol": 1.133,
+   "langd": 0.15,
+   "topp": -4.4,
+   "filer": [
+    "oppna_1.mp3",
+    "oppna_2.mp3",
+    "oppna_3.mp3"
+   ],
+   "ur": "Survival game, ui/book_open_b",
+   "kalla": "Kenney, RPG Audio (CC0, kenney.nl/assets/rpg-audio): Robins val, putsade i hans ljudateljé."
+  },
+  {
+   "namn": "stang",
+   "grupp": "Knappar och menyer",
+   "ar": "En bok eller en ruta stängs.",
+   "vol": 1.257,
+   "langd": 0.18,
+   "topp": -3.3,
+   "filer": [
+    "stang_1.mp3",
+    "stang_2.mp3",
+    "stang_3.mp3"
+   ],
+   "ur": "Survival game, ui/book_close_c",
+   "kalla": "Kenney, RPG Audio (CC0, kenney.nl/assets/rpg-audio): Robins val, putsade i hans ljudateljé."
+  },
+  {
+   "namn": "blad",
+   "grupp": "Knappar och menyer",
+   "ar": "Ett blad vänds.",
+   "vol": 0.212,
+   "langd": 0.34,
+   "topp": -18.7,
+   "filer": [
+    "blad_1.mp3",
+    "blad_2.mp3",
+    "blad_3.mp3"
+   ],
+   "ur": "Survival game, ui/book_page_b",
+   "kalla": "Kenney, RPG Audio (CC0, kenney.nl/assets/rpg-audio): Robins val, putsade i hans ljudateljé."
+  },
+  {
+   "namn": "klocka",
+   "grupp": "Knappar och menyer",
+   "ar": "En enda liten klocka. Som en punkt.",
+   "vol": 0.357,
+   "langd": 0.42,
+   "topp": -29.9,
+   "filer": [
+    "klocka_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-chest-ding",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "mynt",
+   "grupp": "Mynt och saker",
+   "ar": "Mynt in. Lätta slag av metall, ljusa som mynt.",
+   "vol": 0.72,
+   "langd": 0.56,
+   "topp": -18.1,
+   "filer": [
+    "mynt_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-gold-gain",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "mynt_litet",
+   "grupp": "Mynt och saker",
+   "ar": "Ett enda litet mynt.",
+   "vol": 0.528,
+   "langd": 0.13,
+   "topp": -23.4,
+   "filer": [
+    "mynt_litet_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-gold-small",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "mynt_bort",
+   "grupp": "Mynt och saker",
+   "ar": "Mynt som försvinner.",
+   "vol": 0.897,
+   "langd": 0.52,
+   "topp": -14.2,
+   "filer": [
+    "mynt_bort_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-gold-lost",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "kop",
+   "grupp": "Mynt och saker",
+   "ar": "Ett köp. Mynt och trä.",
+   "vol": 0.818,
+   "langd": 0.42,
+   "topp": -16.1,
+   "filer": [
+    "kop_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-buy",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "salj",
+   "grupp": "Mynt och saker",
+   "ar": "Något sålt. Mynt och trä, kortare.",
+   "vol": 0.635,
+   "langd": 0.23,
+   "topp": -20,
+   "filer": [
+    "salj_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-sell",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "sak_ner",
+   "grupp": "Mynt och saker",
+   "ar": "En sak läggs ner.",
+   "vol": 0.837,
+   "langd": 0.12,
+   "topp": -16.2,
+   "filer": [
+    "sak_ner_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-drop-item",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "fynd",
+   "grupp": "Mynt och saker",
+   "ar": "Ett fynd rullar fram.",
+   "vol": 0.972,
+   "langd": 0.46,
+   "topp": -13.1,
+   "filer": [
+    "fynd_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-drop",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "kort",
+   "grupp": "Mynt och saker",
+   "ar": "Ett kort dras fram. Papper som glider.",
+   "vol": 0.907,
+   "langd": 0.26,
+   "topp": -14,
+   "filer": [
+    "kort_1.mp3",
+    "kort_2.mp3",
+    "kort_3.mp3"
+   ],
+   "ur": "Zite, ui/ui-chest-card",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "tarning",
+   "grupp": "Mynt och saker",
+   "ar": "En tärning landar på ett bräde.",
+   "vol": 1.628,
+   "langd": 0.29,
+   "topp": -3.2,
+   "filer": [
+    "tarning_1.mp3",
+    "tarning_2.mp3",
+    "tarning_3.mp3"
+   ],
+   "ur": "Zite, ui/ui-die-land",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "tarning_skaka",
+   "grupp": "Mynt och saker",
+   "ar": "En tärning skakas i handen.",
+   "vol": 0.737,
+   "langd": 0.4,
+   "topp": -17.1,
+   "filer": [
+    "tarning_skaka_1.mp3",
+    "tarning_skaka_2.mp3",
+    "tarning_skaka_3.mp3"
+   ],
+   "ur": "Zite, ui/ui-die-shake",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "dryck",
+   "grupp": "Mynt och saker",
+   "ar": "Något dricks. Klunkar och en suck.",
+   "vol": 0.837,
+   "langd": 0.87,
+   "topp": -15.4,
+   "filer": [
+    "dryck_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-potion",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "hel_igen",
+   "grupp": "Mynt och saker",
+   "ar": "Hel igen. Ett mjukt, ljust ljud.",
+   "vol": 0.703,
+   "langd": 0.56,
+   "topp": -18.2,
+   "filer": [
+    "hel_igen_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-heal",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "niva_upp",
+   "grupp": "Stora ögonblick",
+   "ar": "En nivå upp. Klockor som stiger och en ton som hålls kvar.",
+   "vol": 0.808,
+   "langd": 1.5,
+   "topp": -15.3,
+   "filer": [
+    "niva_upp_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-level-up",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "klart",
+   "grupp": "Stora ögonblick",
+   "ar": "Ett uppdrag klart. Mindre än en nivå upp.",
+   "vol": 0.65,
+   "langd": 0.86,
+   "topp": -19.4,
+   "filer": [
+    "klart_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-quest-done",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "seger",
+   "grupp": "Stora ögonblick",
+   "ar": "Vunnet.",
+   "vol": 0.657,
+   "langd": 1.4,
+   "topp": -19.1,
+   "filer": [
+    "seger_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-victory",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "forlust",
+   "grupp": "Stora ögonblick",
+   "ar": "Förlorat.",
+   "vol": 0.79,
+   "langd": 1.96,
+   "topp": -16,
+   "filer": [
+    "forlust_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-defeat",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "stor_seger",
+   "grupp": "Stora ögonblick",
+   "ar": "Det största ögonblicket. Horn, trumma och stråkar.",
+   "vol": 1.667,
+   "langd": 1.93,
+   "topp": -3,
+   "filer": [
+    "stor_seger_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-boss-down",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "nu_borjar_det",
+   "grupp": "Stora ögonblick",
+   "ar": "Nu börjar det.",
+   "vol": 0.493,
+   "langd": 1,
+   "topp": -23.9,
+   "filer": [
+    "nu_borjar_det_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-begin",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "oppning",
+   "grupp": "Stora ögonblick",
+   "ar": "En liten öppning på två sekunder, när spelet startar.",
+   "vol": 1.267,
+   "langd": 2,
+   "topp": -7.8,
+   "filer": [
+    "oppning_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-begin",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "ny_plats",
+   "grupp": "Stora ögonblick",
+   "ar": "En ny plats öppnas. Stråkar som stiger, mjukt.",
+   "vol": 0.487,
+   "langd": 1.91,
+   "topp": -24.3,
+   "filer": [
+    "ny_plats_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-area-opened",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "lock",
+   "grupp": "Stora ögonblick",
+   "ar": "Ett lock slås upp. Ett kort knack i trä.",
+   "vol": 0.972,
+   "langd": 0.11,
+   "topp": -12.5,
+   "filer": [
+    "lock_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-chest-burst-common",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "kista_fin",
+   "grupp": "Stora ögonblick",
+   "ar": "En fin kista öppnas. Ett ackord med horn, stråkar och klockor.",
+   "vol": 1.128,
+   "langd": 1.49,
+   "topp": -9.8,
+   "filer": [
+    "kista_fin_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-chest-burst-rare",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "kista_bast",
+   "grupp": "Stora ögonblick",
+   "ar": "Den bästa kistan öppnas. En fanfar.",
+   "vol": 1.09,
+   "langd": 1.8,
+   "topp": -10.3,
+   "filer": [
+    "kista_bast_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-chest-burst-legendary",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "bygger_upp",
+   "grupp": "Stora ögonblick",
+   "ar": "Något byggs upp inför en överraskning.",
+   "vol": 0.517,
+   "langd": 1.5,
+   "topp": -23.7,
+   "filer": [
+    "bygger_upp_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-chest-shimmer",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "kraft",
+   "grupp": "Stora ögonblick",
+   "ar": "Kraft som samlas.",
+   "vol": 0.703,
+   "langd": 1.08,
+   "topp": -18.1,
+   "filer": [
+    "kraft_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-charge",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "morgon",
+   "grupp": "Stora ögonblick",
+   "ar": "Morgon. Klockor som stiger och en fönsterlucka som slås upp.",
+   "vol": 0.613,
+   "langd": 1.32,
+   "topp": -20.4,
+   "filer": [
+    "morgon_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-morning",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "kvall",
+   "grupp": "Stora ögonblick",
+   "ar": "Kväll. Mjuka klockor som faller och en uggla långt bort.",
+   "vol": 0.505,
+   "langd": 1.71,
+   "topp": -23.7,
+   "filer": [
+    "kvall_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-night-falls",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "traff",
+   "grupp": "Träffar och smällar",
+   "ar": "En lätt träff. En smäll med handen.",
+   "vol": 1.095,
+   "langd": 0.14,
+   "topp": -4.5,
+   "filer": [
+    "traff_1.mp3",
+    "traff_2.mp3",
+    "traff_3.mp3"
+   ],
+   "ur": "Survival game, flesh/hit_w",
+   "kalla": "Robins ljudateljé (Survival-spelet), i lager av inspelningar som alla är CC0: BigSoundBank (Joseph Sardin), qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck."
+  },
+  {
+   "namn": "traff_tung",
+   "grupp": "Träffar och smällar",
+   "ar": "En tung träff.",
+   "vol": 1.287,
+   "langd": 0.18,
+   "topp": -3,
+   "filer": [
+    "traff_tung_1.mp3",
+    "traff_tung_2.mp3",
+    "traff_tung_3.mp3"
+   ],
+   "ur": "Survival game, flesh/heavyhit_x",
+   "kalla": "Robins ljudateljé (Survival-spelet), i lager av inspelningar som alla är CC0: BigSoundBank (Joseph Sardin), qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck."
+  },
+  {
+   "namn": "traff_extra",
+   "grupp": "Träffar och smällar",
+   "ar": "En träff som känns extra. Större, med ett knäck.",
+   "vol": 1.667,
+   "langd": 0.21,
+   "topp": -2.6,
+   "filer": [
+    "traff_extra_1.mp3",
+    "traff_extra_2.mp3",
+    "traff_extra_3.mp3"
+   ],
+   "ur": "Zite, fight/fight-crit",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "bonk",
+   "grupp": "Träffar och smällar",
+   "ar": "En bonk, lite rolig.",
+   "vol": 0.683,
+   "langd": 0.15,
+   "topp": -8.7,
+   "filer": [
+    "bonk_1.mp3",
+    "bonk_2.mp3",
+    "bonk_3.mp3"
+   ],
+   "ur": "Survival game, chapter1/hit_club_v",
+   "kalla": "Robins ljudateljé (Survival-spelet), i lager av Wood Chopping Sound Pack, rubberduck (100 CC0 metal and wood SFX), Kenney och Beach Ocean Waves (jasinski, klippt av qubodup, OpenGameArt). Allt CC0 eller fritt att använda."
+  },
+  {
+   "namn": "bonk_tung",
+   "grupp": "Träffar och smällar",
+   "ar": "En tung bonk.",
+   "vol": 0.85,
+   "langd": 0.19,
+   "topp": -6.8,
+   "filer": [
+    "bonk_tung_1.mp3",
+    "bonk_tung_2.mp3",
+    "bonk_tung_3.mp3"
+   ],
+   "ur": "Survival game, chapter1/heavyhit_club_v",
+   "kalla": "Robins ljudateljé (Survival-spelet), i lager av Wood Chopping Sound Pack, rubberduck (100 CC0 metal and wood SFX), Kenney och Beach Ocean Waves (jasinski, klippt av qubodup, OpenGameArt). Allt CC0 eller fritt att använda."
+  },
+  {
+   "namn": "bom",
+   "grupp": "Träffar och smällar",
+   "ar": "En bom. Ett slag i tomma luften.",
+   "vol": 0.493,
+   "langd": 0.42,
+   "topp": -24,
+   "filer": [
+    "bom_1.mp3",
+    "bom_2.mp3",
+    "bom_3.mp3"
+   ],
+   "ur": "Zite, fight/fight-miss",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "small",
+   "grupp": "Träffar och smällar",
+   "ar": "En smäll i marken.",
+   "vol": 1.102,
+   "langd": 0.36,
+   "topp": -4.6,
+   "filer": [
+    "small_1.mp3",
+    "small_2.mp3",
+    "small_3.mp3"
+   ],
+   "ur": "Survival game, combat/slam",
+   "kalla": "Gjorda i Sonic Pi i Robins ljudateljé för Survival-spelet."
+  },
+  {
+   "namn": "ta_emot",
+   "grupp": "Träffar och smällar",
+   "ar": "Ett slag som tas emot.",
+   "vol": 1.355,
+   "langd": 0.3,
+   "topp": -2.9,
+   "filer": [
+    "ta_emot_1.mp3",
+    "ta_emot_2.mp3",
+    "ta_emot_3.mp3"
+   ],
+   "ur": "Survival game, combat/parry",
+   "kalla": "Gjorda i Sonic Pi i Robins ljudateljé för Survival-spelet."
+  },
+  {
+   "namn": "brister",
+   "grupp": "Träffar och smällar",
+   "ar": "Något som brister. Ett knak.",
+   "vol": 1.077,
+   "langd": 0.37,
+   "topp": -4.7,
+   "filer": [
+    "brister_1.mp3",
+    "brister_2.mp3",
+    "brister_3.mp3"
+   ],
+   "ur": "Survival game, combat/broken",
+   "kalla": "Gjorda i Sonic Pi i Robins ljudateljé för Survival-spelet."
+  },
+  {
+   "namn": "sista_slaget",
+   "grupp": "Träffar och smällar",
+   "ar": "Ett sista, stort slag.",
+   "vol": 1.667,
+   "langd": 0.81,
+   "topp": -1,
+   "filer": [
+    "sista_slaget_1.mp3",
+    "sista_slaget_2.mp3",
+    "sista_slaget_3.mp3"
+   ],
+   "ur": "Survival game, combat/finish",
+   "kalla": "Gjorda i Sonic Pi i Robins ljudateljé för Survival-spelet."
+  },
+  {
+   "namn": "aj",
+   "grupp": "Träffar och smällar",
+   "ar": "Aj! En kort grymtning.",
+   "vol": 0.695,
+   "langd": 0.16,
+   "topp": -8.6,
+   "filer": [
+    "aj_1.mp3",
+    "aj_2.mp3",
+    "aj_3.mp3"
+   ],
+   "ur": "Survival game, combat/hurt",
+   "kalla": "Gjorda i Sonic Pi i Robins ljudateljé för Survival-spelet."
+  },
+  {
+   "namn": "faller_ihop",
+   "grupp": "Träffar och smällar",
+   "ar": "Någon faller ihop.",
+   "vol": 0.62,
+   "langd": 0.33,
+   "topp": -9.6,
+   "filer": [
+    "faller_ihop_1.mp3",
+    "faller_ihop_2.mp3",
+    "faller_ihop_3.mp3"
+   ],
+   "ur": "Survival game, combat/die",
+   "kalla": "Gjorda i Sonic Pi i Robins ljudateljé för Survival-spelet."
+  },
+  {
+   "namn": "lada_kross",
+   "grupp": "Träffar och smällar",
+   "ar": "En låda går sönder. Snärtigt och skönt.",
+   "vol": 0.698,
+   "langd": 0.4,
+   "topp": -8.6,
+   "filer": [
+    "lada_kross_1.mp3",
+    "lada_kross_2.mp3",
+    "lada_kross_3.mp3"
+   ],
+   "ur": "Survival game, chapter1/boxbreak_v",
+   "kalla": "Robins ljudateljé (Survival-spelet), i lager av Wood Chopping Sound Pack, rubberduck (100 CC0 metal and wood SFX), Kenney och Beach Ocean Waves (jasinski, klippt av qubodup, OpenGameArt). Allt CC0 eller fritt att använda."
+  },
+  {
+   "namn": "duns",
+   "grupp": "Träffar och smällar",
+   "ar": "En duns, som en stock i marken.",
+   "vol": 0.623,
+   "langd": 0.26,
+   "topp": -9.4,
+   "filer": [
+    "duns_1.mp3",
+    "duns_2.mp3",
+    "duns_3.mp3"
+   ],
+   "ur": "Survival game, chapter1/logthud_v",
+   "kalla": "Robins ljudateljé (Survival-spelet), i lager av Wood Chopping Sound Pack, rubberduck (100 CC0 metal and wood SFX), Kenney och Beach Ocean Waves (jasinski, klippt av qubodup, OpenGameArt). Allt CC0 eller fritt att använda."
+  },
+  {
+   "namn": "knack",
+   "grupp": "Träffar och smällar",
+   "ar": "Ett knack. En hammare mot trä.",
+   "vol": 1.057,
+   "langd": 0.38,
+   "topp": -4,
+   "filer": [
+    "knack_1.mp3",
+    "knack_2.mp3",
+    "knack_3.mp3"
+   ],
+   "ur": "Survival game, free/block_a",
+   "kalla": "rubberduck, 100 CC0 metal and wood SFX (OpenGameArt, CC0)."
+  },
+  {
+   "namn": "klink",
+   "grupp": "Träffar och smällar",
+   "ar": "Metall mot sten. En hacka mot berg.",
+   "vol": 0.942,
+   "langd": 0.94,
+   "topp": -5,
+   "filer": [
+    "klink_1.mp3",
+    "klink_2.mp3",
+    "klink_3.mp3"
+   ],
+   "ur": "Survival game, free/clink_a",
+   "kalla": "Kenney (CC0, kenney.nl)."
+  },
+  {
+   "namn": "jarn_spricker",
+   "grupp": "Träffar och smällar",
+   "ar": "Järn som spricker och en plåt som lossnar.",
+   "vol": 0.928,
+   "langd": 0.45,
+   "topp": -12.8,
+   "filer": [
+    "jarn_spricker_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-effect-sunder",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "falla",
+   "grupp": "Träffar och smällar",
+   "ar": "En fälla slår igen. Käftar, en kedja och en smäll.",
+   "vol": 1.267,
+   "langd": 0.34,
+   "topp": -8.4,
+   "filer": [
+    "falla_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-effect-sprung",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "blixt",
+   "grupp": "Träffar och smällar",
+   "ar": "En blixt slår ner.",
+   "vol": 1.053,
+   "langd": 0.55,
+   "topp": -10.6,
+   "filer": [
+    "blixt_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-lightning",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "eld",
+   "grupp": "Träffar och smällar",
+   "ar": "Eld. En puff av luft och sprak.",
+   "vol": 1.182,
+   "langd": 0.3,
+   "topp": -9.3,
+   "filer": [
+    "eld_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-impact-fire",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "tar_eld",
+   "grupp": "Träffar och smällar",
+   "ar": "Något tar eld och sprakar.",
+   "vol": 1.488,
+   "langd": 0.32,
+   "topp": -6.2,
+   "filer": [
+    "tar_eld_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-effect-burn",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "sving",
+   "grupp": "Sving och fart",
+   "ar": "Ett sving i luften.",
+   "vol": 0.35,
+   "langd": 0.54,
+   "topp": -13.7,
+   "filer": [
+    "sving_1.mp3"
+   ],
+   "ur": "Survival game, free/swing_e",
+   "kalla": "3 melee sounds, remaxim, ur qubodups \"Swish\" (fritt att använda: public domain, CC0 eller WTFPL), opengameart.org/content/3-melee-sounds."
+  },
+  {
+   "namn": "sving_tungt",
+   "grupp": "Sving och fart",
+   "ar": "Ett tyngre sving.",
+   "vol": 0.493,
+   "langd": 0.61,
+   "topp": -10.9,
+   "filer": [
+    "sving_tungt_1.mp3"
+   ],
+   "ur": "Survival game, free/swing_f",
+   "kalla": "3 melee sounds, remaxim, ur qubodups \"Swish\" (fritt att använda: public domain, CC0 eller WTFPL), opengameart.org/content/3-melee-sounds."
+  },
+  {
+   "namn": "svisch",
+   "grupp": "Sving och fart",
+   "ar": "Ett svisch, som av en klubba.",
+   "vol": 0.437,
+   "langd": 0.31,
+   "topp": -12.6,
+   "filer": [
+    "svisch_1.mp3",
+    "svisch_2.mp3",
+    "svisch_3.mp3"
+   ],
+   "ur": "Survival game, combat/swish_club",
+   "kalla": "Gjorda i Sonic Pi i Robins ljudateljé för Survival-spelet."
+  },
+  {
+   "namn": "rusa",
+   "grupp": "Sving och fart",
+   "ar": "En rusning åt sidan.",
+   "vol": 0.34,
+   "langd": 0.26,
+   "topp": -14.7,
+   "filer": [
+    "rusa_1.mp3",
+    "rusa_2.mp3",
+    "rusa_3.mp3"
+   ],
+   "ur": "Survival game, combat/dash",
+   "kalla": "Gjorda i Sonic Pi i Robins ljudateljé för Survival-spelet."
+  },
+  {
+   "namn": "undan",
+   "grupp": "Sving och fart",
+   "ar": "Undan! Ett tydligt sus.",
+   "vol": 0.96,
+   "langd": 0.22,
+   "topp": -13,
+   "filer": [
+    "undan_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-dodge",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "steg_gras",
+   "grupp": "Steg",
+   "ar": "Ett steg på gräs. Mjukt.",
+   "vol": 0.62,
+   "langd": 0.13,
+   "topp": -20.3,
+   "filer": [
+    "steg_gras_1.mp3",
+    "steg_gras_2.mp3",
+    "steg_gras_3.mp3"
+   ],
+   "ur": "Zite, ui/ui-step-grass",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "steg_sten",
+   "grupp": "Steg",
+   "ar": "Ett steg på sten.",
+   "vol": 0.697,
+   "langd": 0.07,
+   "topp": -18.1,
+   "filer": [
+    "steg_sten_1.mp3",
+    "steg_sten_2.mp3",
+    "steg_sten_3.mp3"
+   ],
+   "ur": "Zite, ui/ui-step-stone",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "steg_tra",
+   "grupp": "Steg",
+   "ar": "Ett steg på trä.",
+   "vol": 0.505,
+   "langd": 0.08,
+   "topp": -23.9,
+   "filer": [
+    "steg_tra_1.mp3",
+    "steg_tra_2.mp3",
+    "steg_tra_3.mp3"
+   ],
+   "ur": "Zite, ui/ui-step-wood",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "steg_sand",
+   "grupp": "Steg",
+   "ar": "Ett steg i sand.",
+   "vol": 0.62,
+   "langd": 0.21,
+   "topp": -20.1,
+   "filer": [
+    "steg_sand_1.mp3",
+    "steg_sand_2.mp3",
+    "steg_sand_3.mp3"
+   ],
+   "ur": "Zite, ui/ui-step-sand",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "steg_sno",
+   "grupp": "Steg",
+   "ar": "Ett steg i snö.",
+   "vol": 0.782,
+   "langd": 0.3,
+   "topp": -16.1,
+   "filer": [
+    "steg_sno_1.mp3",
+    "steg_sno_2.mp3",
+    "steg_sno_3.mp3"
+   ],
+   "ur": "Zite, ui/ui-step-snow",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "steg_lera",
+   "grupp": "Steg",
+   "ar": "Ett steg i lera.",
+   "vol": 0.592,
+   "langd": 0.3,
+   "topp": -22,
+   "filer": [
+    "steg_lera_1.mp3",
+    "steg_lera_2.mp3",
+    "steg_lera_3.mp3"
+   ],
+   "ur": "Zite, ui/ui-step-mud",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  },
+  {
+   "namn": "plask",
+   "grupp": "Steg",
+   "ar": "Ett steg i en vattenpöl.",
+   "vol": 0.347,
+   "langd": 0.54,
+   "topp": -14.5,
+   "filer": [
+    "plask_1.mp3",
+    "plask_2.mp3",
+    "plask_3.mp3"
+   ],
+   "ur": "Survival game, weather/splash_a",
+   "kalla": "Robins ljudateljé (Survival-spelet), av inspelningar från BigSoundBank (Joseph Sardin, CC0)."
+  },
+  {
+   "namn": "aska",
+   "grupp": "Väder och vatten",
+   "ar": "Åska långt bort som rullar. Långt: tio sekunder.",
+   "vol": 0.393,
+   "langd": 10.22,
+   "topp": -13.5,
+   "filer": [
+    "aska_1.mp3",
+    "aska_2.mp3"
+   ],
+   "ur": "Survival game, weather/thunder_a",
+   "kalla": "Robins ljudateljé (Survival-spelet), av inspelningar från BigSoundBank (Joseph Sardin, CC0)."
+  },
+  {
+   "namn": "vindby",
+   "grupp": "Väder och vatten",
+   "ar": "En vindby. Fem sekunder.",
+   "vol": 0.207,
+   "langd": 5.25,
+   "topp": -19,
+   "filer": [
+    "vindby_1.mp3",
+    "vindby_2.mp3"
+   ],
+   "ur": "Survival game, weather/gust_a",
+   "kalla": "Robins ljudateljé (Survival-spelet), av inspelningar från BigSoundBank (Joseph Sardin, CC0)."
+  },
+  {
+   "namn": "vag",
+   "grupp": "Väder och vatten",
+   "ar": "En våg mot stranden.",
+   "vol": 0.242,
+   "langd": 3.2,
+   "topp": -17.4,
+   "filer": [
+    "vag_1.mp3",
+    "vag_2.mp3"
+   ],
+   "ur": "Survival game, chapter1/wave_v",
+   "kalla": "Robins ljudateljé (Survival-spelet), i lager av Wood Chopping Sound Pack, rubberduck (100 CC0 metal and wood SFX), Kenney och Beach Ocean Waves (jasinski, klippt av qubodup, OpenGameArt). Allt CC0 eller fritt att använda."
+  },
+  {
+   "namn": "artag",
+   "grupp": "Väder och vatten",
+   "ar": "Ett årtag i vatten.",
+   "vol": 0.32,
+   "langd": 1.2,
+   "topp": -15.3,
+   "filer": [
+    "artag_1.mp3",
+    "artag_2.mp3",
+    "artag_3.mp3"
+   ],
+   "ur": "Survival game, ships/oar_a",
+   "kalla": "Robins ljudateljé (Survival-spelet), av inspelningar som alla är CC0 (BigSoundBank, Joseph Sardin)."
+  },
+  {
+   "namn": "varg",
+   "grupp": "Djur",
+   "ar": "En varg som gnäller till.",
+   "vol": 0.402,
+   "langd": 0.25,
+   "topp": -13.3,
+   "filer": [
+    "varg_1.mp3",
+    "varg_2.mp3",
+    "varg_3.mp3"
+   ],
+   "ur": "Survival game, flesh/pain_wolf_w",
+   "kalla": "Robins ljudateljé (Survival-spelet), i lager av inspelningar som alla är CC0: BigSoundBank (Joseph Sardin), qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck."
+  },
+  {
+   "namn": "vildsvin",
+   "grupp": "Djur",
+   "ar": "Ett vildsvin som skriker till.",
+   "vol": 0.723,
+   "langd": 0.19,
+   "topp": -8.2,
+   "filer": [
+    "vildsvin_1.mp3",
+    "vildsvin_2.mp3",
+    "vildsvin_3.mp3"
+   ],
+   "ur": "Survival game, flesh/pain_boar_w",
+   "kalla": "Robins ljudateljé (Survival-spelet), i lager av inspelningar som alla är CC0: BigSoundBank (Joseph Sardin), qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck."
+  },
+  {
+   "namn": "hjort",
+   "grupp": "Djur",
+   "ar": "En hjort som skriker till.",
+   "vol": 0.323,
+   "langd": 0.31,
+   "topp": -15.1,
+   "filer": [
+    "hjort_1.mp3",
+    "hjort_2.mp3",
+    "hjort_3.mp3"
+   ],
+   "ur": "Survival game, flesh/pain_deer_w",
+   "kalla": "Robins ljudateljé (Survival-spelet), i lager av inspelningar som alla är CC0: BigSoundBank (Joseph Sardin), qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck."
+  },
+  {
+   "namn": "orm",
+   "grupp": "Djur",
+   "ar": "En orm som väser till.",
+   "vol": 0.383,
+   "langd": 0.37,
+   "topp": -13.5,
+   "filer": [
+    "orm_1.mp3",
+    "orm_2.mp3",
+    "orm_3.mp3"
+   ],
+   "ur": "Survival game, flesh/pain_snake_w",
+   "kalla": "Robins ljudateljé (Survival-spelet), i lager av inspelningar som alla är CC0: BigSoundBank (Joseph Sardin), qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck."
+  },
+  {
+   "namn": "varg_yl",
+   "grupp": "Djur",
+   "ar": "En varg. Ett kort yl och ett skall.",
+   "vol": 0.455,
+   "langd": 0.6,
+   "topp": -25.4,
+   "filer": [
+    "varg_yl_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-effect-pet-wolf",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "uggla",
+   "grupp": "Djur",
+   "ar": "En uggla. Vingar och ett mjukt hoande.",
+   "vol": 0.455,
+   "langd": 0.5,
+   "topp": -26.1,
+   "filer": [
+    "uggla_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-effect-pet-owl",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "bjorn",
+   "grupp": "Djur",
+   "ar": "En björn. Två tunga steg och ett vrål.",
+   "vol": 0.755,
+   "langd": 0.58,
+   "topp": -17.5,
+   "filer": [
+    "bjorn_1.mp3"
+   ],
+   "ur": "Zite, fight/fight-effect-pet-bear",
+   "kalla": "Robins ljudateljé (Zite), i lager av Survival-spelets ljud och inspelningar som är CC0 eller fria att använda (BigSoundBank, qubodup, Independent.nu, EZduzziteh, HaelDB, rubberduck, Kenney, remaxim)."
+  },
+  {
+   "namn": "tra_latt",
+   "grupp": "Trä, tyg och läder",
+   "ar": "Ett lätt knack i trä.",
+   "vol": 0.733,
+   "langd": 0.27,
+   "topp": -7.1,
+   "filer": [
+    "tra_latt_1.mp3",
+    "tra_latt_2.mp3",
+    "tra_latt_3.mp3"
+   ],
+   "ur": "Survival game, free/raise_e",
+   "kalla": "Kenney, Impact Sounds (CC0, kenney.nl/assets/impact-sounds)."
+  },
+  {
+   "namn": "knarr",
+   "grupp": "Trä, tyg och läder",
+   "ar": "Trä som knarrar.",
+   "vol": 0.372,
+   "langd": 1.15,
+   "topp": -14,
+   "filer": [
+    "knarr_1.mp3",
+    "knarr_2.mp3",
+    "knarr_3.mp3"
+   ],
+   "ur": "Survival game, ships/creak_b",
+   "kalla": "Robins ljudateljé (Survival-spelet), av inspelningar som alla är CC0 (BigSoundBank, Joseph Sardin)."
+  },
+  {
+   "namn": "tyg_slar",
+   "grupp": "Trä, tyg och läder",
+   "ar": "Tyg som slår i vinden.",
+   "vol": 0.302,
+   "langd": 0.39,
+   "topp": -15.7,
+   "filer": [
+    "tyg_slar_1.mp3",
+    "tyg_slar_2.mp3",
+    "tyg_slar_3.mp3"
+   ],
+   "ur": "Survival game, ships/sail_flap_b",
+   "kalla": "Robins ljudateljé (Survival-spelet), av inspelningar som alla är CC0 (BigSoundBank, Joseph Sardin)."
+  },
+  {
+   "namn": "rem",
+   "grupp": "Trä, tyg och läder",
+   "ar": "En läderrem dras åt.",
+   "vol": 0.847,
+   "langd": 0.15,
+   "topp": -15.8,
+   "filer": [
+    "rem_1.mp3"
+   ],
+   "ur": "Zite, ui/ui-wear",
+   "kalla": "Robins ljudateljé (Zite), byggt av inspelningar som alla är CC0 (Kenney, rubberduck, BigSoundBank); klockor, horn och stråkar gjorda i Sonic Pi."
+  }
+ ]
+}

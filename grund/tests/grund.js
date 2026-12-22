@@ -67,4 +67,41 @@ console.log('-- what is kept');
 console.log('-- the sounds');
 { const bad = Object.keys(Sound.defs).filter(k => !Array.isArray(Sound.defs[k]) || !Sound.defs[k].length || Sound.defs[k].some(p => !(p.t > 0) || p.t > 2 || (p.vol != null && (p.vol <= 0 || p.vol > 1))));
   say('the sounds that come with the base', Object.keys(Sound.defs).join(', '), bad.length === 0, 'a part with no length, over two seconds, or louder than 1: ' + bad.join(', '));
-  say('a sound asked for in Node', Sound.play('pling') + ', counted ' + Sound.asked.pling, Sound.play('pling') === false && Sound.asked.pling >= 1, 'no sound engine in Node: nothing plays, the asking is counted'); }
+  say('a sound asked for in Node', Sound.play('pling') + ', counted ' + Sound.asked.pling, Sound.play('pling') === false && Sound.asked.pling >= 1, 'no sound engine in Node: nothing plays, the asking is counted');
+  const odd = Object.keys(Sound.hums).filter(k => !Sound.hums[k].parts.length || Sound.hums[k].parts.some(p => p.t != null || !(p.f > 0) || (p.vol != null && (p.vol <= 0 || p.vol > 1))) || !(Sound.hums[k].o.vol > 0 && Sound.hums[k].o.vol <= 0.4));
+  say('the sounds that keep going', Object.keys(Sound.hums).join(', '), odd.length === 0 && !!Sound.hums.motor, 'a hum has parts with a tone and no length, and is soft (0.4 at most): ' + odd.join(', '));
+  say('a hum kept in Node', Sound.keep('motor', { pitch: 1.2 }) + ', asked for pitch ' + (Sound.kept.motor && Sound.kept.motor.pitch), Sound.keep('motor', { pitch: 1.2 }) === false && Sound.kept.motor.pitch === 1.2, 'nothing sounds in Node: what was asked is kept for a test to read');
+  Sound.hush('motor'); say('and hushed', String(Sound.kept.motor), Sound.kept.motor === undefined, 'a hushed hum is no longer asked for'); }
+
+console.log('-- the sounds with a sound engine (a stand-in for the browser\'s)');
+{ const made = { osc: [], buf: [], gain: [], cut: [], stopped: 0 }; let tick = null, hide = null, ac = null;
+  const param = () => ({ value: 0, setValueAtTime(v) { this.value = v; }, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {}, setTargetAtTime(v) { this.value = v; } });
+  const node = (kind, extra) => { const n = Object.assign({ connect() {}, disconnect() {}, start() {}, stop() { made.stopped++; } }, extra); if (made[kind]) made[kind].push(n); return n; };
+  class Engine {
+    constructor() { ac = this; this.currentTime = 10; this.sampleRate = 8000; this.state = 'running'; this.destination = {}; }
+    createGain() { return node('gain', { gain: param() }); }
+    createOscillator() { return node('osc', { type: 'sine', frequency: param() }); }
+    createBiquadFilter() { return node('cut', { type: 'lowpass', frequency: param(), Q: param() }); }
+    createBufferSource() { return node('buf', { buffer: null, loop: false, playbackRate: param() }); }
+    createBuffer(ch, n) { return { getChannelData: () => new Float32Array(n) }; }
+    decodeAudioData(bytes, ok) { ok({ bytes: bytes.byteLength }); }
+    resume() {}
+  }
+  const win = { AudioContext: Engine, location: { search: '' }, document: { hidden: false, addEventListener(type, fn) { hide = fn; } }, atob: s => Buffer.from(s, 'base64').toString('binary'), setInterval(fn) { tick = fn; return 1; } };
+  const b64 = s => Buffer.from(s).toString('base64');
+  Sound.init(win); Sound.pack({ mynt: { vol: 0.5, takes: [b64('one'), b64('two!')] } }); Sound.unlock();
+  say('the engine starts at a press', 'ready ' + Sound.ready() + ', ready sounds decoded: ' + Sound.packed().join(', '), Sound.ready() && Sound.packed().join() === 'mynt', 'unlock makes the engine and decodes what was packed before it');
+  let o0 = made.osc.length; const coded = Sound.play('pling');
+  say('a coded sound', coded + ', ' + (made.osc.length - o0) + ' tones started', coded === true && made.osc.length - o0 === Sound.defs.pling.length, 'one tone for each part');
+  let b0 = made.buf.length; const first = Sound.play('mynt'); ac.currentTime += 1; const second = Sound.play('mynt'), t1 = made.buf[made.buf.length - 2].buffer, t2 = made.buf[made.buf.length - 1].buffer;
+  say('a ready sound', first + ' and ' + second + ', two takes of ' + t1.bytes + ' and ' + t2.bytes + ' bytes, as loud as ' + made.gain[made.gain.length - 1].gain.value, first && second && made.buf.length - b0 === 2 && t1 !== t2 && made.gain[made.gain.length - 1].gain.value === 0.5, 'a ready sound plays its file at its own level, and another take the next time');
+  Sound.pack({ tap: { vol: 1, takes: [b64('knock')] } }); o0 = made.osc.length; b0 = made.buf.length; ac.currentTime += 1; Sound.play('tap');
+  say('a ready sound with a coded sound\'s name', (made.buf.length - b0) + ' file, ' + (made.osc.length - o0) + ' tones', made.buf.length - b0 === 1 && made.osc.length === o0, 'the ready one takes the coded one\'s place (packed after the engine started, too)');
+  o0 = made.osc.length; const g0 = made.gain.length; const on = Sound.keep('motor', { pitch: 1.2, vol: 0.5, open: 0.5 }), H = Sound.hums.motor, vg = made.gain[g0], cut = made.cut[made.cut.length - 1];
+  const tones = made.osc.slice(o0).map(o => o.frequency.value), wantCut = H.o.cut[0] + (H.o.cut[1] - H.o.cut[0]) * 0.5;
+  say('a hum kept', on + ', tones ' + tones.join(' and ') + ' Hz, the low-pass at ' + cut.frequency.value + ', as loud as ' + vg.gain.value.toFixed(3), on === true && tones.join() === H.parts.map(p => p.f * 1.2).join() && cut.frequency.value === wantCut && Math.abs(vg.gain.value - H.o.vol * 0.5) < 1e-9, 'pitch moves every part, open moves the low-pass, vol the level');
+  Sound.keep('motor', { pitch: 0.5 }); say('kept again', (made.osc.length - o0) + ' tones in all, now ' + made.osc.slice(o0).map(o => o.frequency.value).join(' and ') + ' Hz', made.osc.length - o0 === H.parts.length && made.osc[o0].frequency.value === H.parts[0].f * 0.5, 'the same sources are steered, no new ones are started');
+  ac.currentTime += 0.5; tick(); const faded = vg.gain.value; const s0 = made.stopped; ac.currentTime += 5; tick();
+  say('nobody keeps it', 'half a second later as loud as ' + faded + ', five seconds later ' + (made.stopped - s0) + ' sources stopped', faded === 0 && made.stopped - s0 === H.parts.length, 'a hum that is not kept fades by itself and is then stopped: nothing is left droning');
+  const g1 = made.gain.length; Sound.keep('motor', { vol: 1 }); const vg2 = made.gain[g1]; win.document.hidden = true; hide();
+  say('the page is hidden', 'as loud as ' + vg2.gain.value + ', asked for: ' + Object.keys(Sound.kept).join(', '), vg2.gain.value === 0 && Object.keys(Sound.kept).length === 0, 'a hidden page hums nothing'); }

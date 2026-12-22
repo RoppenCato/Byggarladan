@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figurerna</title>
+<!-- A page to look at the figures in grund/src/figure.js: every figure in every pose and kind, moving, first at the size it has in a
+     game (one unit is one pixel here, as on a phone held upright) and then larger. It is for the one who draws them, a person or
+     an AI: it lies beside src/ and is not copied into a build. Open it straight from the file.
+       ?t=0.3     stops every figure at that place in its cycle (0 to 1), so that a still picture can be compared with another
+       ?bg=grey   a mid-grey page instead of the green one; ?bg=63bfe6 or any colour's name gives that colour
+     The thin line under a figure seen from the side is the ground it is asked to stand on (its y). -->
+<style>
+  html, body { margin: 0; background: #69a85a; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="sheet" width="800" height="600"></canvas>
+<script src="src/draw.js"></script>
+<script src="src/ease.js"></script>
+<script src="src/figure.js"></script>
+<script>
+(function () {
+  var canvas = document.getElementById('sheet'), ctx = canvas.getContext('2d'), ask = new URLSearchParams(location.search), TAU = Math.PI * 2;
+  var still = ask.has('t') ? Ease.clamp(parseFloat(ask.get('t')) || 0, 0, 1) : null, bg = ask.get('bg') || '', placed = [], wide = 0, high = 0;
+  bg = !bg ? '#69a85a' : bg === 'grey' || bg === 'gray' ? '#8b8f96' : /^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(bg) ? '#' + bg : bg;
+  document.body.style.background = bg;
+
+  /* a cell is { note, every, opt, box }: the words under it, seconds for one round of its cycle, the options at a place p in the cycle, and the room it needs in units */
+  function cell(note, every, opt, box) { return { note: note, every: every, opt: opt, box: box }; }
+  function drive(kind) { return function (p) { return { kind: kind, steer: Math.sin(p * TAU), brake: p > 0.5, lean: Math.sin(p * TAU) }; }; }
+  function roll(kind) { return function (p) { return { kind: kind, spin: p * TAU }; }; }
+  function walker(face) { return function (p) { return { pose: 'walk', phase: p, face: face }; }; }
+  function runs(pose, face) { return function (p) { return { pose: pose, phase: p, face: face }; }; }
+  function beast(kind, pose, face) { return function (p) { return { kind: kind, pose: pose, phase: p, face: face }; }; }
+  var PACE = { stand: 2.6, walk: 0.9, run: 0.5, jump: 1.2, fall: 0.6, hurt: 0.5, cheer: 0.7 }, ROOM = { dog: [54, 38], cat: [44, 30], horse: [80, 68] }, beasts = [];
+  Figure.kinds.animal.forEach(function (kind) {
+    Figure.poses.animal.forEach(function (pose) { beasts.push(cell(kind + ', ' + pose, PACE[pose], beast(kind, pose, 1), ROOM[kind])); });
+    beasts.push(cell('face: -1', PACE.walk, beast(kind, 'walk', -1), ROOM[kind]), { br: true });
+  });
+  var SHEET = [
+    { name: 'Bil uppifrån', draw: Figure.car, box: [62, 60], big: 3, cells: [
+      cell("kind: 'car'", 2.4, drive('car')), cell("kind: 'van'", 2.4, drive('van')), cell("kind: 'pickup'", 2.4, drive('pickup')),
+      cell('heading', 8, function (p) { return { heading: p * TAU, steer: 0.7 }; }),
+      cell("color: '#2f7de1'", 8, function (p) { return { heading: -Math.PI / 2 + Math.sin(p * TAU) * 0.5, color: '#2f7de1' }; }),
+      cell("color: '#f4f4f0'", 8, function (p) { return { kind: 'pickup', heading: Math.PI / 2, color: '#f4f4f0', brake: p > 0.5 }; }) ] },
+    { name: 'Bil från sidan', draw: Figure.carSide, box: [62, 30], ground: true, big: 3, cells: [
+      cell("kind: 'car'", 0.8, roll('car')), cell("kind: 'van'", 0.8, roll('van')), cell("kind: 'pickup'", 0.8, roll('pickup')),
+      cell('face: -1, brake', 0.8, function (p) { return { face: -1, brake: true, spin: p * TAU }; }),
+      cell("tilt, color: '#2f7de1'", 3, function (p) { return { tilt: Math.sin(p * TAU) * 0.25, color: '#2f7de1', spin: p * TAU * 4 }; }) ] },
+    { name: 'Figur uppifrån', draw: Figure.person, box: [34, 46], big: 3, cells: [
+      cell('stand', 1, function () { return {}; }), cell('walk', 0.6, walker(Math.PI / 2)), cell('face: 0', 0.6, walker(0)), cell('face: -PI / 2', 0.6, walker(-Math.PI / 2)), cell('face: PI', 0.6, walker(Math.PI)),
+      cell('face: all round', 5, function (p) { return { pose: 'walk', phase: p * 8, face: p * TAU }; }) ] },
+    { name: 'Figur från sidan', draw: Figure.runner, box: [44, 54], ground: true, big: 3, cells: Figure.poses.runner.map(function (pose) { return cell(pose, PACE[pose], runs(pose, 1)); }).concat([
+      cell('run, face: -1', PACE.run, runs('run', -1)), cell('squash', 1, function (p) { return { squash: Math.sin(p * Math.PI) }; }) ]) },
+    { name: 'Djur', draw: Figure.animal, box: [54, 38], ground: true, big: 2.5, cells: beasts }
+  ];
+
+  function layout() {                           /* where everything goes on a page this wide: each figure's cells at the game's size, then the same cells larger */
+    var edge = 18, y = 10, s, k, i, c, w, h, x, row, scale, dpr = window.devicePixelRatio || 1;
+    wide = Math.max(640, window.innerWidth); placed = [];
+    for (s = 0; s < SHEET.length; s++) {
+      placed.push({ title: SHEET[s].name, x: edge, y: y + 16 }); y += 34;
+      for (k = 0; k < 2; k++) {
+        scale = k ? SHEET[s].big : 1; x = edge; row = 0;
+        for (i = 0; i < SHEET[s].cells.length; i++) {
+          c = SHEET[s].cells[i]; if (c.br) { y += row; x = edge; row = 0; continue; }
+          w = Math.max((c.box || SHEET[s].box)[0] * scale, 92) + 10; h = (c.box || SHEET[s].box)[1] * scale + 22;
+          if (x + w > wide - edge && x > edge) { y += row; x = edge; row = 0; }
+          placed.push({ of: SHEET[s], cell: c, scale: scale, x: x + w / 2, y: y, w: w, h: h - 22 }); x += w; row = Math.max(row, h);
+        }
+        y += row + 6;
+      }
+      y += 8;
+    }
+    high = y;
+    canvas.width = Math.round(wide * dpr); canvas.height = Math.round(high * dpr); canvas.style.width = wide + 'px'; canvas.style.height = high + 'px';
+  }
+  function frame(now) {
+    var dpr = window.devicePixelRatio || 1, time = (now || 0) / 1000, i, it, p, gy;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = bg; ctx.fillRect(0, 0, wide, high);
+    for (i = 0; i < placed.length; i++) {
+      it = placed[i];
+      if (it.title) { Draw.text(ctx, it.title, it.x, it.y, { size: 20, align: 'left', weight: 800, color: '#102414' }); continue; }
+      p = still != null ? still : (time / it.cell.every) % 1; gy = it.of.ground ? it.y + it.h - 3 * it.scale : it.y + it.h / 2;
+      if (it.of.ground) Draw.line(ctx, it.x - it.w / 2 + 6, gy + 0.5, it.x + it.w / 2 - 6, gy + 0.5, 'rgba(0,0,0,0.25)', 1, 'butt');
+      ctx.save(); ctx.translate(it.x, gy); ctx.scale(it.scale, it.scale); it.of.draw(ctx, 0, 0, it.cell.opt(p)); ctx.restore();
+      Draw.text(ctx, it.cell.note, it.x, it.y + it.h + 11, { size: 11, weight: 600, color: 'rgba(8,24,10,0.72)', max: it.w - 4 });
+    }
+    if (still == null) requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize', function () { layout(); if (still != null) frame(0); });
+  layout(); frame(0);
+})();
+</script>
+</body>
+</html>

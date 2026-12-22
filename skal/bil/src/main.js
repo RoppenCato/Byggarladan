@@ -1,9 +1,10 @@
 /* Main: the only file that touches the page. It joins the parts: the frame (Loop), the finger and keys (Input, Pad), the rules
    (Game), the look (View), the sounds, the music and what is kept (Save). The screens: start, play, paused, over.
-   App is there for the AI's checks: App.screen(), App.state(), App.field(), App.camera(), App.best(), App.seed(), App.begin(). */
+   App is there for the AI's checks: App.screen(), App.state(), App.field(), App.camera(), App.engine() (what the engine's sound was last asked: pitch, open, vol),
+   App.best(), App.seed(), App.begin(). */
 var App = (function () {
   var cv = document.getElementById('game'), store = Save.storage(window), T = RULES.text, K = RULES.color;
-  var state = null, screen = 'start', seed = RULES.track.seed, bests = {}, newBest = false, overT = 0, tyreT = 0, field = { x: 0, y: 0, w: 360, h: 640 };
+  var state = null, screen = 'start', seed = RULES.track.seed, bests = {}, newBest = false, overT = 0, tyreT = 0, pull = 0, lifted = 0, engT = 0, field = { x: 0, y: 0, w: 360, h: 640 };
   try { var m = /[?&]seed=(\d+)/.exec(window.location.search); if (m) seed = +m[1]; } catch (e) {}
 
   Log.install(window, store.memory ? null : store, RULES.log);
@@ -21,7 +22,7 @@ var App = (function () {
   Pad.setup({ stick: 'sideways', reach: RULES.pad.reach, buttons: [{ action: 'a', label: T.gas }, { action: 'b', label: T.brake }] });
   state = Game.make(seed);                                                                          /* the track and the car wait behind the start screen */
 
-  function begin() { state = Game.make(seed); screen = 'play'; newBest = false; overT = 0; Fx.clear(); View.reset(); Sound.play('tap'); }
+  function begin() { state = Game.make(seed); screen = 'play'; newBest = false; overT = 0; pull = 0; lifted = 0; Fx.clear(); View.reset(); Sound.play('tap'); }
   function another() { seed++; begin(); }                                                           /* the next track */
   function finish() {
     var p = View.at(field, state.car.x, state.car.y);
@@ -46,6 +47,14 @@ var App = (function () {
     if (!c.onRoad && Math.abs(c.speed) > F.dust) { Sound.play('grass', { vol: 0.7 }); tyreT = 0.2; }
     else if (c.onRoad && (Math.abs(c.slip) > F.skid || (c.brake && c.speed > F.brakeMark))) { Sound.play('skid', { pitch: 0.9 + Math.random() * 0.2 }); tyreT = 0.16; }
   }
+  function engine(dt, gas) {                            /* the engine, heard while the game is on: its note follows the revs, it opens up with the gas and falls back when the foot lifts.
+                                                           The recipe is MrDriver's (Robin has heard that one); a paused or finished game stops asking, and the hum fades by itself */
+    var E = RULES.engine, R = E[E.kind]; if (!E.vol || !R) return;
+    var v = Math.abs(state.car.speed), rev = Game.revs(state.car.speed); engT += dt; pull += ((gas ? 1 : 0) - pull) * Math.min(1, dt * 8);
+    lifted = !gas && v > 12 ? lifted + dt : 0; var coast = Math.min(1, lifted / 0.6);
+    var waver = 1 + 0.012 * Math.sin(engT * 5.3) + 0.009 * Math.sin(engT * 2.1 + 1.3) + 0.006 * Math.sin(engT * 11.7);            /* it never holds one note */
+    Sound.keep(E.kind, { pitch: (R[0] + (R[1] - R[0]) * rev) * waver * (1 - 0.06 * coast), open: rev * (0.5 + pull * 0.5) * (1 - 0.35 * coast), vol: E.vol * Game.heard(state.car.speed) * (0.45 + 0.35 * rev + 0.3 * pull) * (1 - 0.3 * coast) });
+  }
   function update(dt, view) {
     field.w = view.w; field.h = view.h; Pad.update(view);
     var taps = Input.taps(), B = View.buttons(view), go = Input.pressed('a') || Input.pressed('up'), i;
@@ -55,7 +64,7 @@ var App = (function () {
       for (i = 0; i < taps.length; i++) if (Draw.hit(B.pause, taps[i].x, taps[i].y, 8)) pause = true;
       if (Input.axis().moving && turn) turn = turn > 0 ? 1 : -1;                  /* keys steer all or nothing (Pad shortens a sideways key while the gas key is held too) */
       if (pause) screen = 'paused';
-      else { tell(Game.step(state, dt, { steer: turn, gas: Pad.held('a') || Input.held('up'), brake: Pad.held('b') || Input.held('down') })); tyres(dt); }
+      else { var gas = Pad.held('a') || Input.held('up'); tell(Game.step(state, dt, { steer: turn, gas: gas, brake: Pad.held('b') || Input.held('down') })); tyres(dt); engine(dt, gas); }
     }
     else if (screen === 'paused') { if (taps.length || go || Input.pressed('pause')) screen = 'play'; }
     else if (screen === 'over') {
@@ -78,7 +87,7 @@ var App = (function () {
   Input.bind(cv, Loop.toView, function () { Sound.unlock(); Music.unlock(); });
   Loop.start(cv, update, draw, RULES.view);
   return {
-    screen: function () { return screen; }, state: function () { return state; }, field: function () { return field; }, camera: View.camera,
+    screen: function () { return screen; }, state: function () { return state; }, field: function () { return field; }, camera: View.camera, engine: function () { return Sound.kept[RULES.engine.kind] || null; },
     best: function () { return bests[seed] || 0; }, seed: function () { return seed; }, begin: begin, another: another, lasting: function () { return Save.lasting(); }
   };
 })();

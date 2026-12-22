@@ -43,8 +43,13 @@ walks (use `uppifran`), a view from the side (`sidan`), thinking in turns (`rutn
 - **Longer or shorter race:** `RULES.race.laps` (and the line `RULES.text.how`).
 - **What is seen ahead:** `RULES.camera.zoom` and `ahead`; the test prints how many seconds of road are seen at top speed.
 - **His song:** put the MP3 in `musik\`, set `RULES.music.src` to `'musik/<file>.mp3'`.
-- **A new sound:** `Sound.def('name', [...])` in `main.js`, parts as plain data (see `grund/sound.js`). There is no engine
-  sound: the base has no sound that plays on and on, only short ones (the skid and the grass are short ones repeated).
+- **A new sound:** `Sound.def('name', [...])` in `main.js`, parts as plain data (see `grund/sound.js`). A recorded one from
+  the box's sound box: `node verktyg/ljud.mjs <bygge> <name>` (`docs/plattform.md` in the box, "Sound").
+- **The engine** is the base's hum `motor`, steered every frame by `engine()` in `main.js` from the car's speed and the gas
+  (`Game.revs`: the note climbs through each gear and drops at the change). The numbers are `RULES.engine`: `kind: 'elmotor'`
+  makes it an electric car (a whine with no gears, silent when the car stands still: `creep`), `vol: 0` takes it away, `gears` is
+  how many changes. The recipe is the one in
+  Robin's MrDriver, which he has heard; nobody has heard it in this game yet. The skid and the grass are short sounds repeated.
 
 ## What to keep true
 

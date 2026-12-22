@@ -147,8 +147,27 @@ rätt storlek, på en mobilskärm och i ett datorfönster, aldrig från ett lite
 används inte här (Robin, 2026-12-06). Vill Pontus ha mer än ritade former kan ge, säg det rakt och säg vad som
 skulle krävas. Ta aldrig bilder från andra spel eller sidor. Fria bilder används bara med licensen kollad och nedskriven.
 
-**Ljuden gör du i kod** (byggets `grund\sound.js`): klick, pling, smällar, vinstljud. Sonic Pi och andra ljudprogram används
-inte här (Robin, 2026-12-06). Du kan inte höra. Mät det som går att mäta, och säg att örat är hans.
+**Färdiga figurer att börja från** finns i byggets `grund\figure.js`: en bil, en skåpbil och en pickup, sedda uppifrån
+och från sidan; en gubbe sedd uppifrån; en gubbe från sidan som står, springer, hoppar och jublar; och en hund, en katt
+och en häst som går, springer och hoppar. Byt färg och storlek så att de blir hans, och rita egna på samma sätt när de
+inte räcker. Rörelser som känns rätt (mjuk start, studs, gung) finns i `grund\ease.js`. Alla figurerna syns på
+provsidan, på `/grund/figurer.html`: titta där innan du ritar en bil eller en gubbe från början.
+
+**Ljuden gör du i kod, eller tar ur ljudlådan** (byggets `grund\sound.js`). Varje skal har sina ljud gjorda i kod:
+klick, pling, smällar, vinstljud. De räcker till ett utkast. Sonic Pi och andra ljudprogram används inte här (Robin,
+2026-12-06). Du kan inte höra. Mät det som går att mäta, och säg att örat är hans.
+
+- **Ljudlådan** (`ljudlada\`) är 84 färdiga, inspelade ljud ur Robins egna spel: knappar, mynt, träffar, steg, väder,
+  djur. Ta ur den när Pontus vill ha ett riktigt ljud, eller säger att ett ljud låter fel. `node verktyg/ljud.mjs`
+  visar vilka som finns och lägger in dem i ett bygge. Ljuden låter trä, metall och medeltid. Där finns inga bilar,
+  motorer eller maskiner: ber han om ett sådant, säg det rakt och gör det i kod.
+- **Han väljer med örat.** Ta fram tre som kan passa och ge honom lyssnarsidan med bara de tre: han trycker,
+  lyssnar och säger en siffra. Välj aldrig åt honom på beskrivningen när han har bett om ett visst ljud, och lägg
+  inte in något i spelet förrän han har valt.
+- **Ett ljud som låter hela tiden** (en motor, en vind) görs i kod och styrs medan spelet går. En bensinmotor och en
+  elmotor finns färdiga, och det lilla bilspelet har motorljud från början.
+
+Hur allt det görs står i `docs\plattform.md`, under "Sound".
 
 **Musiken gör Pontus själv, i Suno.** Du hjälper till om han vill, aldrig annars (Robin, 2026-12-06: "OM han skulle
 vilja anväönda claude till suno"). Vad som går att göra med hans musik, och vad som gäller hos Suno, står i
@@ -227,10 +246,11 @@ docs\suno.md            vad som går att göra med hans musik, och vad som gäll
 docs\bilar.md           vad som går att bygga kring hans jobb med bilar, och vad som gäller
 .claude\skills\suno-lat\ så hjälper du honom med en låt: text, stil och namn
 latar\                  låtboken: förslagen, en fil för varje låt, och stilarna han tycker om
-grund\                  det alla byggen delar: skärmen, fingret och tangenterna, ritandet, ljudet, musiken, sparandet
+grund\                  det alla byggen delar: skärmen, fingret och tangenterna, ritandet, figurerna, ljudet, musiken, sparandet
+ljudlada\               färdiga ljud ur Robins spel, och sidan där Pontus lyssnar och väljer
 skal\                   de förberedda skalen
 mallar\                 papperen som varje nytt bygge får med sig
-verktyg\                nytt bygge, kontrollerna, provsidan
+verktyg\                nytt bygge, kontrollerna, provsidan, ljuden ur ljudlådan
 byggen\<namn>\          Pontus byggen. Vart och ett har allt det behöver:
     beslut.md           hans beslut, med namn och datum; de öppna frågorna
     docs\delar.md       delarna och vad som är byggt och provat
@@ -239,5 +259,6 @@ byggen\<namn>\          Pontus byggen. Vart och ett har allt det behöver:
     docs\laget.md       hur bygget står nu (engelska, för dig)
     docs\skal.md        vad skalet är och vad som är lätt att ändra (engelska, för dig)
     musik\              ljudfilerna till de låtar bygget spelar
+    ljud\               de färdiga ljud bygget har fått ur ljudlådan, och varifrån de kommer
 arkiv\                  det som inte används längre
 ```

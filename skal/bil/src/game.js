@@ -11,7 +11,9 @@
    far it rolls (no speed, no turn) and no tighter than the tyres hold at that speed. Grass is slower and looser, never a trap.
    A lap counts when every checkpoint was crossed in order, the road's way; the line crossed any other way is nothing.
    Game.drive(s, dt, input) is the car alone (no laps, no clock), Game.place(s, far) puts it on the road, Game.better(time,
-   best) says whether a total beats the best kept: all three are there for the tests. */
+   best) says whether a total beats the best kept: all three are there for the tests. Game.revs(speed) is the engine's revs,
+   0 to 1, and Game.heard(speed) how much of the engine is heard, 0 to 1: both for its sound only (main.js), they change nothing
+   in the race. */
 var Game = (function () {
   function need(name, file) { return (typeof module !== 'undefined' && typeof require === 'function') ? require(file) : (typeof window !== 'undefined' ? window[name] : null); }
   var RULES = need('RULES', './rules.js'), Track = need('Track', './track.js');
@@ -93,6 +95,16 @@ var Game = (function () {
     return ev;
   }
   function better(time, best) { return time > 0 && (!best || time < best); }      /* is this total a new best? The lower time wins; no best yet, any finished race is one */
-  return { make: make, step: step, place: place, drive: drive, crossed: crossed, better: better, mix: mix, clamp: clamp };
+  function revs(speed) {                                                         /* the engine's revs, 0 to 1, for its sound only: they climb through each gear and drop at the change (an electric car has no gears) */
+    var E = RULES.engine, v = Math.abs(speed), frac = Math.min(1, v / RULES.car.road.top);
+    if (E.kind === 'elmotor') return frac;
+    if (v < 3) return 0.08;                                                      /* idling */
+    var g = Math.min(E.gears - 0.001, frac * E.gears), inGear = g - Math.floor(g);
+    return Math.floor(g) === 0 ? 0.12 + inGear * 0.88 : 0.38 + inGear * 0.62;
+  }
+  function heard(speed) {                                                        /* how much of the engine is heard at this speed, 0 to 1: a petrol engine idles, an electric car standing still is silent */
+    var E = RULES.engine; return E.kind === 'elmotor' ? Math.min(1, Math.abs(speed) / E.creep) : 1;
+  }
+  return { make: make, step: step, place: place, drive: drive, crossed: crossed, better: better, revs: revs, heard: heard, mix: mix, clamp: clamp };
 })();
 if (typeof module !== 'undefined') module.exports = Game;

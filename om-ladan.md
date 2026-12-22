@@ -47,6 +47,12 @@ säga vad han vill ha, och få det byggt och visat.
 - **Suno och hans jobb är saker att bygga kring.** (Robin, 2026-12-06: "Han tycker om att göra AI musik också med Suno
   (men jag vet inte hur han brukar jobba där)" och "Han jobbar med bilar (bilplåtslagare/mekaniker, utbildad på tesla bilar). Du kanske
   kan göra något med det han kan ha användning för.")
+- **Färdiga ljud, motorljud och delade figurer läggs till.** (Robin, 2026-12-22: "Check whats missing there and what could
+  be useful to add (like sounds, rigs, animations, game making things)", och på förslaget om en ljudlåda och ett
+  motorljud: "Yeah add what you think is good and push it to github". Medan det byggdes: "I think the additions you
+  are making now is great!" och "I need the project to become really good for my brother.") Vad som lades till valde
+  Claude, och det står under "Claudes val". "Inte Blender, inte Sonic Pi" gäller som förut: ljuden är färdiga filer ur
+  Robins egna spel, och inget ljudprogram körs här.
 
 ## Claudes val ("mitt val")
 
@@ -147,6 +153,37 @@ säga vad han vill ha, och få det byggt och visat.
   `CLAUDE.md` pekade på en mapp som inte fanns.
 - **Det som är för Claude är på engelska** (`docs\plattform.md`, `docs\laget.md`, `docs\skal.md`, koden). Allt Pontus ser
   är på svenska.
+- **Det som lades till 2026-12-22** (till Robins beslut samma dag):
+  - **En ljudlåda** (`ljudlada\`): 84 färdiga ljud i nio grupper, ur de två ljudateljéerna i Robins egna spel
+    (Survival-spelet och Zite), som de ligger i spelguidens `library\sounds`. Valda på beskrivningarna, inte med
+    örat: Claude kan inte höra. Nivån Robin satte med örat i sitt eget spel följer med varje ljud.
+  - **Bara ljud som är Robins egna eller fria utan krav:** gjorda i Sonic Pi, eller i lager av inspelningar som är
+    CC0 eller "fria att använda". Källorna står i `ljudlada\KALLOR.md`. Yxhugget och det fallande trädet (ingen
+    tydlig licensrad) och bågskottet är utelämnade.
+  - **Ljuden ligger i git,** som MP3 i mono: 1,3 MB för alla 175 filer. Repot är privat. Ett bygge får bara de ljud
+    det använder.
+  - **I bygget ligger ljuden inne i en skriptfil** (`ljud\ljud.js`), inte som lösa filer. Sidan går då fortfarande
+    att öppna direkt från filen, och en mobil spelar utan väntan. Robins Survival-spel gör likadant.
+  - **Skalen behåller sina kodade ljud.** De färdiga låter trä, metall och medeltid, och passar inte ett bilspel av
+    sig själva. Ett ljud byts för ett bygge i taget, och Pontus väljer med örat bland tre på lyssnarsidan.
+  - **Ett ljud som låter hela tiden** finns i grunden (`Sound.hum` och `Sound.keep`): toner och brus genom ett filter,
+    styrda varje bildruta. Det tystnar av sig självt när spelet slutar be om det, så paus och resultat behöver ingen
+    kod. Långa ljudfiler i slinga (regn, vind) finns inte.
+  - **Motorn i `bil`** följer receptet i Robins MrDriver, som han har hört och ställt in: såg och fyrkant en oktav
+    under, genom ett filter som öppnar sig med gasen, och ett varvtal som klättrar i varje växel och faller vid
+    växlingen. Tre växlar i det lilla spelet. En elmotor finns som val (`RULES.engine.kind`): Pontus är utbildad på
+    Tesla.
+  - **Ingen begränsare sist i ljudet.** MrDriver har en. Mätt här tog webbläsarens egen 8 dB av ett kort klick och
+    lade 4 dB på ett långt ljud, så nivåerna Robin har satt gällde inte längre. Den togs bort igen.
+  - **`--vol` i ljudverktyget är en andel av Robins nivå** (1 är hans), inte en egen skala.
+  - **Delade figurer i grunden** (`grund\src\figure.js`): bilen ur `bil`, gubben ur `uppifran` och löparen ur `sidan`,
+    lyfta dit som de är ritade, och nya: bilen från sidan, en skåpbil och en pickup, en hund, en katt och en häst.
+    Skalen ritar kvar sina egna hjältar: inget skal är ändrat för figurernas skull, de laddar bara filen. Ett bygge ur
+    vilket skal som helst kan nu få en bil eller en gubbe utan att den ritas från början.
+  - **Oval och linje i `Draw`, och `Ease`** för rörelser (`grund\src\ease.js`): mjuk start och mjukt stopp, studs,
+    gung, och att följa efter något lika fort på alla skärmar.
+  - **Inga riggar och inga klipp.** Robin skrev "rigs, animations". Riggar (Mixamo, Blender) är för 3D-figurer och
+    hör inte hit ("Inte Blender"). Här är det figurer ritade i kod, med poser och steg.
 
 ## Vad som kommer från Robins mall
 
@@ -157,6 +194,12 @@ så att den går i Node. `docs\common-mistakes.md` är mallens `lessons\common-m
 Från `starters\driving-3d` (mallen som den stod 2026-12-06, `a9330f6`): hela skalet `bil-3d`. Med det följer
 `platforms\phone-3d.md` och `lessons\mrdriver-3d-real-towns.md`, som `docs\platform-3d.md` och `docs\lessons-mrdriver.md`
 i skalet. Ändras mallen får skalet hämtas om för hand: det som är ändrat här står under "Claudes val".
+
+Från `library\sounds` (mallen som den stod 2026-12-22, `51deb0d`): de 84 ljuden i `ljudlada\`, kopierade och gjorda om
+till MP3. Originalen är orörda. Vilka som är valda, och ur vilket spel, står i `ljudlada\urval.json`.
+
+Från Robins MrDriver (`Game Developer\src\audio\sound.js`, `45ffe13`): receptet för motorljudet. MrDriver har inga
+ljudfiler. Allt där görs i kod.
 
 Utelämnat: Blender-kedjan, Sonic Pi, Mixamo, de tre chattarna, Phaser, Cloudflare, servern för flera spelare. Vite finns
 bara i `bil-3d`.
@@ -217,7 +260,43 @@ bara i `bil-3d`.
     om hjälpprogrammen ska frågas om. De rättningarna är inte provade igen.
   - **En egen flik i bakgrunden:** Claude kan öppna en flik, köra ett bygge där och ta en bild, medan fliken som
     ligger framme är orörd. Sett här på Robins dator.
+- **Provat på Robins bärbara dator, 2026-12-22** (Windows 11, Node 24, i Claude-appen), det som lades till den dagen:
+  - **Alla åtta skal** går igenom `node verktyg/kontroll.mjs --skal` med allt det nya i (`bil-3d` med sina 158 tester).
+  - **Figurerna:** sidan med alla figurer (`grund\figurer.html`) är sedd i ett brett fönster och i mobilstorlek. Alla
+    sex är ritade i ett riktigt bygge (ur `uppifran`) i mobilstorlek, utan fel i loggen. Kontrollen `figur.js` ritar
+    1188 figurer i alla sorter och poser utan webbläsare. Bilen, gubben och löparen är jämförda bildpunkt för
+    bildpunkt med skalens egna, i 20 fall: ingen skillnad (gjort av hjälparen som ritade dem).
+  - **Ljudlådans filer:** alla 175 avkodas i appens webbläsare. Ingen är tyst, och längden skiljer högst 0,03 sekunder
+    från originalet.
+  - **Lyssnarsidan:** sedd i mobilstorlek och i ett brett fönster, hela lådan och tre att välja bland. Sökningen
+    fungerar, och en knapp spelar.
+  - **Färdiga ljud i ett bygge:** ett bygge ur `bil` fick ljud med verktyget. Sidan avkodade dem vid första trycket,
+    utan fel i loggen. Kontrollerna går igenom med ljuden i.
+  - **Motorn i `bil`,** i sidan i mobilstorlek, med högtalaren bortkopplad och en mätare i dess ställe: tomgång under
+    nedräkningen (29 dB under fullt), starkare med gasen i botten (22 dB under), tyst 0,7 sekunder efter paus,
+    tillbaka när spelet fortsätter, och tyst när sidan göms. Tonen stiger med farten och faller vid växlingen.
+  - **`bil` kört till mål,** i ett brett fönster, av en robot som styr med tangenterna: tre varv, resultatskärmen
+    med "Nytt rekord!", motorn tyst där, inga fel i loggen.
+  - **Hur starkt det blir:** motorn i full fart, en kodad smäll och tre färdiga ljud på en gång når som högst 4 dB
+    under fullt. Inget klipper.
+  - **Provet med ljuden.** En Claude som bara hade lådans papper fick "Ljudet när man fångar en mutter låter plastigt.
+    Kan man få ett riktigt ljud där? Och i bilspelet, kan bilen låta som en elbil i stället? Det är ju det jag jobbar
+    med." Den bytte bilens motor med ett ord i `src\rules.js`, tog fram tre ljud på lyssnarsidan utan att lägga in
+    något, och sa att örat är hans. På svaret "Tvåan låter bäst! Fast den får gärna vara lite starkare." lade den in
+    ljudet under spelets eget namn med verktyget, och kontrollerna gick igenom. Hjälparen hade ingen webbläsare och
+    sparade inte. Det den fann är rättat: bytet till elmotor fällde byggets egen kontroll; elbilen ven när den stod
+    still (nu är den tyst där); namnen på ljuden syntes för Pontus när han väljer bland tre; inget papper sa att ett
+    färdigt ljud oftast är svagare än det kodade det ersätter (nu säger verktyget hur mycket), eller hur mycket "lite
+    starkare" är. De rättningarna är inte provade igen. Den fann också att inget säger när frågorna i
+    `docs\fragor.md` senast ska ställas. Det är inte ändrat.
 - **Inte provat:**
+  - Ingen har hört något av det som lades till 2026-12-22: motorn i `bil`, elmotorn, hur de färdiga ljuden låter
+    bredvid de kodade, eller om de 84 är rätt valda.
+  - De färdiga ljuden och motorn på en riktig mobil, och i Safari på en iPhone: att ljuden avkodas och att motorn
+    startar vid första trycket.
+  - Figurerna i rörelse. De är sedda som stillbilder, steg för steg. Svagast är djuren i språng (benen klumpar ihop
+    sig i ett par steg) och hundens och kattens bortre ben, som ser grå ut. Hästens hopp, djurens hopp och löparens
+    "aj" är nya, inte lyfta ur ett skal.
   - Varianterna hela vägen: att visa den första medan de andra görs, hur lång tid det tar med proven i webbläsaren,
     och att flytta de bortvalda till `arkiv\`. Bucklorna är inte sedda i ett brett fönster under spel.
   - Var en länk i chatten öppnas på Pontus dator: i rutan bredvid chatten eller i hans vanliga webbläsare.
@@ -253,10 +332,9 @@ bara i `bil-3d`.
 Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06). Inget av det är gjort.
 
 - **Önskat i grunden:** en ruta i `Pad.setup` där en fri styrspak aldrig får börja (nu avbryter `uppifran` själv
-  trycket på pausknappen); ett sätt att gömma styrspaken när den vilar; `Draw` har ingen oval och ingen linje; `Fx`
-  ritar bara i skärmens enheter, så ett skal med kamera ritar sina gnistor själv; `Sound` har inget ljud som låter
-  hela tiden med en ton som ändras, så `bil` har inget motorljud; två knappars tryckytor går in i varandra med
-  ungefär 7 enheter.
+  trycket på pausknappen); ett sätt att gömma styrspaken när den vilar; `Fx`
+  ritar bara i skärmens enheter, så ett skal med kamera ritar sina gnistor själv; två knappars tryckytor går in i
+  varandra med ungefär 7 enheter.
 - **Kan tas bort:** `sidan` och `bil` har var sin rad i `main.js` som går runt ett fel i `grund\src\pad.js`. Felet är
   rättat (en styrspak styrd med tangenter gick på 0,71 när upp eller ner hölls samtidigt). Raderna gör ingen skada.
 - **Sett och lämnat:** i `bil` ritas träden över bilen, och i ett fyrkantigt fönster täcker resultatrutan hörnen på
@@ -266,9 +344,12 @@ Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06).
   varje skal (`App`) skulle täppa till det.
 - **Sidan Skalen:** låt `verktyg\visa-skalen.mjs` ta med ett skal med egna hjälpprogram när det är byggt, så att
   `bil-3d` inte behöver läggas in för hand.
-- **En bil i grunden:** bara `bil` har en ritad bil. Ett bilspel ur ett annat skal får sin bil ritad från början
-  varje gång. En bil sedd uppifrån i `grund\src\draw.js` skulle göra de varianterna snabbare och mer lika.
 - **I `tryck` kan en sak falla bakom pausknappen** högst upp. Sett i provet med bilspelet.
+- **Ljud som saknas i ljudlådan:** bilar, motorer, däck, verktyg och verkstad. Robins spel har inga sådana som filer.
+  De får spelas in eller hämtas, med licensen kollad och nedskriven.
+- **Föreslaget 2026-12-22 och inte gjort:** en knapp för ljud av och på i de små skalen (`bil-3d` har en); vibration
+  i mobilen; ikoner så att ett spel kan ligga på hemskärmen; bildrutor ur ark, för den som vill ha mer än ritade
+  former; långa ljud i slinga; fler skal (kort, ord och frågor, bygga och sköta).
 
 ## På Robins dator och i hans konto
 
@@ -280,12 +361,18 @@ Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06).
   bygge av det, kör `npm run build`, kopiera byggets `dist\` till `<mapp>\bil-3d\`, och lägg ett kort till på första
   sidan ("Köra bil i 3D"). Glöms det steget försvinner 3D-kortet i nästa version. Sett på sidan 2026-12-06: åtta kort,
   och `bil-3d` ligger med.
-- Skalen är gjord före provläget i `verktyg`, så den ligger ett steg efter lådan. Inget annat i skalen har ändrats
-  sedan dess, och provläget märks inte på sidan: adressens tillägg fungerar inte i visaren.
+- Skalen är gjord före provläget i `verktyg` och före motorljudet i `bil`, så den ligger efter lådan. Provläget märks
+  inte på sidan (adressens tillägg fungerar inte i visaren). Motorn skulle höras där.
 - Molnchatten som byggde lådan skrev 2026-12-06 att den stängs, på Robins ord till den. Dess sista sparning är
   `25094f6`, och den finns här. Inget därifrån ligger osparat.
 - Drok-repot och dess studior har inget med lådan att göra. Inget ur lådan läggs där.
 - Robins spelguide (`C:\dev\2D game template`) kopieras ur, aldrig flyttas eller ändras härifrån.
+- **Ljudlådan fylls på från Robins dator:** `node ljudlada/fyll-pa.mjs` behöver ffmpeg och spelguidens `library\`.
+  Pontus dator behöver ingetdera.
+- **Lådan ändrades på Robins bärbara dator 2026-12-22.** Hämta det (`git pull`) på den stora datorn innan något ändras där.
+- **Spelguiden på GitHub ligger efter Robins stora dator** (sett från den bärbara 2026-12-22): där finns varken
+  `starters\driving-3d`, `a9330f6` eller misstag 83 till 101, som lådan har sitt ur. Från den bärbara skickades
+  `library\` upp (`51deb0d`), så den stora datorn får slå ihop de två när den hämtar.
 
 ## Öppet, för Robin
 
@@ -294,7 +381,11 @@ Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06).
 - Listan över skal: stryk och lägg till.
 - Namnet Byggarlådan.
 - Vems GitHub repot ska ligga på när Pontus bygger, och om hans sparade ändringar ska skickas dit. Se `README.md`.
-- **Ljuden och exempellåten:** ingen har hört dem. Det är du som får lyssna.
+- **Ljuden och exempellåten:** ingen har hört dem i lådan. Det är du som får lyssna. Det nya från 2026-12-22 hör du
+  så här: starta provsidan och öppna `/ljudlada/` (alla 84 ljuden), och gör ett bygge ur `bil` för motorn. Tre
+  saker att tycka om: låter motorn som en bil i det lilla spelet (receptet är MrDrivers, bilen och farten är andra);
+  är ljuden i ljudlådan rätt valda (de är valda på beskrivningarna); och ska något skal ha färdiga ljud från början
+  i stället för kodade.
 - **Siffror som ingen människa har känt på,** bara robotar som spelar: i `uppifran` hjältens fart mot de rödas (150
   mot 50 till 80) och hur långa de sena nivåerna är; i `sidan` hela hoppet; i `bil` greppet (`car.road.grip` 9: den
   som tycker om bilar vill kanske ha mer sladd), gräset och hur långt fram kameran ser. Allt står i varje skals

@@ -2,6 +2,9 @@
    Every function takes the canvas context first and works in units (Loop sets the scale).
    Draw.clear(ctx, view, color); Draw.rect(ctx, x, y, w, h, radius, fill, stroke, lineWidth); Draw.circle(ctx, x, y, r, fill, stroke, lw);
    Draw.star(ctx, x, y, r, fill, points, turn); Draw.heart(ctx, x, y, size, fill); Draw.poly(ctx, [[x, y], ...], fill, stroke, lw);
+   Draw.oval(ctx, x, y, rx, ry, fill, stroke, lw, turn) is a circle with two radii, rx across and ry down, turned `turn` radians round its middle.
+   Draw.line(ctx, x1, y1, x2, y2, color, lw, cap) is one straight stroke, 2 wide and with round ends unless lw and cap ('butt', 'square') say otherwise.
+   Whole figures (a car, a person, an animal) are in Figure (figure.js); sums for movement are in Ease (ease.js).
    Draw.text(ctx, 'words', x, y, { size, color, align, weight, outline, max }); Draw.button(ctx, box, 'words', { fill, color, size });
    Draw.para(ctx, 'many words', x, y, maxWidth, { size, color, gap }) breaks the words into lines and gives back the height used.
    Draw.hit(box, x, y, pad) says whether a point is inside a box { x, y, w, h }. The shape first, the details after. */
@@ -15,6 +18,11 @@ var Draw = (function () {
     ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r); ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r); ctx.closePath(); paint(ctx, fill, stroke, lw);
   }
   function circle(ctx, x, y, r, fill, stroke, lw) { ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, Math.PI * 2); paint(ctx, fill, stroke, lw); }
+  function oval(ctx, x, y, rx, ry, fill, stroke, lw, turn) { ctx.beginPath(); ctx.ellipse(x, y, Math.max(0, rx), Math.max(0, ry), turn || 0, 0, Math.PI * 2); paint(ctx, fill, stroke, lw); }
+  function line(ctx, x1, y1, x2, y2, color, lw, cap) {
+    var was = ctx.lineCap; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);   /* the cap is put back, so a line never changes how the next stroke ends */
+    ctx.strokeStyle = color || '#fff'; ctx.lineWidth = lw || 2; ctx.lineCap = cap || 'round'; ctx.stroke(); ctx.lineCap = was;
+  }
   function poly(ctx, pts, fill, stroke, lw) { ctx.beginPath(); for (var i = 0; i < pts.length; i++) { if (i) ctx.lineTo(pts[i][0], pts[i][1]); else ctx.moveTo(pts[i][0], pts[i][1]); } ctx.closePath(); paint(ctx, fill, stroke, lw); }
   function star(ctx, x, y, r, fill, points, turn, stroke, lw) {
     var n = points || 5, pts = [], a0 = (turn || 0) - Math.PI / 2;
@@ -48,6 +56,6 @@ var Draw = (function () {
     text(ctx, label, box.x + box.w / 2, box.y + box.h / 2 + 1, { size: o.size || 20, color: o.color || '#1b1b2b', max: box.w - 20, weight: 800 });
   }
   function hit(box, x, y, pad) { pad = pad || 0; return x >= box.x - pad && x <= box.x + box.w + pad && y >= box.y - pad && y <= box.y + box.h + pad; }
-  return { FONT: FONT, clear: clear, rect: rect, circle: circle, poly: poly, star: star, heart: heart, text: text, para: para, button: button, hit: hit };
+  return { FONT: FONT, clear: clear, rect: rect, circle: circle, oval: oval, line: line, poly: poly, star: star, heart: heart, text: text, para: para, button: button, hit: hit };
 })();
 if (typeof module !== 'undefined') module.exports = Draw;

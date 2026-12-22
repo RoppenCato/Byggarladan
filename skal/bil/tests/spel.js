@@ -269,6 +269,18 @@ console.log('-- the screen: an upright phone (360 x 800) and a wide window (640 
   View.reset();
   say('times as the player reads them', [View.clock(62.456), View.clock(5.004), View.clock(59.999), View.clock(125.5, 1)].join('  '), View.clock(62.456) === '1:02.45' && View.clock(5.004) === '0:05.00' && View.clock(59.999) === '0:59.99' && View.clock(125.5, 1) === '2:05.5', 'minutes, seconds and hundredths, never rounded up past what was driven'); }
 
+console.log('-- the engine\'s note');
+{ const Sound = require('../grund/sound.js'), E = RULES.engine, R = E[E.kind], was = E.kind, list = []; let lo = 1, hi = 0, drops = 0, last = 0;
+  for (let v = 0; v <= TOP; v += 1) { const r = Game.revs(v); lo = Math.min(lo, r); hi = Math.max(hi, r); if (r < last - 0.1) drops++; last = r; if (v % 60 === 0) list.push(f0(v) + ': ' + f2(r)); }
+  say('the revs by the speed', list.join(', '), lo >= 0 && hi <= 1 && Game.revs(0) < 0.2 && Game.revs(TOP) > 0.9 && Game.revs(-40) === Game.revs(40), 'from idling to flat out, never outside 0 to 1, the same in reverse');
+  say('the gear changes', drops + ' drops of the note on the way to the top speed, with ' + (was === 'elmotor' ? 'an electric motor' : E.gears + ' gears'), drops === (was === 'elmotor' ? 0 : E.gears - 1), 'the note drops once at each change, and never in an electric car');
+  say('the engine\'s sound', '"' + E.kind + '", its note from ' + (R && R[0]) + ' to ' + (R && R[1]) + ', as loud as ' + E.vol, !!Sound.hums[E.kind] && !!R && R[0] > 0 && R[1] > R[0] && E.vol >= 0 && E.vol <= 2, 'the kind must be a hum the base has, with a note for idling and one for flat out');
+  E.kind = 'elmotor'; let rising = true; for (let v = 1; v <= TOP; v++) if (Game.revs(v) < Game.revs(v - 1)) rising = false;
+  say('an electric car', 'the revs only rise: ' + rising + ', its note from ' + E.elmotor[0] + ' to ' + E.elmotor[1], rising && !!Sound.hums.elmotor && E.elmotor[1] > E.elmotor[0], 'no gears: the whine follows the speed');
+  say('an electric car standing still', 'heard ' + f2(Game.heard(0)) + ', at ' + f0(E.creep) + ' units a second ' + f2(Game.heard(E.creep)) + ', at the top speed ' + f2(Game.heard(TOP)), Game.heard(0) === 0 && Game.heard(E.creep) === 1 && Game.heard(TOP) === 1 && Game.heard(-E.creep / 2) === 0.5, 'silent when it stands, all there from the creep speed, the same in reverse');
+  E.kind = 'motor'; let down = 0, before = 0; for (let v = 0; v <= TOP; v++) { const r = Game.revs(v); if (r < before - 0.1) down++; before = r; }
+  say('a petrol engine', down + ' drops of the note with ' + E.gears + ' gears, and heard ' + f2(Game.heard(0)) + ' standing still', down === E.gears - 1 && Game.heard(0) === 1, 'it changes gear, and it idles'); E.kind = was; }
+
 console.log('-- the best time');
 { say('is a new time the best?', 'first ever ' + Game.better(50, 0) + ', lower ' + Game.better(50, 60) + ', higher ' + Game.better(60, 50) + ', the same ' + Game.better(50, 50) + ', no time ' + Game.better(0, 50), Game.better(50, 0) && Game.better(50, undefined) && Game.better(50, 60) && !Game.better(60, 50) && !Game.better(50, 50) && !Game.better(0, 50), 'the lower time is the better one');
   Save.setup({ storage: Save.memory(), key: RULES.save.key, version: RULES.save.version, migrate: {} });
