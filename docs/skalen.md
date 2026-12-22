@@ -60,7 +60,8 @@ Stegen står i `CLAUDE.md`, under "En bred idé får några varianter".
   fit", innan du klär om det.
 - **Det stora skalet hämtar hjälpprogram.** Är `bil-3d` en av varianterna: säg det först ("ett av dem tar ungefär
   en minut den första gången"), och sätt igång hämtningen innan du gör de små.
-- **Det som måste ritas om tar längst tid.** Gör det sist, och visa de andra under tiden.
+- **Det som måste ritas om tar längst tid.** Gör det sist, och visa de andra under tiden. En bil, en gubbe och ett djur
+  finns färdiga i grunden (`grund\figure.js`): börja där, så blir det mindre att rita.
 
 | Han säger | Varianter som spelas olika |
 | --- | --- |

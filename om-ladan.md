@@ -186,6 +186,9 @@ säga vad han vill ha, och få det byggt och visat.
     och sidan med figurerna är för Claude och Robin. Robin sa 2026-12-13 om sidan med skalen att Pontus inte ska
     titta på "en sån" sak. Att det gäller ljuden också är Claudes läsning, efter en fråga från Claude på Robins stora
     dator. Frågan står under "Öppet, för Robin".
+  - **Frågorna efter utkastet ställs i första svaret efter att han har provat,** före nästa ändring. Provet med
+    ljuden 2026-12-22 visade att inget sa när, och en Claude sköt upp dem två gånger. Valt av Claude på Robins stora
+    dator, och det står i `docs\fragor.md`. Steg 5 i `CLAUDE.md` är inte ändrat: den raden väntar på Robins ja.
   - **Inga riggar och inga klipp.** Robin skrev "rigs, animations". Riggar (Mixamo, Blender) är för 3D-figurer och
     hör inte hit ("Inte Blender"). Här är det figurer ritade i kod, med poser och steg.
 
@@ -291,8 +294,8 @@ bara i `bil-3d`.
     sparade inte. Det den fann är rättat: bytet till elmotor fällde byggets egen kontroll; elbilen ven när den stod
     still (nu är den tyst där); namnen på ljuden syntes för Pontus när han väljer bland tre; inget papper sa att ett
     färdigt ljud oftast är svagare än det kodade det ersätter (nu säger verktyget hur mycket), eller hur mycket "lite
-    starkare" är. De rättningarna är inte provade igen. Den fann också att inget säger när frågorna i
-    `docs\fragor.md` senast ska ställas. Det är inte ändrat.
+    starkare" är. De rättningarna är inte provade igen. Den fann också att inget sa när frågorna i
+    `docs\fragor.md` senast ska ställas. Det står där nu (se "Claudes val"), och är inte provat.
 - **Provat på Robins stora dator, 2026-12-22:** `863993f` hämtat dit, och `node verktyg/kontroll.mjs --skal` går igenom
   för alla åtta skal där också (skrivet av Claude på den datorn).
 - **Inte provat:**

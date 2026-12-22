@@ -7,6 +7,11 @@ Ställ dem som rutor att trycka på, högst fyra åt gången, ditt förslag för
 Fråga 1 till 4 först, när han har provat och sagt något om utkastet. Fråga 5 och 6 när han har svarat på dem.
 Hoppa över en fråga som utkastet eller han själv redan har svarat på. Skriv svaren i byggets `beslut.md`, med hans ord.
 
+**När:** i ditt första svar efter att han har provat utkastet och sagt något. Skjut inte upp dem till ett senare svar:
+utan svaren bygger du vidare på gissningar. Bad han om en ändring i samma mening: säg på en rad att du gör den strax,
+ställ frågorna först, och gör ändringen när han har svarat. Då lägger sig rutan inte över något nytt, och svaren får
+styra ändringen. Har ni redan byggt vidare utan att frågorna ställdes: ställ dem nu, före nästa sak.
+
 Fick han flera varianter att välja bland: frågorna kommer när han har valt en, och gäller den. Fråga 1 är då redan
 besvarad.
 
