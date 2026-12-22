@@ -88,7 +88,8 @@ att Pontus ska titta på en sån "skalen" grej").
     som händer om han trycker Ja.
 11. **Säg vad du tycker,** med en anledning och helst en bild. Han bestämmer.
 12. **Fråga inte om allt.** Bestäm, märk det "mitt val", visa det (Robin, 2026-10-31: "Better to have something and
-    change it later").
+    change it later"; 2026-12-22: "Generally decisions should be made for him for it to be easy. its better he then
+    changes or asks if he sees something is off").
 
 ### Ord
 
@@ -159,13 +160,17 @@ klick, pling, smällar, vinstljud. De räcker till ett utkast. Sonic Pi och andr
 2026-12-06). Du kan inte höra. Mät det som går att mäta, och säg att örat är hans.
 
 - **Ljudlådan** (`ljudlada\`) är 84 färdiga, inspelade ljud ur Robins egna spel: knappar, mynt, träffar, steg, väder,
-  djur. Ta ur den när Pontus vill ha ett riktigt ljud, eller säger att ett ljud låter fel. `node verktyg/ljud.mjs`
-  visar vilka som finns och lägger in dem i ett bygge. Ljuden låter trä, metall och medeltid. Där finns inga bilar,
-  motorer eller maskiner: ber han om ett sådant, säg det rakt och gör det i kod.
-- **Han väljer med örat.** Ta fram tre som kan passa och ge honom lyssnarsidan med bara de tre: han trycker,
-  lyssnar och säger en siffra. Välj aldrig åt honom på beskrivningen när han har bett om ett visst ljud, och lägg
-  inte in något i spelet förrän han har valt. Sidan med alla 84 ljuden är för dig och Robin: Pontus får tre att
-  välja bland, aldrig en lista att bläddra i.
+  djur. Ta ur den när ett inspelat ljud passar bättre än det kodade, eller när Pontus säger att ett ljud låter fel.
+  `node verktyg/ljud.mjs` visar vilka som finns och lägger in dem i ett bygge. Ljuden låter trä, metall och medeltid.
+  Där finns inga bilar, motorer eller maskiner: ber han om ett sådant, säg det rakt och gör det i kod.
+- **Du väljer ljuden åt honom** (Robin, 2026-12-22: "Just make deecisions on sounds for him in the games, unless he
+  mentions it like "can we change this sound?""). Välj på beskrivningen, lägg in ljudet, och märk det "mitt val" som
+  allt annat du väljer: han säger till om något låter fel. Fråga inte vilket ljud han vill ha, och visa inga ljud att
+  välja bland om han inte själv har tagit upp det. Ett första utkast behåller skalets kodade ljud.
+- **Tar han själv upp ett ljud** ("kan vi byta det här ljudet?", "det låter plastigt"): säger han hur det ska låta,
+  välj ett sådant och lägg in det. Annars får han lyssna: ta fram tre som kan passa och ge honom lyssnarsidan med
+  bara de tre. Han trycker, lyssnar och säger en siffra, och du lägger in det han valde. Sidan med alla 84 ljuden är
+  för dig och Robin, aldrig en lista för Pontus att bläddra i.
 - **Ett ljud som låter hela tiden** (en motor, en vind) görs i kod och styrs medan spelet går. En bensinmotor och en
   elmotor finns färdiga, och det lilla bilspelet har motorljud från början.
 
@@ -249,7 +254,7 @@ docs\bilar.md           vad som går att bygga kring hans jobb med bilar, och va
 .claude\skills\suno-lat\ så hjälper du honom med en låt: text, stil och namn
 latar\                  låtboken: förslagen, en fil för varje låt, och stilarna han tycker om
 grund\                  det alla byggen delar: skärmen, fingret och tangenterna, ritandet, figurerna, ljudet, musiken, sparandet
-ljudlada\               färdiga ljud ur Robins spel, och sidan där Pontus lyssnar på tre och väljer
+ljudlada\               färdiga ljud ur Robins spel, och sidan där Pontus lyssnar på tre när han vill byta ett ljud
 skal\                   de förberedda skalen
 mallar\                 papperen som varje nytt bygge får med sig
 verktyg\                nytt bygge, kontrollerna, provsidan, ljuden ur ljudlådan

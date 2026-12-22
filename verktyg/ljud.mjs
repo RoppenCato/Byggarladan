@@ -14,7 +14,8 @@
 // where each sound comes from. Play one with Sound.play('name'), as any other sound (grund/sound.js).
 // After putting a sound in it says how loud it peaks, and against the coded sound it replaces: nobody here can hear, so that
 // is what there is to go on before Pontus has listened.
-// Pontus listens on the test page: /ljudlada/ (all of them) or /ljudlada/?visa=mynt,klocka,val (three to choose between).
+// You choose the sounds for him (Robin, 2026-12-22). When he asks to change one he listens on the test page:
+// /ljudlada/?visa=mynt,klocka,val (three, numbered, without names). /ljudlada/ (all of them) is for Claude and Robin.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,7 +33,7 @@ const word = take('--sok'), folder = take('--mapp'), away = take('--bort'), volA
 if (word != null || (!args.length && folder == null)) {
   const q = (word || '').toLowerCase(), hits = all.filter(s => !q || (s.namn + ' ' + s.grupp + ' ' + s.ar).toLowerCase().includes(q));
   let group = ''; for (const s of hits) { if (s.grupp !== group) { group = s.grupp; console.log('\n' + group); } console.log(line(s)); }
-  console.log('\n' + hits.length + ' of ' + all.length + ' sounds' + (q ? ' hold "' + q + '"' : '') + '. To hear them: the test page, /ljudlada/ (three to choose between: /ljudlada/?visa=a,b,c)');
+  console.log('\n' + hits.length + ' of ' + all.length + ' sounds' + (q ? ' hold "' + q + '"' : '') + '. You choose. Three for Pontus to hear, when he has asked to change a sound: the test page, /ljudlada/?visa=a,b,c');
   process.exit(0);
 }
 const dir = folder != null ? path.resolve(folder) : path.join(root, 'byggen', args.shift());

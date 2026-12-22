@@ -53,6 +53,12 @@ säga vad han vill ha, och få det byggt och visat.
   are making now is great!" och "I need the project to become really good for my brother.") Vad som lades till valde
   Claude, och det står under "Claudes val". "Inte Blender, inte Sonic Pi" gäller som förut: ljuden är färdiga filer ur
   Robins egna spel, och inget ljudprogram körs här.
+- **Claude väljer ljuden åt Pontus, och bestämmer i regel åt honom.** (Robin, 2026-12-22: "Just make deecisions on
+  sounds for him in the games, unless he mentions it like "can we change this sound?". Generally decisions should be
+  made for him for it to be easy. its better he then changes or asks if he sees something is off.") Det var svaret på
+  frågan om Pontus skulle få bläddra i hela ljudlådan eller få tre att välja bland: ingetdera av sig självt. Claude
+  väljer och lägger in, och Pontus säger till om något låter fel. Den andra meningen gäller mer än ljud och står vid
+  punkt 12 i `CLAUDE.md`, under "Så pratar du med Pontus".
 
 ## Claudes val ("mitt val")
 
@@ -165,7 +171,7 @@ säga vad han vill ha, och få det byggt och visat.
   - **I bygget ligger ljuden inne i en skriptfil** (`ljud\ljud.js`), inte som lösa filer. Sidan går då fortfarande
     att öppna direkt från filen, och en mobil spelar utan väntan. Robins Survival-spel gör likadant.
   - **Skalen behåller sina kodade ljud.** De färdiga låter trä, metall och medeltid, och passar inte ett bilspel av
-    sig själva. Ett ljud byts för ett bygge i taget, och Pontus väljer med örat bland tre på lyssnarsidan.
+    sig själva. Ett ljud byts för ett bygge i taget, och Claude väljer vilket (Robins beslut 2026-12-22).
   - **Ett ljud som låter hela tiden** finns i grunden (`Sound.hum` och `Sound.keep`): toner och brus genom ett filter,
     styrda varje bildruta. Det tystnar av sig självt när spelet slutar be om det, så paus och resultat behöver ingen
     kod. Långa ljudfiler i slinga (regn, vind) finns inte.
@@ -182,13 +188,17 @@ säga vad han vill ha, och få det byggt och visat.
     vilket skal som helst kan nu få en bil eller en gubbe utan att den ritas från början.
   - **Oval och linje i `Draw`, och `Ease`** för rörelser (`grund\src\ease.js`): mjuk start och mjukt stopp, studs,
     gung, och att följa efter något lika fort på alla skärmar.
-  - **Pontus bläddrar inte i ljudlådan.** Han får tre ljud att välja bland, med siffror. Sidan med alla 84 ljuden
-    och sidan med figurerna är för Claude och Robin. Robin sa 2026-12-13 om sidan med skalen att Pontus inte ska
-    titta på "en sån" sak. Att det gäller ljuden också är Claudes läsning, efter en fråga från Claude på Robins stora
-    dator. Frågan står under "Öppet, för Robin".
+  - **Tre ljud att lyssna på först när Pontus själv tar upp ett ljud.** Robin sa att Claude väljer "unless he
+    mentions it". Vad som händer då sa han inte. Att Pontus då får tre att lyssna på, med siffror, om han inte redan
+    har sagt hur det ska låta, är Claudes läsning. Ett första utkast behåller skalets kodade ljud: också Claudes val.
+  - **Pontus bläddrar inte i ljudlådan.** Sidan med alla 84 ljuden och sidan med figurerna är för Claude och Robin.
+    Robin sa 2026-12-13 om sidan med skalen att Pontus inte ska titta på "en sån" sak. Att det gäller de här två
+    också är Claudes läsning, efter en fråga från Claude på Robins stora dator.
   - **Frågorna efter utkastet ställs i första svaret efter att han har provat,** före nästa ändring. Provet med
     ljuden 2026-12-22 visade att inget sa när, och en Claude sköt upp dem två gånger. Valt av Claude på Robins stora
     dator, och det står i `docs\fragor.md`. Steg 5 i `CLAUDE.md` är inte ändrat: den raden väntar på Robins ja.
+    Robins ord samma dag om att bestämma åt honom har inte gjort frågorna färre: det har han inte sagt. Se "Öppet,
+    för Robin".
   - **Inga riggar och inga klipp.** Robin skrev "rigs, animations". Riggar (Mixamo, Blender) är för 3D-figurer och
     hör inte hit ("Inte Blender"). Här är det figurer ritade i kod, med poser och steg.
 
@@ -296,6 +306,8 @@ bara i `bil-3d`.
     färdigt ljud oftast är svagare än det kodade det ersätter (nu säger verktyget hur mycket), eller hur mycket "lite
     starkare" är. De rättningarna är inte provade igen. Den fann också att inget sa när frågorna i
     `docs\fragor.md` senast ska ställas. Det står där nu (se "Claudes val"), och är inte provat.
+    Provet gjordes med regeln som gällde då: Pontus valde med örat bland tre innan något lades in. Samma dag bestämde
+    Robin att Claude väljer ljuden.
 - **Provat på Robins stora dator, 2026-12-22:** `863993f` hämtat dit, och `node verktyg/kontroll.mjs --skal` går igenom
   för alla åtta skal där också (skrivet av Claude på den datorn).
 - **Inte provat:**
@@ -395,8 +407,9 @@ Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06).
 - Listan över skal: stryk och lägg till.
 - Namnet Byggarlådan.
 - Vems GitHub repot ska ligga på när Pontus bygger, och om hans sparade ändringar ska skickas dit. Se `README.md`.
-- **Får Pontus bläddra i hela ljudlådan,** eller ska han bara få tre att välja bland? Nu är det tre ("mitt val", efter
-  det du sa om sidan med skalen). Sidan med alla 84 finns, för dig och Claude.
+- **Frågorna efter första utkastet** (`docs\fragor.md`, sex för ett spel): du sa 2026-12-22 att Claude i regel ska
+  bestämma åt honom. Frågorna står kvar som de är. Ska de bli färre? Raden i steg 5 i `CLAUDE.md` om när de ställs
+  ("i ditt nästa svar, före nästa ändring") väntar också på ditt ja.
 - **Ljuden och exempellåten:** ingen har hört dem i lådan. Det är du som får lyssna. Det nya från 2026-12-22 hör du
   så här: starta provsidan och öppna `/ljudlada/` (alla 84 ljuden), och gör ett bygge ur `bil` för motorn. Tre
   saker att tycka om: låter motorn som en bil i det lilla spelet (receptet är MrDrivers, bilen och farten är andra);

@@ -112,7 +112,7 @@ When the idea fits more than one shell (`CLAUDE.md`, "En bred idé får några v
 Three kinds, all through `Sound` (`grund/sound.js`). You cannot hear: measure what can be measured, and say that the ear is his.
 
 - **Made in code:** `Sound.def('name', [parts])` and `Sound.play('name', { vol, pitch })`. Every shell's own sounds are
-  these. They are what a draft has, and they stay unless he wants something else.
+  these. They are what a draft has, and they stay until you or he want something else.
 - **Ready sounds** from the box's sound box (`ljudlada/`): 84 recorded sounds from Robin's own games, in nine groups (buttons
   and menus, coins and things, big moments, hits and bangs, swings and speed, steps, weather and water, animals, wood and
   cloth). They sound of wood, metal and the middle ages. There is no car, engine, machine or workshop among them.
@@ -133,14 +133,21 @@ Three kinds, all through `Sound` (`grund/sound.js`). You cannot hear: measure wh
   takes plays a different one each time. Until the page has decoded a sound, a moment after the first press, the coded
   sound of the same name plays if there is one. Each sound adds its size to the page: most are 2 to 30 kB; `vag`,
   `artag`, `vindby` and `aska` are 80 to 250 kB. Not for `bil-3d`, which has its own sound.
-- **He chooses by ear.** When he asks for a sound, pick three that could fit and show him the listening page with only
-  those: `http://localhost:8791/ljudlada/?visa=mynt,klocka,val` numbers them 1 to 3 with a button each, and he says a
-  number. He sees the number and what the sound is, not its name: the order is the order in the address. Put nothing
-  into the game before he has chosen. Give the page as words to press, and leave the pane beside the chat on his build.
+- **You choose the sounds** (Robin, 2026-12-22: "Just make deecisions on sounds for him in the games, unless he mentions
+  it like "can we change this sound?""). A first draft keeps the shell's coded sounds. After that, when a recording fits a
+  thing in the game better than the coded sound, pick it on what the catalogue says (what it is, its group, its length),
+  put it in, and say so in one sentence marked "mitt val". It stands in the build's `docs/laget.md` like your other
+  choices. Do not ask which sound he wants, and do not show him sounds to choose between unless he has brought a sound up
+  himself. He says so if something sounds off.
+- **When he brings a sound up himself** ("kan vi byta det här ljudet?", "det låter plastigt"): if he says how it should
+  sound, pick one like that and put it in. If not, let him listen: pick three that could fit and show him the listening
+  page with only those. `http://localhost:8791/ljudlada/?visa=mynt,klocka,val` numbers them 1 to 3 with a button each,
+  and he says a number. He sees the number and what the sound is, not its name: the order is the order in the address.
+  Put none of the three into the game before he has chosen. Give the page as words to press, and leave the pane beside
+  the chat on his build. His choice goes in the build's `beslut.md`.
   `http://localhost:8791/ljudlada/` is the whole box with names and a search field. It is for you and for Robin: Pontus is
-  never given it to browse, only three to choose between (the same as the page of shells; `om-ladan.md` has the question).
-  His choice goes in the build's `beslut.md`. A ready sound follows `pitch` like a coded one (it plays faster and
-  higher); the listening page plays it as it is.
+  never given it to browse. A ready sound follows `pitch` like a coded one (it plays faster and higher); the listening
+  page plays it as it is.
 - **A sound that goes on** (an engine, a wind): `Sound.hum('name', parts, { cut: [low, high], q, vol })` defines it, and
   `Sound.keep('name', { pitch, vol, open })` every frame keeps it sounding and steers it. `pitch` multiplies the tones,
   `open` (0 to 1) opens the filter, `vol` is the loudness. Stop calling and it fades by itself within a quarter of a
