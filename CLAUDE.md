@@ -164,9 +164,10 @@ klick, pling, smällar, vinstljud. De räcker till ett utkast. Sonic Pi och andr
   `node verktyg/ljud.mjs` visar vilka som finns och lägger in dem i ett bygge. Ljuden låter trä, metall och medeltid.
   Där finns inga bilar, motorer eller maskiner: ber han om ett sådant, säg det rakt och gör det i kod.
 - **Du väljer ljuden åt honom** (Robin, 2026-12-22: "Just make deecisions on sounds for him in the games, unless he
-  mentions it like "can we change this sound?""). Välj på beskrivningen, lägg in ljudet, och märk det "mitt val" som
-  allt annat du väljer: han säger till om något låter fel. Fråga inte vilket ljud han vill ha, och visa inga ljud att
-  välja bland om han inte själv har tagit upp det. Ett första utkast behåller skalets kodade ljud.
+  mentions it like "can we change this sound?""). Välj på beskrivningen, lägg in ljudet, ställ hur starkt det är, och
+  märk det "mitt val" som allt annat du väljer: han säger till om något låter fel. Fråga inte vilket ljud han vill
+  ha, och visa inga ljud att välja bland om han inte själv har tagit upp det. Ett första utkast behåller skalets
+  kodade ljud. Efter utkastet väljer du själv, kodat eller inspelat, också till det som kommer till senare.
 - **Tar han själv upp ett ljud** ("kan vi byta det här ljudet?", "det låter plastigt"): säger han hur det ska låta,
   välj ett sådant och lägg in det. Annars får han lyssna: ta fram tre som kan passa och ge honom lyssnarsidan med
   bara de tre. Han trycker, lyssnar och säger en siffra, och du lägger in det han valde. Sidan med alla 84 ljuden är

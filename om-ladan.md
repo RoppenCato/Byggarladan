@@ -191,6 +191,8 @@ säga vad han vill ha, och få det byggt och visat.
   - **Tre ljud att lyssna på först när Pontus själv tar upp ett ljud.** Robin sa att Claude väljer "unless he
     mentions it". Vad som händer då sa han inte. Att Pontus då får tre att lyssna på, med siffror, om han inte redan
     har sagt hur det ska låta, är Claudes läsning. Ett första utkast behåller skalets kodade ljud: också Claudes val.
+  - **Claude ställer nivån på ett ljud den väljer:** ett kort ljud nära de kodade ljuden omkring, mätt på toppen, och
+    ett ljud på en sekund eller mer 6 dB under. Ingen har hört den regeln.
   - **Pontus bläddrar inte i ljudlådan.** Sidan med alla 84 ljuden och sidan med figurerna är för Claude och Robin.
     Robin sa 2026-12-13 om sidan med skalen att Pontus inte ska titta på "en sån" sak. Att det gäller de här två
     också är Claudes läsning, efter en fråga från Claude på Robins stora dator.
@@ -308,6 +310,15 @@ bara i `bil-3d`.
     `docs\fragor.md` senast ska ställas. Det står där nu (se "Claudes val"), och är inte provat.
     Provet gjordes med regeln som gällde då: Pontus valde med örat bland tre innan något lades in. Samma dag bestämde
     Robin att Claude väljer ljuden.
+  - **Provet med Robins regel om ljuden.** En Claude som bara hade lådans papper fick två meningar om ett bygge ur
+    `tryck`. På "Kan det komma en guldmutter ibland som ger fem poäng? Det vore kul." byggde den guldmuttern, valde
+    själv ett inspelat myntljud till den, höjde det till de kodade ljudens nivå, och skrev sina val som "mitt val",
+    utan att fråga. På "Snyggt! Men ljudet när man missar en mutter låter konstigt, kan vi byta det?" tog den fram
+    tre ljud på lyssnarsidan och lade inte in något. Kontrollerna gick igenom. Hjälparen hade ingen webbläsare. Det
+    den fann är rättat: inget sa om ett ljud till något som kommer till efter utkastet hör till utkastet, och pappret
+    sa "säg att det kan vara svagare" där den i stället ställde nivån själv (nu står det att Claude ställer nivån). De
+    rättningarna är inte provade. Den läste inte `docs\common-mistakes.md`, fast `CLAUDE.md` säger det inför något
+    nytt i ett bygge. Det är inte ändrat.
 - **Provat på Robins stora dator, 2026-12-22:** `863993f` hämtat dit, och `node verktyg/kontroll.mjs --skal` går igenom
   för alla åtta skal där också (skrivet av Claude på den datorn).
 - **Inte provat:**
@@ -408,8 +419,12 @@ Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06).
 - Namnet Byggarlådan.
 - Vems GitHub repot ska ligga på när Pontus bygger, och om hans sparade ändringar ska skickas dit. Se `README.md`.
 - **Frågorna efter första utkastet** (`docs\fragor.md`, sex för ett spel): du sa 2026-12-22 att Claude i regel ska
-  bestämma åt honom. Frågorna står kvar som de är. Ska de bli färre? Raden i steg 5 i `CLAUDE.md` om när de ställs
-  ("i ditt nästa svar, före nästa ändring") väntar också på ditt ja.
+  bestämma åt honom. Frågorna står kvar som de är. Ska de bli färre? Claude på den stora datorn och Claude på den
+  bärbara läser dina ord lika: fem av de sex kan bestämmas åt honom (arbetsnamnet står kvar, det är bara till honom
+  tills han ber om att lägga ut det, känslan börjar på "lagom", det byggs för mobil och dator lika, musik kommer när
+  han tar upp det), och "Känns det här som din idé?" blir en vanlig rad när utkastet visas. Stycket "När:" i
+  `docs\fragor.md` är då bakvänt (frågorna först, ändringen sedan): bygg inte vidare på det förrän du har svarat.
+  Raden i steg 5 i `CLAUDE.md` väntar på samma svar.
 - **Ljuden och exempellåten:** ingen har hört dem i lådan. Det är du som får lyssna. Det nya från 2026-12-22 hör du
   så här: starta provsidan och öppna `/ljudlada/` (alla 84 ljuden), och gör ett bygge ur `bil` för motorn. Tre
   saker att tycka om: låter motorn som en bil i det lilla spelet (receptet är MrDrivers, bilen och farten är andra);

@@ -155,8 +155,12 @@ Three kinds, all through `Sound` (`grund/sound.js`). You cannot hear: measure wh
   `motor` (a petrol engine) and `elmotor` (an electric car's whine); `engine()` in `skal/bil/src/main.js` shows how they
   follow the speed and the gas. In a build from `bil` the change is one word, `RULES.engine.kind`. In Node `Sound.kept.<name>` holds what was last asked, for a test.
 - **How loud.** A ready sound comes at the level Robin set by ear in his own game, and that is usually quieter than the
-  coded sound it replaces. The tool says by how much when it puts one in. Tell him it may be quieter; "a little louder" is
-  `--vol 1.4` (3 dB) and "much louder" is `--vol 2` (6 dB). The listening page always plays Robin's level, so a `--vol` is
+  coded sounds around it. When the tool puts one in it says how far under full it peaks, and against the coded sound of
+  the same name if there is one. You set the level as you choose the sound: give a short sound the `--vol` that brings
+  its peak near the coded sound it replaces or sits beside (`--vol 1.4` is 3 dB up, `--vol 2` is 6 dB, 4 is the most).
+  A sound of a second or more is louder to an ear than a click with the same peak: leave it about 6 dB under. A peak is
+  what can be measured, not what an ear hears, so he says if it is too loud or too quiet: "a little" is 3 dB from where
+  it is, "much" is 6 dB. The listening page always plays Robin's level, so a `--vol` is
   heard only in the game. Measured in a browser, as far under
   full as each one peaks: a coded click 14 dB, the engine flat out 14 dB, a coded bang 8 dB, the ready button (`knapp`)
   23 dB, the loudest ready sounds (`sista_slaget`, `traff_extra`) 1 to 3 dB. There is no limiter, on purpose
