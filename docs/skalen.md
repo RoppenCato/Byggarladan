@@ -64,7 +64,7 @@ Stegen står i `CLAUDE.md`, under "En bred idé får några varianter".
 
 | Han säger | Varianter som spelas olika |
 | --- | --- |
-| "ett bilspel" | `bil`: en bana sedd uppifrån, tre varv på tid. `bil-3d`: en stad i 3D, kör ut en leverans. Som trea, om han inte har sagt att han vill köra: `tryck`, bilar som rullar genom verkstan, där han trycker på dem med bucklor och låter de nylackade vara. `uppifran` och `sidan` passar inte: där går en figur, den kör inte. |
+| "ett bilspel" | `bil`: en bana sedd uppifrån, tre varv på tid. `bil-3d`: en stad i 3D, kör ut en leverans. Som trea, om han inte har sagt att han vill köra: `tryck`, bilar som rullar genom verkstan, där han trycker på dem med bucklor och låter de nylackade vara. Bilarna finns färdiga i grunden (`Figure.car` uppifrån, `Figure.carSide` från sidan), så ingen bil ritas från början. `uppifran` och `sidan` passar inte: där går en figur, den kör inte. |
 | "ett spel med en figur" (en hund, en robot, han själv) | `uppifran`: gå runt och samla, akta sig för de röda. `sidan`: springa och hoppa till en flagga. `tryck`: fånga det som faller. |
 | "ett spel om verkstaden" | `tryck`: fånga rätt delar. `uppifran`: samla delarna och akta sig för truckarna. `rutnat`: hitta paren bland delar och verktyg. |
 | "ett tänkarspel" | `rutnat` är det enda som är ett drag i taget. Ett utkast. |

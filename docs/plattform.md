@@ -93,7 +93,7 @@ When the idea fits more than one shell (`CLAUDE.md`, "En bred idé får några v
   fall, hurt, cheer) and `Figure.animal` (a dog, a cat or a horse: stand, walk, run, jump). It keeps nothing: the game owns
   the place, the pose and how far through the pose it is (`phase`), and passes them in every frame. Colours and sizes are
   options; the file's first lines list them all. See every figure on `http://localhost:8791/grund/figurer.html` before
-  drawing a car or a person from nothing. Every shell with a canvas loads it. The shells' own heroes are still drawn in
+  drawing a car or a person from nothing (the page is for you, not for Pontus: he sees a figure in his own build). Every shell with a canvas loads it. The shells' own heroes are still drawn in
   their `src/view.js`; they were the models, and a build may use either.
 - **Movement.** `Ease` (`grund/ease.js`): `Ease.out(t)`, `inOut`, `back` and `bounce` shape a move from 0 to 1;
   `Ease.toward(value, target, rate, dt)` is a follow that is the same at any frame rate; `Ease.wave(time, period)` is a
@@ -137,7 +137,8 @@ Three kinds, all through `Sound` (`grund/sound.js`). You cannot hear: measure wh
   those: `http://localhost:8791/ljudlada/?visa=mynt,klocka,val` numbers them 1 to 3 with a button each, and he says a
   number. He sees the number and what the sound is, not its name: the order is the order in the address. Put nothing
   into the game before he has chosen. Give the page as words to press, and leave the pane beside the chat on his build.
-  `http://localhost:8791/ljudlada/` is the whole box with names and a search field, for when he wants to look around.
+  `http://localhost:8791/ljudlada/` is the whole box with names and a search field. It is for you and for Robin: Pontus is
+  never given it to browse, only three to choose between (the same as the page of shells; `om-ladan.md` has the question).
   His choice goes in the build's `beslut.md`. A ready sound follows `pitch` like a coded one (it plays faster and
   higher); the listening page plays it as it is.
 - **A sound that goes on** (an engine, a wind): `Sound.hum('name', parts, { cut: [low, high], q, vol })` defines it, and

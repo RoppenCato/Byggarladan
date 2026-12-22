@@ -182,6 +182,10 @@ säga vad han vill ha, och få det byggt och visat.
     vilket skal som helst kan nu få en bil eller en gubbe utan att den ritas från början.
   - **Oval och linje i `Draw`, och `Ease`** för rörelser (`grund\src\ease.js`): mjuk start och mjukt stopp, studs,
     gung, och att följa efter något lika fort på alla skärmar.
+  - **Pontus bläddrar inte i ljudlådan.** Han får tre ljud att välja bland, med siffror. Sidan med alla 84 ljuden
+    och sidan med figurerna är för Claude och Robin. Robin sa 2026-12-13 om sidan med skalen att Pontus inte ska
+    titta på "en sån" sak. Att det gäller ljuden också är Claudes läsning, efter en fråga från Claude på Robins stora
+    dator. Frågan står under "Öppet, för Robin".
   - **Inga riggar och inga klipp.** Robin skrev "rigs, animations". Riggar (Mixamo, Blender) är för 3D-figurer och
     hör inte hit ("Inte Blender"). Här är det figurer ritade i kod, med poser och steg.
 
@@ -289,14 +293,16 @@ bara i `bil-3d`.
     färdigt ljud oftast är svagare än det kodade det ersätter (nu säger verktyget hur mycket), eller hur mycket "lite
     starkare" är. De rättningarna är inte provade igen. Den fann också att inget säger när frågorna i
     `docs\fragor.md` senast ska ställas. Det är inte ändrat.
+- **Provat på Robins stora dator, 2026-12-22:** `863993f` hämtat dit, och `node verktyg/kontroll.mjs --skal` går igenom
+  för alla åtta skal där också (skrivet av Claude på den datorn).
 - **Inte provat:**
   - Ingen har hört något av det som lades till 2026-12-22: motorn i `bil`, elmotorn, hur de färdiga ljuden låter
     bredvid de kodade, eller om de 84 är rätt valda.
   - De färdiga ljuden och motorn på en riktig mobil, och i Safari på en iPhone: att ljuden avkodas och att motorn
     startar vid första trycket.
   - Figurerna i rörelse. De är sedda som stillbilder, steg för steg. Svagast är djuren i språng (benen klumpar ihop
-    sig i ett par steg) och hundens och kattens bortre ben, som ser grå ut. Hästens hopp, djurens hopp och löparens
-    "aj" är nya, inte lyfta ur ett skal.
+    sig i ett par steg) och hundens och kattens bortre ben, som ser grå ut. Djurens hopp och löparens "aj" är nya,
+    inte lyfta ur ett skal.
   - Varianterna hela vägen: att visa den första medan de andra görs, hur lång tid det tar med proven i webbläsaren,
     och att flytta de bortvalda till `arkiv\`. Bucklorna är inte sedda i ett brett fönster under spel.
   - Var en länk i chatten öppnas på Pontus dator: i rutan bredvid chatten eller i hans vanliga webbläsare.
@@ -372,7 +378,12 @@ Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06).
 - **Lådan ändrades på Robins bärbara dator 2026-12-22.** Hämta det (`git pull`) på den stora datorn innan något ändras där.
 - **Spelguiden på GitHub ligger efter Robins stora dator** (sett från den bärbara 2026-12-22): där finns varken
   `starters\driving-3d`, `a9330f6` eller misstag 83 till 101, som lådan har sitt ur. Från den bärbara skickades
-  `library\` upp (`51deb0d`), så den stora datorn får slå ihop de två när den hämtar.
+  `library\` upp (`51deb0d`), så de två ska slås ihop på den stora datorn. Det är Robins sak, eller en chatt som äger
+  spelguiden: lådans Claude hämtar och ändrar aldrig i spelguiden.
+- **Två chattar arbetar med lådan** (2026-12-22): "Projekt för lillebror" på Robins stora dator (`C:\dev\Byggarladan`) och
+  en på hans bärbara. Den som ändrar något säger det till den andra, och den andra hämtar (`git pull`) innan den
+  ändrar något själv. På den stora datorn sparar Claude med filnamn och skickar upp bara när Robin säger det, varje
+  gång (den chattens egen vana).
 
 ## Öppet, för Robin
 
@@ -381,6 +392,8 @@ Från hjälparna som byggde `uppifran`, `sidan` och `bil` i molnet (2026-12-06).
 - Listan över skal: stryk och lägg till.
 - Namnet Byggarlådan.
 - Vems GitHub repot ska ligga på när Pontus bygger, och om hans sparade ändringar ska skickas dit. Se `README.md`.
+- **Får Pontus bläddra i hela ljudlådan,** eller ska han bara få tre att välja bland? Nu är det tre ("mitt val", efter
+  det du sa om sidan med skalen). Sidan med alla 84 finns, för dig och Claude.
 - **Ljuden och exempellåten:** ingen har hört dem i lådan. Det är du som får lyssna. Det nya från 2026-12-22 hör du
   så här: starta provsidan och öppna `/ljudlada/` (alla 84 ljuden), och gör ett bygge ur `bil` för motorn. Tre
   saker att tycka om: låter motorn som en bil i det lilla spelet (receptet är MrDrivers, bilen och farten är andra);

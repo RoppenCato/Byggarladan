@@ -151,7 +151,8 @@ skulle krävas. Ta aldrig bilder från andra spel eller sidor. Fria bilder anvä
 och från sidan; en gubbe sedd uppifrån; en gubbe från sidan som står, springer, hoppar och jublar; och en hund, en katt
 och en häst som går, springer och hoppar. Byt färg och storlek så att de blir hans, och rita egna på samma sätt när de
 inte räcker. Rörelser som känns rätt (mjuk start, studs, gung) finns i `grund\ease.js`. Alla figurerna syns på
-provsidan, på `/grund/figurer.html`: titta där innan du ritar en bil eller en gubbe från början.
+provsidan, på `/grund/figurer.html`: titta där innan du ritar en bil eller en gubbe från början. Sidan är
+för dig, inte för Pontus: han ser figurerna i sitt eget bygge.
 
 **Ljuden gör du i kod, eller tar ur ljudlådan** (byggets `grund\sound.js`). Varje skal har sina ljud gjorda i kod:
 klick, pling, smällar, vinstljud. De räcker till ett utkast. Sonic Pi och andra ljudprogram används inte här (Robin,
@@ -163,7 +164,8 @@ klick, pling, smällar, vinstljud. De räcker till ett utkast. Sonic Pi och andr
   motorer eller maskiner: ber han om ett sådant, säg det rakt och gör det i kod.
 - **Han väljer med örat.** Ta fram tre som kan passa och ge honom lyssnarsidan med bara de tre: han trycker,
   lyssnar och säger en siffra. Välj aldrig åt honom på beskrivningen när han har bett om ett visst ljud, och lägg
-  inte in något i spelet förrän han har valt.
+  inte in något i spelet förrän han har valt. Sidan med alla 84 ljuden är för dig och Robin: Pontus får tre att
+  välja bland, aldrig en lista att bläddra i.
 - **Ett ljud som låter hela tiden** (en motor, en vind) görs i kod och styrs medan spelet går. En bensinmotor och en
   elmotor finns färdiga, och det lilla bilspelet har motorljud från början.
 
@@ -247,7 +249,7 @@ docs\bilar.md           vad som går att bygga kring hans jobb med bilar, och va
 .claude\skills\suno-lat\ så hjälper du honom med en låt: text, stil och namn
 latar\                  låtboken: förslagen, en fil för varje låt, och stilarna han tycker om
 grund\                  det alla byggen delar: skärmen, fingret och tangenterna, ritandet, figurerna, ljudet, musiken, sparandet
-ljudlada\               färdiga ljud ur Robins spel, och sidan där Pontus lyssnar och väljer
+ljudlada\               färdiga ljud ur Robins spel, och sidan där Pontus lyssnar på tre och väljer
 skal\                   de förberedda skalen
 mallar\                 papperen som varje nytt bygge får med sig
 verktyg\                nytt bygge, kontrollerna, provsidan, ljuden ur ljudlådan
